@@ -368,6 +368,12 @@ abstract class AppLocalizations {
   /// **'Create account'**
   String get loginCreateAccount;
 
+  /// Checkbox to save email and password on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get loginRememberMe;
+
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
@@ -409,6 +415,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account created. Please sign in.'**
   String get registerSuccess;
+
+  /// No description provided for @tripsDiscoverTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get tripsDiscoverTab;
+
+  /// No description provided for @tripsMyTripsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My Trips'**
+  String get tripsMyTripsTab;
+
+  /// No description provided for @tripsDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover trips'**
+  String get tripsDiscoverTitle;
+
+  /// No description provided for @tripsMyTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My trips'**
+  String get tripsMyTripsTitle;
+
+  /// No description provided for @tripsCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create trip'**
+  String get tripsCreateTitle;
+
+  /// No description provided for @tripsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip details'**
+  String get tripsDetailTitle;
+
+  /// No description provided for @tripsDiscoverEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No open trips with seats right now. Pull to refresh or create one from My Trips.'**
+  String get tripsDiscoverEmpty;
+
+  /// No description provided for @tripsMyTripsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on any trips yet. Tap + to create one.'**
+  String get tripsMyTripsEmpty;
+
+  /// No description provided for @tripsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get tripsRetry;
+
+  /// No description provided for @tripsDestinationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get tripsDestinationLabel;
+
+  /// No description provided for @tripsDestinationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a destination'**
+  String get tripsDestinationRequired;
+
+  /// No description provided for @tripsTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get tripsTitleLabel;
+
+  /// No description provided for @tripsOriginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get tripsOriginLabel;
+
+  /// No description provided for @tripsDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get tripsDescriptionLabel;
+
+  /// No description provided for @tripsCapacityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get tripsCapacityLabel;
+
+  /// No description provided for @tripsCapacityMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity must be at least 2'**
+  String get tripsCapacityMin;
+
+  /// No description provided for @tripsStartDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get tripsStartDateLabel;
+
+  /// No description provided for @tripsEndDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get tripsEndDateLabel;
+
+  /// No description provided for @tripsPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get tripsPickDate;
+
+  /// No description provided for @tripsDatesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose start and end dates'**
+  String get tripsDatesRequired;
+
+  /// No description provided for @tripsCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create trip'**
+  String get tripsCreateSubmit;
+
+  /// No description provided for @tripsMembersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get tripsMembersTitle;
+
+  /// No description provided for @tripsPendingRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending join requests'**
+  String get tripsPendingRequestsTitle;
+
+  /// No description provided for @tripsNoPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests'**
+  String get tripsNoPendingRequests;
+
+  /// No description provided for @tripsJoinMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get tripsJoinMessageLabel;
+
+  /// No description provided for @tripsRequestJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join'**
+  String get tripsRequestJoin;
+
+  /// No description provided for @tripsJoinNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is not open for new members.'**
+  String get tripsJoinNotOpen;
+
+  /// No description provided for @tripsJoinFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is full.'**
+  String get tripsJoinFull;
+
+  /// No description provided for @tripsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get tripsAccept;
+
+  /// No description provided for @tripsReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get tripsReject;
+
+  /// No description provided for @tripsStartTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get tripsStartTrip;
+
+  /// No description provided for @tripsStartNeedsMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 2 members are required to start a trip.'**
+  String get tripsStartNeedsMembers;
+
+  /// No description provided for @tripsCancelTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel trip'**
+  String get tripsCancelTrip;
+
+  /// No description provided for @tripsActionSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tripsActionSuccess;
 }
 
 class _AppLocalizationsDelegate

@@ -153,6 +153,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginCreateAccount => 'Create account';
 
   @override
+  String get loginRememberMe => 'Remember me';
+
+  @override
   String get registerTitle => 'Create account';
 
   @override
@@ -172,4 +175,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerSuccess => 'Account created. Please sign in.';
+
+  @override
+  String get tripsDiscoverTab => 'Discover';
+
+  @override
+  String get tripsMyTripsTab => 'My Trips';
+
+  @override
+  String get tripsDiscoverTitle => 'Discover trips';
+
+  @override
+  String get tripsMyTripsTitle => 'My trips';
+
+  @override
+  String get tripsCreateTitle => 'Create trip';
+
+  @override
+  String get tripsDetailTitle => 'Trip details';
+
+  @override
+  String get tripsDiscoverEmpty =>
+      'No open trips with seats right now. Pull to refresh or create one from My Trips.';
+
+  @override
+  String get tripsMyTripsEmpty =>
+      'You are not on any trips yet. Tap + to create one.';
+
+  @override
+  String get tripsRetry => 'Retry';
+
+  @override
+  String get tripsDestinationLabel => 'Destination';
+
+  @override
+  String get tripsDestinationRequired => 'Enter a destination';
+
+  @override
+  String get tripsTitleLabel => 'Title (optional)';
+
+  @override
+  String get tripsOriginLabel => 'Origin';
+
+  @override
+  String get tripsDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get tripsCapacityLabel => 'Capacity';
+
+  @override
+  String get tripsCapacityMin => 'Capacity must be at least 2';
+
+  @override
+  String get tripsStartDateLabel => 'Start date';
+
+  @override
+  String get tripsEndDateLabel => 'End date';
+
+  @override
+  String get tripsPickDate => 'Pick a date';
+
+  @override
+  String get tripsDatesRequired => 'Choose start and end dates';
+
+  @override
+  String get tripsCreateSubmit => 'Create trip';
+
+  @override
+  String get tripsMembersTitle => 'Members';
+
+  @override
+  String get tripsPendingRequestsTitle => 'Pending join requests';
+
+  @override
+  String get tripsNoPendingRequests => 'No pending requests';
+
+  @override
+  String get tripsJoinMessageLabel => 'Message (optional)';
+
+  @override
+  String get tripsRequestJoin => 'Request to join';
+
+  @override
+  String get tripsJoinNotOpen => 'This trip is not open for new members.';
+
+  @override
+  String get tripsJoinFull => 'This trip is full.';
+
+  @override
+  String get tripsAccept => 'Accept';
+
+  @override
+  String get tripsReject => 'Reject';
+
+  @override
+  String get tripsStartTrip => 'Start trip';
+
+  @override
+  String get tripsStartNeedsMembers =>
+      'At least 2 members are required to start a trip.';
+
+  @override
+  String get tripsCancelTrip => 'Cancel trip';
+
+  @override
+  String get tripsActionSuccess => 'Done';
 }

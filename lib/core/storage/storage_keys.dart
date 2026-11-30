@@ -6,4 +6,7 @@ abstract final class StorageKeys {
   static const userId = 'user_id';
   static const userEmail = 'user_email';
   static const optionalUpdateShownAt = 'optional_update_shown_at';
+  static const rememberMe = 'remember_me';
+  static const rememberedEmail = 'remembered_email';
+  static const rememberedPassword = 'remembered_password';
 }

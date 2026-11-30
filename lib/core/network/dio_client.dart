@@ -26,6 +26,8 @@ class DioClient {
         headers: const {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
+          // Skip free-tier ngrok browser interstitial so JSON APIs parse cleanly.
+          'ngrok-skip-browser-warning': 'true',
         },
       ),
     );

@@ -1,0 +1,51 @@
+import 'package:ek_shathe_mobile/core/error/failures.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
+import 'package:fpdart/fpdart.dart';
+
+abstract class TripRepository {
+  Future<Either<Failure, TripDto>> createTrip({
+    required String destination,
+    required String startDate,
+    required String endDate,
+    required int capacity,
+    String? title,
+    String? description,
+    String? origin,
+  });
+
+  Future<Either<Failure, List<TripDto>>> listMine();
+
+  Future<Either<Failure, List<TripDto>>> discover();
+
+  Future<Either<Failure, TripDto>> getTrip(int tripId);
+
+  Future<Either<Failure, JoinRequestDto>> createJoinRequest({
+    required int tripId,
+    String? message,
+  });
+
+  Future<Either<Failure, List<JoinRequestDto>>> listJoinRequests({
+    required int tripId,
+    String? status,
+  });
+
+  Future<Either<Failure, AcceptJoinData>> acceptJoinRequest({
+    required int tripId,
+    required int requestId,
+  });
+
+  Future<Either<Failure, JoinRequestDto>> rejectJoinRequest({
+    required int tripId,
+    required int requestId,
+  });
+
+  Future<Either<Failure, List<TripMemberDto>>> listMembers(int tripId);
+
+  Future<Either<Failure, TripDto>> updateStatus({
+    required int tripId,
+    required String status,
+  });
+}

@@ -5,9 +5,13 @@ import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/login_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/register_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
-import 'package:ek_shathe_mobile/features/home/presentation/home_page.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/create_trip_page.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/discover_page.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/my_trips_page.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/trip_detail_page.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/trips_shell.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,11 +39,6 @@ GoRouter appRouter(Ref ref) {
         builder: (_, _) => const SplashScreen(),
       ),
       GoRoute(
-        path: AppRoutePaths.home,
-        name: HomeRoutes.home,
-        builder: (_, _) => const HomePage(),
-      ),
-      GoRoute(
         path: AppRoutePaths.login,
         name: AuthRoutes.login,
         builder: (_, _) => const LoginPage(),
@@ -48,6 +47,53 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutePaths.register,
         name: AuthRoutes.register,
         builder: (_, _) => const RegisterPage(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return TripsShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutePaths.discover,
+                name: TripRoutes.discover,
+                builder: (_, _) => const DiscoverPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutePaths.myTrips,
+                name: TripRoutes.myTrips,
+                builder: (_, _) => const MyTripsPage(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutePaths.createTrip,
+        name: TripRoutes.createTrip,
+        builder: (_, _) => const CreateTripPage(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.tripDetail,
+        name: TripRoutes.tripDetail,
+        builder: (context, state) {
+          final raw = state.pathParameters['tripId'];
+          final tripId = int.tryParse(raw ?? '');
+          if (tripId == null) {
+            return UnknownRoutePage(error: 'Invalid trip id');
+          }
+          return TripDetailPage(tripId: tripId);
+        },
+      ),
+      // Keep legacy `/` pointing at discover for old links.
+      GoRoute(
+        path: AppRoutePaths.home,
+        redirect: (_, _) => AppRoutePaths.discover,
       ),
     ],
     errorBuilder: (context, state) => UnknownRoutePage(error: state.error),
@@ -73,14 +119,14 @@ String? authRedirect(
   final onSplash = matchedLocation == AppRoutePaths.splash;
 
   if (onSplash) {
-    return isLoggedIn ? AppRoutePaths.home : AppRoutePaths.login;
+    return isLoggedIn ? AppRoutePaths.discover : AppRoutePaths.login;
   }
 
   if (!isLoggedIn && !goingToLogin && !goingToRegister) {
     return AppRoutePaths.login;
   }
   if (isLoggedIn && (goingToLogin || goingToRegister)) {
-    return AppRoutePaths.home;
+    return AppRoutePaths.discover;
   }
   return null;
 }
@@ -133,8 +179,8 @@ class UnknownRoutePage extends StatelessWidget {
               Text(context.language.errorNotFound, textAlign: TextAlign.center),
               SizedBox(height: AppSize.spaceLg),
               ElevatedButton(
-                onPressed: () => context.go(AppRoutePaths.home),
-                child: Text(context.language.homeTitle),
+                onPressed: () => context.go(AppRoutePaths.discover),
+                child: Text(context.language.tripsDiscoverTab),
               ),
             ],
           ),

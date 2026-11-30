@@ -20,7 +20,9 @@ the app builds the session user from JWT `sub` + login email.
 
 ## Storage keys
 
-`auth_token`, `refresh_token`, `user_id`, `user_email`.
+Session: `auth_token`, `refresh_token`, `user_id`, `user_email`.  
+Remember me: `remember_me`, `remembered_email`, `remembered_password`
+(survive logout; cleared only when login succeeds with the box unchecked).
 
 ## Routes
 

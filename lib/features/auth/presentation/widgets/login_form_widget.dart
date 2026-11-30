@@ -11,6 +11,8 @@ class LoginFormWidget extends StatelessWidget {
     required this.formKey,
     required this.emailController,
     required this.passwordController,
+    required this.rememberMe,
+    required this.onRememberMeChanged,
     required this.isSubmitting,
     required this.onSubmit,
     super.key,
@@ -19,6 +21,8 @@ class LoginFormWidget extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController emailController;
   final TextEditingController passwordController;
+  final bool rememberMe;
+  final ValueChanged<bool> onRememberMeChanged;
   final bool isSubmitting;
   final VoidCallback onSubmit;
 
@@ -64,7 +68,21 @@ class LoginFormWidget extends StatelessWidget {
               return null;
             },
           ),
-          SizedBox(height: AppSize.space2xl),
+          SizedBox(height: AppSize.spaceSm),
+          CheckboxListTile(
+            value: rememberMe,
+            onChanged: isSubmitting
+                ? null
+                : (value) => onRememberMeChanged(value ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: Text(
+              language.loginRememberMe,
+              style: context.textStyle.bodyMedium,
+            ),
+          ),
+          SizedBox(height: AppSize.spaceLg),
           ElevatedButton(
             onPressed: isSubmitting ? null : onSubmit,
             child: isSubmitting

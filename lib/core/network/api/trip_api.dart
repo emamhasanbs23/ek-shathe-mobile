@@ -1,0 +1,73 @@
+import 'package:dio/dio.dart';
+import 'package:ek_shathe_mobile/core/network/api/api_endpoints.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/create_trip_request.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/join_request_body.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/update_trip_status_request.dart';
+import 'package:retrofit/retrofit.dart';
+
+part 'trip_api.g.dart';
+
+@RestApi()
+abstract class TripApi {
+  factory TripApi(Dio dio, {String baseUrl}) = _TripApi;
+
+  @POST(TripEndpoints.trips)
+  Future<TripResponse> createTrip(
+    @Body() CreateTripRequest request, {
+    CancelToken? cancelToken,
+  });
+
+  @GET(TripEndpoints.mine)
+  Future<TripListResponse> listMine({CancelToken? cancelToken});
+
+  @GET(TripEndpoints.discover)
+  Future<TripListResponse> discover({CancelToken? cancelToken});
+
+  @GET('/api/v1/trips/{tripId}')
+  Future<TripResponse> getTrip(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/join-requests')
+  Future<JoinRequestResponse> createJoinRequest(
+    @Path('tripId') int tripId,
+    @Body() JoinRequestBody body, {
+    CancelToken? cancelToken,
+  });
+
+  @GET('/api/v1/trips/{tripId}/join-requests')
+  Future<JoinRequestListResponse> listJoinRequests(
+    @Path('tripId') int tripId, {
+    @Query('status') String? status,
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/join-requests/{requestId}/accept')
+  Future<AcceptJoinResponse> acceptJoinRequest(
+    @Path('tripId') int tripId,
+    @Path('requestId') int requestId, {
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/join-requests/{requestId}/reject')
+  Future<JoinRequestResponse> rejectJoinRequest(
+    @Path('tripId') int tripId,
+    @Path('requestId') int requestId, {
+    CancelToken? cancelToken,
+  });
+
+  @GET('/api/v1/trips/{tripId}/members')
+  Future<MemberListResponse> listMembers(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
+
+  @PATCH('/api/v1/trips/{tripId}/status')
+  Future<TripResponse> updateStatus(
+    @Path('tripId') int tripId,
+    @Body() UpdateTripStatusRequest request, {
+    CancelToken? cancelToken,
+  });
+}

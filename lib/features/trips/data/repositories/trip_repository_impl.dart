@@ -1,0 +1,195 @@
+import 'package:ek_shathe_mobile/core/error/failures.dart';
+import 'package:ek_shathe_mobile/core/logger/app_logger.dart';
+import 'package:ek_shathe_mobile/core/network/api/trip_api.dart';
+import 'package:ek_shathe_mobile/core/network/network_guard.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/create_trip_request.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/join_request_body.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/update_trip_status_request.dart';
+import 'package:ek_shathe_mobile/features/trips/domain/repositories/trip_repository.dart';
+import 'package:fpdart/fpdart.dart';
+
+class TripRepositoryImpl implements TripRepository {
+  TripRepositoryImpl({required TripApi api}) : _api = api;
+
+  final TripApi _api;
+
+  Future<Either<Failure, T>> _run<T>(
+    String tag,
+    Future<T> Function() action,
+  ) async {
+    try {
+      return Right(await action());
+    } on Failure catch (failure) {
+      AppLogger.w('$tag rejected: ${failure.message}');
+      return Left(failure);
+    } on Object catch (error, stackTrace) {
+      AppLogger.e(tag, error: error, stackTrace: stackTrace);
+      return const Left(UnexpectedFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, TripDto>> createTrip({
+    required String destination,
+    required String startDate,
+    required String endDate,
+    required int capacity,
+    String? title,
+    String? description,
+    String? origin,
+  }) {
+    return _run('TripRepository.createTrip', () async {
+      final response = await guardApi(
+        'TripRepository.createTrip',
+        () => _api.createTrip(
+          CreateTripRequest(
+            destination: destination,
+            startDate: startDate,
+            endDate: endDate,
+            capacity: capacity,
+            title: title,
+            description: description,
+            origin: origin,
+          ),
+        ),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<TripDto>>> listMine() {
+    return _run('TripRepository.listMine', () async {
+      final response = await guardApi(
+        'TripRepository.listMine',
+        _api.listMine,
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<TripDto>>> discover() {
+    return _run('TripRepository.discover', () async {
+      final response = await guardApi(
+        'TripRepository.discover',
+        _api.discover,
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripDto>> getTrip(int tripId) {
+    return _run('TripRepository.getTrip', () async {
+      final response = await guardApi(
+        'TripRepository.getTrip',
+        () => _api.getTrip(tripId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, JoinRequestDto>> createJoinRequest({
+    required int tripId,
+    String? message,
+  }) {
+    return _run('TripRepository.createJoinRequest', () async {
+      final response = await guardApi(
+        'TripRepository.createJoinRequest',
+        () => _api.createJoinRequest(
+          tripId,
+          JoinRequestBody(message: message),
+        ),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<JoinRequestDto>>> listJoinRequests({
+    required int tripId,
+    String? status,
+  }) {
+    return _run('TripRepository.listJoinRequests', () async {
+      final response = await guardApi(
+        'TripRepository.listJoinRequests',
+        () => _api.listJoinRequests(tripId, status: status),
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, AcceptJoinData>> acceptJoinRequest({
+    required int tripId,
+    required int requestId,
+  }) {
+    return _run('TripRepository.acceptJoinRequest', () async {
+      final response = await guardApi(
+        'TripRepository.acceptJoinRequest',
+        () => _api.acceptJoinRequest(tripId, requestId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, JoinRequestDto>> rejectJoinRequest({
+    required int tripId,
+    required int requestId,
+  }) {
+    return _run('TripRepository.rejectJoinRequest', () async {
+      final response = await guardApi(
+        'TripRepository.rejectJoinRequest',
+        () => _api.rejectJoinRequest(tripId, requestId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<TripMemberDto>>> listMembers(int tripId) {
+    return _run('TripRepository.listMembers', () async {
+      final response = await guardApi(
+        'TripRepository.listMembers',
+        () => _api.listMembers(tripId),
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripDto>> updateStatus({
+    required int tripId,
+    required String status,
+  }) {
+    return _run('TripRepository.updateStatus', () async {
+      final response = await guardApi(
+        'TripRepository.updateStatus',
+        () => _api.updateStatus(
+          tripId,
+          UpdateTripStatusRequest(status: status),
+        ),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+}
