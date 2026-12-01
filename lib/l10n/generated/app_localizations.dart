@@ -619,6 +619,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get tripsActionSuccess;
+
+  /// No description provided for @tripsExpensesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get tripsExpensesAction;
+
+  /// No description provided for @tripsBalancesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances & settle'**
+  String get tripsBalancesAction;
+
+  /// No description provided for @expensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTitle;
+
+  /// No description provided for @expensesCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expensesCreateTitle;
+
+  /// No description provided for @expensesDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expensesDetailTitle;
+
+  /// No description provided for @expensesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet.'**
+  String get expensesEmpty;
+
+  /// No description provided for @expensesLedgerLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger is locked after settlement.'**
+  String get expensesLedgerLocked;
+
+  /// No description provided for @expensesTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get expensesTitleLabel;
+
+  /// No description provided for @expensesAmountBdtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (BDT)'**
+  String get expensesAmountBdtLabel;
+
+  /// No description provided for @expensesTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get expensesTypeLabel;
+
+  /// No description provided for @expensesTypeShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get expensesTypeShared;
+
+  /// No description provided for @expensesTypePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get expensesTypePersonal;
+
+  /// No description provided for @expensesPaidByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get expensesPaidByLabel;
+
+  /// No description provided for @expensesParticipantsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get expensesParticipantsLabel;
+
+  /// No description provided for @expensesCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save expense'**
+  String get expensesCreateSubmit;
+
+  /// No description provided for @expensesFormIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill all required fields.'**
+  String get expensesFormIncomplete;
+
+  /// No description provided for @expensesSelectParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one participant.'**
+  String get expensesSelectParticipants;
+
+  /// No description provided for @expensesSharesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get expensesSharesTitle;
+
+  /// No description provided for @expensesAdjustmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustments'**
+  String get expensesAdjustmentsTitle;
+
+  /// No description provided for @expensesNoAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'No adjustments yet.'**
+  String get expensesNoAdjustments;
+
+  /// No description provided for @expensesAdjustmentAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment amount (BDT)'**
+  String get expensesAdjustmentAmountLabel;
+
+  /// No description provided for @expensesAdjustmentReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get expensesAdjustmentReasonLabel;
+
+  /// No description provided for @expensesAddAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add adjustment'**
+  String get expensesAddAdjustment;
+
+  /// No description provided for @settlementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances & settle'**
+  String get settlementsTitle;
+
+  /// No description provided for @settlementsBalancesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get settlementsBalancesTitle;
+
+  /// No description provided for @settlementsNoBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'No balance data yet.'**
+  String get settlementsNoBalances;
+
+  /// No description provided for @settlementsGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip & settle'**
+  String get settlementsGenerate;
+
+  /// No description provided for @settlementsGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip ended — settling transfers'**
+  String get settlementsGenerated;
+
+  /// No description provided for @settlementsWaitingOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the organizer to end the trip and settle.'**
+  String get settlementsWaitingOrganizer;
+
+  /// No description provided for @settlementsTransfersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested transfers'**
+  String get settlementsTransfersTitle;
+
+  /// No description provided for @settlementsMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get settlementsMarkPaid;
+
+  /// No description provided for @settlementsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm received'**
+  String get settlementsConfirm;
+
+  /// No description provided for @tripsEndAndSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip & settle'**
+  String get tripsEndAndSettle;
+
+  /// No description provided for @tripsCompleteTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete trip'**
+  String get tripsCompleteTrip;
+
+  /// No description provided for @tripsSettlingBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Settling — confirm transfers to finish.'**
+  String get tripsSettlingBanner;
+
+  /// No description provided for @tripsAllSettledBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'All transfers confirmed. Organizer can complete the trip.'**
+  String get tripsAllSettledBanner;
+
+  /// No description provided for @tripsCompletedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is completed.'**
+  String get tripsCompletedBanner;
+
+  /// No description provided for @tripsSettlingReadOnlyExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses are locked while settling.'**
+  String get tripsSettlingReadOnlyExpenses;
+
+  /// No description provided for @settlementsCompleteTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete trip'**
+  String get settlementsCompleteTrip;
+
+  /// No description provided for @settlementsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip completed'**
+  String get settlementsCompleted;
+
+  /// No description provided for @settlementsAllConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'All transfers are confirmed.'**
+  String get settlementsAllConfirmed;
 }
 
 class _AppLocalizationsDelegate

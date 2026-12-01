@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TripMemberDto {
 
- int get id; int get tripId; int get userId; String get role; String get status; DateTime? get joinedAt; DateTime? get createdAt; DateTime? get updatedAt;
+ int get id; int get tripId; int get userId; String? get userName; String get role; String get status; DateTime? get joinedAt; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of TripMemberDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $TripMemberDtoCopyWith<TripMemberDto> get copyWith => _$TripMemberDtoCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as TripMemberDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMemberDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.joinedAt, _this.joinedAt) || other.joinedAt == _this.joinedAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMemberDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.userName, _this.userName) || other.userName == _this.userName)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.joinedAt, _this.joinedAt) || other.joinedAt == _this.joinedAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as TripMemberDto;
-  return Object.hash(runtimeType,_this.id,_this.tripId,_this.userId,_this.role,_this.status,_this.joinedAt,_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.tripId,_this.userId,_this.userName,_this.role,_this.status,_this.joinedAt,_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as TripMemberDto;
-  return 'TripMemberDto(id: ${_this.id}, tripId: ${_this.tripId}, userId: ${_this.userId}, role: ${_this.role}, status: ${_this.status}, joinedAt: ${_this.joinedAt}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'TripMemberDto(id: ${_this.id}, tripId: ${_this.tripId}, userId: ${_this.userId}, userName: ${_this.userName}, role: ${_this.role}, status: ${_this.status}, joinedAt: ${_this.joinedAt}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $TripMemberDtoCopyWith<$Res>  {
   factory $TripMemberDtoCopyWith(TripMemberDto value, $Res Function(TripMemberDto) _then) = _$TripMemberDtoCopyWithImpl;
 @useResult
 $Res call({
- int id, int tripId, int userId, String role, String status, DateTime? joinedAt, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int userId, String? userName, String role, String status, DateTime? joinedAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -71,12 +71,13 @@ class _$TripMemberDtoCopyWithImpl<$Res>
 
 /// Create a copy of TripMemberDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? role = null,Object? status = null,Object? joinedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? role = null,Object? status = null,Object? joinedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(TripMemberDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as int,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
+as String?,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,joinedAt: freezed == joinedAt ? _self.joinedAt : joinedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -166,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TripMemberDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -187,10 +188,10 @@ return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _TripMemberDto():
-return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +208,10 @@ return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int userId,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int userId,  String? userName,  String role,  String status,  DateTime? joinedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _TripMemberDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.role,_that.status,_that.joinedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -222,12 +223,13 @@ return $default(_that.id,_that.tripId,_that.userId,_that.role,_that.status,_that
 @JsonSerializable()
 
 class _TripMemberDto implements TripMemberDto {
-  const _TripMemberDto({required this.id, required this.tripId, required this.userId, required this.role, required this.status, this.joinedAt, this.createdAt, this.updatedAt});
+  const _TripMemberDto({required this.id, required this.tripId, required this.userId, this.userName, required this.role, required this.status, this.joinedAt, this.createdAt, this.updatedAt});
   factory _TripMemberDto.fromJson(Map<String, dynamic> json) => _$TripMemberDtoFromJson(json);
 
 @override final  int id;
 @override final  int tripId;
 @override final  int userId;
+@override final  String? userName;
 @override final  String role;
 @override final  String status;
 @override final  DateTime? joinedAt;
@@ -247,18 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripMemberDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.joinedAt, joinedAt) || other.joinedAt == joinedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripMemberDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.joinedAt, joinedAt) || other.joinedAt == joinedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,tripId,userId,role,status,joinedAt,createdAt,updatedAt);
+    return Object.hash(runtimeType,id,tripId,userId,userName,role,status,joinedAt,createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'TripMemberDto(id: $id, tripId: $tripId, userId: $userId, role: $role, status: $status, joinedAt: $joinedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'TripMemberDto(id: $id, tripId: $tripId, userId: $userId, userName: $userName, role: $role, status: $status, joinedAt: $joinedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -269,7 +271,7 @@ abstract mixin class _$TripMemberDtoCopyWith<$Res> implements $TripMemberDtoCopy
   factory _$TripMemberDtoCopyWith(_TripMemberDto value, $Res Function(_TripMemberDto) _then) = __$TripMemberDtoCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int tripId, int userId, String role, String status, DateTime? joinedAt, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int userId, String? userName, String role, String status, DateTime? joinedAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -286,12 +288,13 @@ class __$TripMemberDtoCopyWithImpl<$Res>
 
 /// Create a copy of TripMemberDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? role = null,Object? status = null,Object? joinedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? role = null,Object? status = null,Object? joinedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_TripMemberDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as int,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
+as String?,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,joinedAt: freezed == joinedAt ? _self.joinedAt : joinedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable

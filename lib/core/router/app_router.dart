@@ -7,6 +7,10 @@ import 'package:ek_shathe_mobile/features/auth/presentation/register_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
+import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_page.dart';
+import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
+import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
+import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/create_trip_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/discover_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/my_trips_page.dart';
@@ -88,6 +92,52 @@ GoRouter appRouter(Ref ref) {
             return UnknownRoutePage(error: 'Invalid trip id');
           }
           return TripDetailPage(tripId: tripId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.tripExpenses,
+        name: TripRoutes.tripExpenses,
+        builder: (context, state) {
+          final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
+          if (tripId == null) {
+            return UnknownRoutePage(error: 'Invalid trip id');
+          }
+          return ExpenseListPage(tripId: tripId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.tripExpenseCreate,
+        name: TripRoutes.tripExpenseCreate,
+        builder: (context, state) {
+          final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
+          if (tripId == null) {
+            return UnknownRoutePage(error: 'Invalid trip id');
+          }
+          return CreateExpensePage(tripId: tripId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.tripExpenseDetail,
+        name: TripRoutes.tripExpenseDetail,
+        builder: (context, state) {
+          final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
+          final expenseId =
+              int.tryParse(state.pathParameters['expenseId'] ?? '');
+          if (tripId == null || expenseId == null) {
+            return UnknownRoutePage(error: 'Invalid expense route');
+          }
+          return ExpenseDetailPage(tripId: tripId, expenseId: expenseId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.tripBalances,
+        name: TripRoutes.tripBalances,
+        builder: (context, state) {
+          final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
+          if (tripId == null) {
+            return UnknownRoutePage(error: 'Invalid trip id');
+          }
+          return BalancesSettlementPage(tripId: tripId);
         },
       ),
       // Keep legacy `/` pointing at discover for old links.

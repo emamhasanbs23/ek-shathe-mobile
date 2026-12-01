@@ -18,4 +18,23 @@ abstract final class TripEndpoints {
       '/api/v1/trips/$tripId/join-requests/$requestId/reject';
   static String members(int tripId) => '/api/v1/trips/$tripId/members';
   static String status(int tripId) => '/api/v1/trips/$tripId/status';
+  static String complete(int tripId) => '/api/v1/trips/$tripId/complete';
+}
+
+abstract final class ExpenseEndpoints {
+  static String expenses(int tripId) => '/api/v1/trips/$tripId/expenses';
+  static String expense(int tripId, int expenseId) =>
+      '/api/v1/trips/$tripId/expenses/$expenseId';
+  static String adjustments(int tripId, int expenseId) =>
+      '/api/v1/trips/$tripId/expenses/$expenseId/adjustments';
+  static String balances(int tripId) => '/api/v1/trips/$tripId/balances';
+}
+
+abstract final class SettlementEndpoints {
+  static String settlements(int tripId) =>
+      '/api/v1/trips/$tripId/settlements';
+  static String markPaid(int tripId, int settlementId) =>
+      '/api/v1/trips/$tripId/settlements/$settlementId/mark-paid';
+  static String confirm(int tripId, int settlementId) =>
+      '/api/v1/trips/$tripId/settlements/$settlementId/confirm';
 }

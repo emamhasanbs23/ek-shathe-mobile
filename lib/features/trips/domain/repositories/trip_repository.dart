@@ -48,4 +48,6 @@ abstract class TripRepository {
     required int tripId,
     required String status,
   });
+
+  Future<Either<Failure, TripDto>> completeTrip(int tripId);
 }

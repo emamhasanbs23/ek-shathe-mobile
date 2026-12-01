@@ -280,4 +280,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripsActionSuccess => 'Done';
+
+  @override
+  String get tripsExpensesAction => 'Expenses';
+
+  @override
+  String get tripsBalancesAction => 'Balances & settle';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get expensesCreateTitle => 'Add expense';
+
+  @override
+  String get expensesDetailTitle => 'Expense';
+
+  @override
+  String get expensesEmpty => 'No expenses yet.';
+
+  @override
+  String get expensesLedgerLocked => 'Ledger is locked after settlement.';
+
+  @override
+  String get expensesTitleLabel => 'Title';
+
+  @override
+  String get expensesAmountBdtLabel => 'Amount (BDT)';
+
+  @override
+  String get expensesTypeLabel => 'Type';
+
+  @override
+  String get expensesTypeShared => 'Shared';
+
+  @override
+  String get expensesTypePersonal => 'Personal';
+
+  @override
+  String get expensesPaidByLabel => 'Paid by';
+
+  @override
+  String get expensesParticipantsLabel => 'Participants';
+
+  @override
+  String get expensesCreateSubmit => 'Save expense';
+
+  @override
+  String get expensesFormIncomplete => 'Please fill all required fields.';
+
+  @override
+  String get expensesSelectParticipants => 'Select at least one participant.';
+
+  @override
+  String get expensesSharesTitle => 'Shares';
+
+  @override
+  String get expensesAdjustmentsTitle => 'Adjustments';
+
+  @override
+  String get expensesNoAdjustments => 'No adjustments yet.';
+
+  @override
+  String get expensesAdjustmentAmountLabel => 'Adjustment amount (BDT)';
+
+  @override
+  String get expensesAdjustmentReasonLabel => 'Reason';
+
+  @override
+  String get expensesAddAdjustment => 'Add adjustment';
+
+  @override
+  String get settlementsTitle => 'Balances & settle';
+
+  @override
+  String get settlementsBalancesTitle => 'Balances';
+
+  @override
+  String get settlementsNoBalances => 'No balance data yet.';
+
+  @override
+  String get settlementsGenerate => 'End trip & settle';
+
+  @override
+  String get settlementsGenerated => 'Trip ended — settling transfers';
+
+  @override
+  String get settlementsWaitingOrganizer =>
+      'Waiting for the organizer to end the trip and settle.';
+
+  @override
+  String get settlementsTransfersTitle => 'Suggested transfers';
+
+  @override
+  String get settlementsMarkPaid => 'Mark paid';
+
+  @override
+  String get settlementsConfirm => 'Confirm received';
+
+  @override
+  String get tripsEndAndSettle => 'End trip & settle';
+
+  @override
+  String get tripsCompleteTrip => 'Complete trip';
+
+  @override
+  String get tripsSettlingBanner => 'Settling — confirm transfers to finish.';
+
+  @override
+  String get tripsAllSettledBanner =>
+      'All transfers confirmed. Organizer can complete the trip.';
+
+  @override
+  String get tripsCompletedBanner => 'This trip is completed.';
+
+  @override
+  String get tripsSettlingReadOnlyExpenses =>
+      'Expenses are locked while settling.';
+
+  @override
+  String get settlementsCompleteTrip => 'Complete trip';
+
+  @override
+  String get settlementsCompleted => 'Trip completed';
+
+  @override
+  String get settlementsAllConfirmed => 'All transfers are confirmed.';
 }

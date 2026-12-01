@@ -1,11 +1,15 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
+import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
+import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/user_display_name.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,7 +52,8 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
   @override
   Widget build(BuildContext context) {
     final detailAsync = ref.watch(tripDetailProvider(widget.tripId));
-    final actionBusy = ref.watch(tripActionControllerProvider).isLoading;
+    final actionBusy = ref.watch(tripActionControllerProvider).isLoading ||
+        ref.watch(settlementActionControllerProvider).isLoading;
     final dateFormat = DateFormat.yMMMd();
 
     return Scaffold(
@@ -82,6 +87,13 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
           final title = (trip.title?.trim().isNotEmpty ?? false)
               ? trip.title!.trim()
               : trip.destination;
+          final settlement =
+              ref.watch(tripSettlementProvider(widget.tripId)).value;
+          final allConfirmed = settlement != null &&
+              (settlement.settlements.isEmpty ||
+                  settlement.settlements.every(
+                    (s) => s.payment?.status == 'CONFIRMED',
+                  ));
 
           return RefreshIndicator(
             onRefresh: () async =>
@@ -120,6 +132,103 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
                     trip.description!.trim().isNotEmpty) ...[
                   SizedBox(height: AppSize.spaceMd),
                   Text(trip.description!),
+                ],
+                if (trip.status == 'SETTLING') ...[
+                  SizedBox(height: AppSize.spaceMd),
+                  Text(
+                    allConfirmed
+                        ? context.language.tripsAllSettledBanner
+                        : context.language.tripsSettlingBanner,
+                    style: context.textStyle.bodyMedium.copyWith(
+                      color: context.color.textSecondary,
+                    ),
+                  ),
+                ],
+                if (trip.status == 'COMPLETED') ...[
+                  SizedBox(height: AppSize.spaceMd),
+                  Text(
+                    context.language.tripsCompletedBanner,
+                    style: context.textStyle.bodyMedium.copyWith(
+                      color: context.color.textSecondary,
+                    ),
+                  ),
+                ],
+                if ((detail.role == TripViewerRole.organizer ||
+                        detail.role == TripViewerRole.member) &&
+                    (trip.status == 'STARTED' ||
+                        trip.status == 'SETTLING' ||
+                        trip.status == 'COMPLETED')) ...[
+                  SizedBox(height: AppSize.spaceLg),
+                  ElevatedButton(
+                    onPressed: () => context.push(
+                      AppRoutePaths.tripExpensesPath(widget.tripId),
+                    ),
+                    child: Text(context.language.tripsExpensesAction),
+                  ),
+                  SizedBox(height: AppSize.spaceSm),
+                  OutlinedButton(
+                    onPressed: () => context.push(
+                      AppRoutePaths.tripBalancesPath(widget.tripId),
+                    ),
+                    child: Text(context.language.tripsBalancesAction),
+                  ),
+                ],
+                if (detail.role == TripViewerRole.organizer &&
+                    trip.status == 'STARTED') ...[
+                  SizedBox(height: AppSize.spaceMd),
+                  ElevatedButton(
+                    onPressed: actionBusy
+                        ? null
+                        : () async {
+                            final result = await ref
+                                .read(
+                                  settlementActionControllerProvider.notifier,
+                                )
+                                .generate(widget.tripId);
+                            if (!mounted) return;
+                            final messenger = ScaffoldMessenger.of(context);
+                            if (result == null) {
+                              final err =
+                                  ref.read(settlementActionControllerProvider)
+                                      .error;
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    err is Failure
+                                        ? err.toMessage(context)
+                                        : context.language.errorUnexpected,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    context.language.settlementsGenerated,
+                                  ),
+                                ),
+                              );
+                              ref.invalidate(
+                                tripDetailProvider(widget.tripId),
+                              );
+                            }
+                          },
+                    child: Text(context.language.tripsEndAndSettle),
+                  ),
+                ],
+                if (detail.role == TripViewerRole.organizer &&
+                    trip.status == 'SETTLING') ...[
+                  SizedBox(height: AppSize.spaceMd),
+                  ElevatedButton(
+                    onPressed: actionBusy || !allConfirmed
+                        ? null
+                        : () => _runAction(
+                              () => ref
+                                  .read(tripActionControllerProvider.notifier)
+                                  .completeTrip(tripId: widget.tripId),
+                            ),
+                    child: Text(context.language.tripsCompleteTrip),
+                  ),
                 ],
                 SizedBox(height: AppSize.spaceLg),
                 Text(
@@ -167,7 +276,8 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
                       ),
                     ),
                 ],
-                if (detail.role == TripViewerRole.organizer) ...[
+                if (detail.role == TripViewerRole.organizer &&
+                    trip.status == 'OPEN') ...[
                   SizedBox(height: AppSize.spaceLg),
                   Text(
                     context.language.tripsPendingRequestsTitle,
@@ -189,45 +299,43 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
                     ...detail.pendingRequests.map(
                       (request) => _pendingTile(request, actionBusy),
                     ),
-                  if (trip.status == 'OPEN') ...[
-                    SizedBox(height: AppSize.spaceLg),
-                    ElevatedButton(
-                      onPressed: actionBusy || trip.memberCount < 2
-                          ? null
-                          : () => _runAction(
-                                () => ref
-                                    .read(tripActionControllerProvider.notifier)
-                                    .updateStatus(
-                                      tripId: widget.tripId,
-                                      status: 'STARTED',
-                                    ),
-                              ),
-                      child: Text(context.language.tripsStartTrip),
-                    ),
-                    if (trip.memberCount < 2) ...[
-                      SizedBox(height: AppSize.spaceXs),
-                      Text(
-                        context.language.tripsStartNeedsMembers,
-                        style: context.textStyle.bodyMedium.copyWith(
-                          color: context.color.textSecondary,
-                        ),
+                  SizedBox(height: AppSize.spaceLg),
+                  ElevatedButton(
+                    onPressed: actionBusy || trip.memberCount < 2
+                        ? null
+                        : () => _runAction(
+                              () => ref
+                                  .read(tripActionControllerProvider.notifier)
+                                  .updateStatus(
+                                    tripId: widget.tripId,
+                                    status: 'STARTED',
+                                  ),
+                            ),
+                    child: Text(context.language.tripsStartTrip),
+                  ),
+                  if (trip.memberCount < 2) ...[
+                    SizedBox(height: AppSize.spaceXs),
+                    Text(
+                      context.language.tripsStartNeedsMembers,
+                      style: context.textStyle.bodyMedium.copyWith(
+                        color: context.color.textSecondary,
                       ),
-                    ],
-                    SizedBox(height: AppSize.spaceSm),
-                    OutlinedButton(
-                      onPressed: actionBusy
-                          ? null
-                          : () => _runAction(
-                                () => ref
-                                    .read(tripActionControllerProvider.notifier)
-                                    .updateStatus(
-                                      tripId: widget.tripId,
-                                      status: 'CANCELLED',
-                                    ),
-                              ),
-                      child: Text(context.language.tripsCancelTrip),
                     ),
                   ],
+                  SizedBox(height: AppSize.spaceSm),
+                  OutlinedButton(
+                    onPressed: actionBusy
+                        ? null
+                        : () => _runAction(
+                              () => ref
+                                  .read(tripActionControllerProvider.notifier)
+                                  .updateStatus(
+                                    tripId: widget.tripId,
+                                    status: 'CANCELLED',
+                                  ),
+                            ),
+                    child: Text(context.language.tripsCancelTrip),
+                  ),
                 ],
               ],
             ),
@@ -241,7 +349,9 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.person_outline),
-      title: Text('User #${member.userId}'),
+      title: Text(
+        userDisplayName(member.userId, userName: member.userName),
+      ),
       subtitle: Text(member.role),
     );
   }
@@ -254,7 +364,9 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('User #${request.userId}'),
+            Text(
+              userDisplayName(request.userId, userName: request.userName),
+            ),
             if (request.message != null && request.message!.trim().isNotEmpty)
               Text(
                 request.message!,
@@ -263,34 +375,40 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
                 ),
               ),
             SizedBox(height: AppSize.spaceSm),
+            // material_ui filled/outlined buttons use min width Infinity;
+            // a bare Row passes unbounded width and crashes layout.
             Row(
               children: [
-                ElevatedButton(
-                  onPressed: actionBusy
-                      ? null
-                      : () => _runAction(
-                            () => ref
-                                .read(tripActionControllerProvider.notifier)
-                                .accept(
-                                  tripId: widget.tripId,
-                                  requestId: request.id,
-                                ),
-                          ),
-                  child: Text(context.language.tripsAccept),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: actionBusy
+                        ? null
+                        : () => _runAction(
+                              () => ref
+                                  .read(tripActionControllerProvider.notifier)
+                                  .accept(
+                                    tripId: widget.tripId,
+                                    requestId: request.id,
+                                  ),
+                            ),
+                    child: Text(context.language.tripsAccept),
+                  ),
                 ),
                 SizedBox(width: AppSize.spaceSm),
-                OutlinedButton(
-                  onPressed: actionBusy
-                      ? null
-                      : () => _runAction(
-                            () => ref
-                                .read(tripActionControllerProvider.notifier)
-                                .reject(
-                                  tripId: widget.tripId,
-                                  requestId: request.id,
-                                ),
-                          ),
-                  child: Text(context.language.tripsReject),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: actionBusy
+                        ? null
+                        : () => _runAction(
+                              () => ref
+                                  .read(tripActionControllerProvider.notifier)
+                                  .reject(
+                                    tripId: widget.tripId,
+                                    requestId: request.id,
+                                  ),
+                            ),
+                    child: Text(context.language.tripsReject),
+                  ),
                 ),
               ],
             ),

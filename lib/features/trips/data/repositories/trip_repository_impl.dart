@@ -192,4 +192,17 @@ class TripRepositoryImpl implements TripRepository {
       return data;
     });
   }
+
+  @override
+  Future<Either<Failure, TripDto>> completeTrip(int tripId) {
+    return _run('TripRepository.completeTrip', () async {
+      final response = await guardApi(
+        'TripRepository.completeTrip',
+        () => _api.completeTrip(tripId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
 }

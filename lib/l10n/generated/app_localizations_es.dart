@@ -280,4 +280,136 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tripsActionSuccess => 'Listo';
+
+  @override
+  String get tripsExpensesAction => 'Gastos';
+
+  @override
+  String get tripsBalancesAction => 'Saldos y liquidación';
+
+  @override
+  String get expensesTitle => 'Gastos';
+
+  @override
+  String get expensesCreateTitle => 'Añadir gasto';
+
+  @override
+  String get expensesDetailTitle => 'Gasto';
+
+  @override
+  String get expensesEmpty => 'Aún no hay gastos.';
+
+  @override
+  String get expensesLedgerLocked =>
+      'El libro está bloqueado tras la liquidación.';
+
+  @override
+  String get expensesTitleLabel => 'Título';
+
+  @override
+  String get expensesAmountBdtLabel => 'Importe (BDT)';
+
+  @override
+  String get expensesTypeLabel => 'Tipo';
+
+  @override
+  String get expensesTypeShared => 'Compartido';
+
+  @override
+  String get expensesTypePersonal => 'Personal';
+
+  @override
+  String get expensesPaidByLabel => 'Pagado por';
+
+  @override
+  String get expensesParticipantsLabel => 'Participantes';
+
+  @override
+  String get expensesCreateSubmit => 'Guardar gasto';
+
+  @override
+  String get expensesFormIncomplete =>
+      'Completa todos los campos obligatorios.';
+
+  @override
+  String get expensesSelectParticipants =>
+      'Selecciona al menos un participante.';
+
+  @override
+  String get expensesSharesTitle => 'Cuotas';
+
+  @override
+  String get expensesAdjustmentsTitle => 'Ajustes';
+
+  @override
+  String get expensesNoAdjustments => 'Aún no hay ajustes.';
+
+  @override
+  String get expensesAdjustmentAmountLabel => 'Importe del ajuste (BDT)';
+
+  @override
+  String get expensesAdjustmentReasonLabel => 'Motivo';
+
+  @override
+  String get expensesAddAdjustment => 'Añadir ajuste';
+
+  @override
+  String get settlementsTitle => 'Saldos y liquidación';
+
+  @override
+  String get settlementsBalancesTitle => 'Saldos';
+
+  @override
+  String get settlementsNoBalances => 'Aún no hay datos de saldo.';
+
+  @override
+  String get settlementsGenerate => 'Terminar viaje y liquidar';
+
+  @override
+  String get settlementsGenerated =>
+      'Viaje terminado — liquidando transferencias';
+
+  @override
+  String get settlementsWaitingOrganizer =>
+      'Esperando a que el organizador termine el viaje y liquide.';
+
+  @override
+  String get settlementsTransfersTitle => 'Transferencias sugeridas';
+
+  @override
+  String get settlementsMarkPaid => 'Marcar como pagado';
+
+  @override
+  String get settlementsConfirm => 'Confirmar recibido';
+
+  @override
+  String get tripsEndAndSettle => 'Terminar viaje y liquidar';
+
+  @override
+  String get tripsCompleteTrip => 'Completar viaje';
+
+  @override
+  String get tripsSettlingBanner =>
+      'Liquidando — confirma las transferencias para finalizar.';
+
+  @override
+  String get tripsAllSettledBanner =>
+      'Todas las transferencias confirmadas. El organizador puede completar el viaje.';
+
+  @override
+  String get tripsCompletedBanner => 'Este viaje está completado.';
+
+  @override
+  String get tripsSettlingReadOnlyExpenses =>
+      'Los gastos están bloqueados durante la liquidación.';
+
+  @override
+  String get settlementsCompleteTrip => 'Completar viaje';
+
+  @override
+  String get settlementsCompleted => 'Viaje completado';
+
+  @override
+  String get settlementsAllConfirmed =>
+      'Todas las transferencias están confirmadas.';
 }

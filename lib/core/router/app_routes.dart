@@ -6,10 +6,20 @@ abstract final class AppRoutePaths {
   static const myTrips = '/my-trips';
   static const createTrip = '/trips/create';
   static const tripDetail = '/trips/:tripId';
+  static const tripExpenses = '/trips/:tripId/expenses';
+  static const tripExpenseCreate = '/trips/:tripId/expenses/create';
+  static const tripExpenseDetail = '/trips/:tripId/expenses/:expenseId';
+  static const tripBalances = '/trips/:tripId/balances';
   static const login = '/login';
   static const register = '/register';
 
   static String tripDetailPath(int tripId) => '/trips/$tripId';
+  static String tripExpensesPath(int tripId) => '/trips/$tripId/expenses';
+  static String tripExpenseCreatePath(int tripId) =>
+      '/trips/$tripId/expenses/create';
+  static String tripExpenseDetailPath(int tripId, int expenseId) =>
+      '/trips/$tripId/expenses/$expenseId';
+  static String tripBalancesPath(int tripId) => '/trips/$tripId/balances';
 }
 
 /// GoRouter name constants for auth-related routes.
@@ -29,6 +39,10 @@ class TripRoutes {
   static const myTrips = 'myTrips';
   static const createTrip = 'createTrip';
   static const tripDetail = 'tripDetail';
+  static const tripExpenses = 'tripExpenses';
+  static const tripExpenseCreate = 'tripExpenseCreate';
+  static const tripExpenseDetail = 'tripExpenseDetail';
+  static const tripBalances = 'tripBalances';
 }
 
 /// GoRouter name constants for the home shell (legacy).

@@ -11,6 +11,7 @@ _TripMemberDto _$TripMemberDtoFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       tripId: (json['tripId'] as num).toInt(),
       userId: (json['userId'] as num).toInt(),
+      userName: json['userName'] as String?,
       role: json['role'] as String,
       status: json['status'] as String,
       joinedAt: json['joinedAt'] == null
@@ -29,6 +30,7 @@ Map<String, dynamic> _$TripMemberDtoToJson(_TripMemberDto instance) =>
       'id': instance.id,
       'tripId': instance.tripId,
       'userId': instance.userId,
+      'userName': instance.userName,
       'role': instance.role,
       'status': instance.status,
       'joinedAt': instance.joinedAt?.toIso8601String(),

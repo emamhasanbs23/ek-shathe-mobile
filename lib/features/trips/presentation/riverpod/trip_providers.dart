@@ -83,7 +83,7 @@ Future<TripDetailView> tripDetail(Ref ref, int tripId) async {
           : TripViewerRole.nonMember;
 
   var pending = <JoinRequestDto>[];
-  if (isOrganizer) {
+  if (isOrganizer && trip.status == 'OPEN') {
     final pendingResult = await repo.listJoinRequests(
       tripId: tripId,
       status: 'PENDING',
@@ -198,6 +198,15 @@ class TripActionController extends _$TripActionController {
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, 'status'),
+    };
+  }
+
+  Future<bool> completeTrip({required int tripId}) async {
+    state = const AsyncLoading();
+    final result = await ref.read(tripRepositoryProvider).completeTrip(tripId);
+    return switch (result) {
+      Left(:final value) => _fail(value),
+      Right() => _ok(tripId, 'completed'),
     };
   }
 

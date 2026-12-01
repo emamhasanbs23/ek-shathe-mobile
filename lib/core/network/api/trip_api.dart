@@ -70,4 +70,10 @@ abstract class TripApi {
     @Body() UpdateTripStatusRequest request, {
     CancelToken? cancelToken,
   });
+
+  @POST('/api/v1/trips/{tripId}/complete')
+  Future<TripResponse> completeTrip(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
 }
