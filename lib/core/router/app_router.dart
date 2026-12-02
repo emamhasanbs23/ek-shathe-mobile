@@ -11,6 +11,7 @@ import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_p
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
+import 'package:ek_shathe_mobile/features/notifications/presentation/notifications_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/create_trip_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/discover_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/my_trips_page.dart';
@@ -72,6 +73,15 @@ GoRouter appRouter(Ref ref) {
                 path: AppRoutePaths.myTrips,
                 name: TripRoutes.myTrips,
                 builder: (_, _) => const MyTripsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutePaths.notifications,
+                name: TripRoutes.notifications,
+                builder: (_, _) => const NotificationsPage(),
               ),
             ],
           ),

@@ -224,7 +224,7 @@ final class TripDetailProvider
   }
 }
 
-String _$tripDetailHash() => r'bc8beb6176404f9b2ffb0f6454a24208bc9d138c';
+String _$tripDetailHash() => r'd2fda394b7d48904d5a4d5e8d59d80a7afde7179';
 
 final class TripDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<TripDetailView>, int> {
@@ -330,7 +330,7 @@ final class TripActionControllerProvider
 }
 
 String _$tripActionControllerHash() =>
-    r'3e126502e168d32ae893e46a39b3a8f1c583ce76';
+    r'cac085ffaabc02f1b78e424dc8111f8f5143448a';
 
 abstract class _$TripActionController extends $Notifier<AsyncValue<String?>> {
   AsyncValue<String?> build();

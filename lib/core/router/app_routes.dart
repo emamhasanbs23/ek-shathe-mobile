@@ -4,6 +4,7 @@ abstract final class AppRoutePaths {
   static const home = '/';
   static const discover = '/discover';
   static const myTrips = '/my-trips';
+  static const notifications = '/notifications';
   static const createTrip = '/trips/create';
   static const tripDetail = '/trips/:tripId';
   static const tripExpenses = '/trips/:tripId/expenses';
@@ -37,6 +38,7 @@ class TripRoutes {
 
   static const discover = 'discover';
   static const myTrips = 'myTrips';
+  static const notifications = 'notifications';
   static const createTrip = 'createTrip';
   static const tripDetail = 'tripDetail';
   static const tripExpenses = 'tripExpenses';

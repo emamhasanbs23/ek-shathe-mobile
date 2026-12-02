@@ -182,6 +182,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tripsMyTripsTab => 'Mis viajes';
 
   @override
+  String get notificationsTab => 'Avisos';
+
+  @override
+  String get notificationsTitle => 'Notificaciones';
+
+  @override
+  String get notificationsEmpty => 'Aún no hay notificaciones.';
+
+  @override
+  String get notificationsMarkAllRead => 'Marcar todo leído';
+
+  @override
   String get tripsDiscoverTitle => 'Explorar viajes';
 
   @override

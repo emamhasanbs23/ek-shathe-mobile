@@ -329,7 +329,6 @@ class _TripApi implements TripApi {
     return _value;
   }
 
-
   @override
   Future<TripResponse> completeTrip(
     int tripId, {
