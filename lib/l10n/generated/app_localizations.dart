@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Not found'**
   String get errorNotFound;
 
+  /// No description provided for @errorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get errorTitle;
+
   /// No description provided for @errorNoConnection.
   ///
   /// In en, this message translates to:
@@ -374,6 +380,24 @@ abstract class AppLocalizations {
   /// **'Remember me'**
   String get loginRememberMe;
 
+  /// No description provided for @loginWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginWelcomeTitle;
+
+  /// No description provided for @loginWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue your journey'**
+  String get loginWelcomeSubtitle;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get loginNoAccount;
+
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
@@ -404,10 +428,28 @@ abstract class AppLocalizations {
   /// **'Sign up'**
   String get registerSubmit;
 
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join us and start planning your adventures'**
+  String get registerSubtitle;
+
+  /// No description provided for @registerPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least 8 characters'**
+  String get registerPasswordHint;
+
+  /// No description provided for @registerHaveAccountPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get registerHaveAccountPrefix;
+
   /// No description provided for @registerHaveAccount.
   ///
   /// In en, this message translates to:
-  /// **'Already have an account? Sign in'**
+  /// **'Sign in'**
   String get registerHaveAccount;
 
   /// No description provided for @registerSuccess.

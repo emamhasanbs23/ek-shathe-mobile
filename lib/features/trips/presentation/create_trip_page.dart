@@ -2,6 +2,7 @@ import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -133,8 +134,9 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
     final creating = ref.watch(createTripControllerProvider).isLoading;
     final dateFormat = DateFormat.yMMMd();
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.language.tripsCreateTitle)),
+    return CurvedAppBarScaffold(
+      title: context.language.tripsCreateTitle,
+      showBackButton: true,
       body: Form(
         key: _formKey,
         child: ListView(

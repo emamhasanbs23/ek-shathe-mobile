@@ -2,6 +2,7 @@ import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/money_format.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense_providers.dart';
@@ -62,38 +63,37 @@ class _ExpenseDetailPageState extends ConsumerState<ExpenseDetailPage> {
         userId != null &&
         (userId == expense.createdBy || userId == organizerId);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(context.language.expensesDetailTitle),
-        actions: [
-          if (canMutate)
-            IconButton(
-              onPressed: busy
-                  ? null
-                  : () async {
-                      final ok = await ref
-                          .read(expenseActionControllerProvider.notifier)
-                          .delete(
-                            tripId: widget.tripId,
-                            expenseId: widget.expenseId,
-                          );
-                      if (!mounted) return;
-                      if (ok) {
-                        context.pop();
-                      } else {
-                        final err =
-                            ref.read(expenseActionControllerProvider).error;
-                        await _showMessage(
-                          err is Failure
-                              ? err.message
-                              : context.language.errorUnexpected,
+    return CurvedAppBarScaffold(
+      title: context.language.expensesDetailTitle,
+      showBackButton: true,
+      actions: [
+        if (canMutate)
+          CurvedAppBarIconButton(
+            icon: Icons.delete_outline,
+            onPressed: busy
+                ? () {}
+                : () async {
+                    final ok = await ref
+                        .read(expenseActionControllerProvider.notifier)
+                        .delete(
+                          tripId: widget.tripId,
+                          expenseId: widget.expenseId,
                         );
-                      }
-                    },
-              icon: const Icon(Icons.delete_outline),
-            ),
-        ],
-      ),
+                    if (!mounted) return;
+                    if (ok) {
+                      context.pop();
+                    } else {
+                      final err =
+                          ref.read(expenseActionControllerProvider).error;
+                      await _showMessage(
+                        err is Failure
+                            ? err.message
+                            : context.language.errorUnexpected,
+                      );
+                    }
+                  },
+          ),
+      ],
       body: expenseAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(

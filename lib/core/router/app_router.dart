@@ -5,13 +5,13 @@ import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/login_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/register_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
-import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
-import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
-import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/notifications_page.dart';
+import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
+import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
+import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/create_trip_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/discover_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/my_trips_page.dart';
@@ -23,6 +23,62 @@ import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
+
+/// Custom page transition with fade + slide effect.
+CustomTransitionPage<T> buildPageWithTransition<T>({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+  Duration duration = const Duration(milliseconds: 300),
+}) {
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curvedAnimation = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOut,
+        reverseCurve: Curves.easeIn,
+      );
+
+      return FadeTransition(
+        opacity: curvedAnimation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.05, 0),
+            end: Offset.zero,
+          ).animate(curvedAnimation),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
+/// Fade-only page transition for modals and overlays.
+CustomTransitionPage<T> buildFadePageTransition<T>({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 200),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+        opacity: CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOut,
+        ),
+        child: child,
+      );
+    },
+  );
+}
 
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
@@ -41,17 +97,29 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutePaths.splash,
         name: AuthRoutes.splash,
-        builder: (_, _) => const SplashScreen(),
+        pageBuilder: (context, state) => buildFadePageTransition(
+          context: context,
+          state: state,
+          child: const SplashScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutePaths.login,
         name: AuthRoutes.login,
-        builder: (_, _) => const LoginPage(),
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: const LoginPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutePaths.register,
         name: AuthRoutes.register,
-        builder: (_, _) => const RegisterPage(),
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: const RegisterPage(),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -63,7 +131,11 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutePaths.discover,
                 name: TripRoutes.discover,
-                builder: (_, _) => const DiscoverPage(),
+                pageBuilder: (context, state) => buildFadePageTransition(
+                  context: context,
+                  state: state,
+                  child: const DiscoverPage(),
+                ),
               ),
             ],
           ),
@@ -72,7 +144,11 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutePaths.myTrips,
                 name: TripRoutes.myTrips,
-                builder: (_, _) => const MyTripsPage(),
+                pageBuilder: (context, state) => buildFadePageTransition(
+                  context: context,
+                  state: state,
+                  child: const MyTripsPage(),
+                ),
               ),
             ],
           ),
@@ -81,7 +157,11 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutePaths.notifications,
                 name: TripRoutes.notifications,
-                builder: (_, _) => const NotificationsPage(),
+                pageBuilder: (context, state) => buildFadePageTransition(
+                  context: context,
+                  state: state,
+                  child: const NotificationsPage(),
+                ),
               ),
             ],
           ),
@@ -90,70 +170,114 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutePaths.createTrip,
         name: TripRoutes.createTrip,
-        builder: (_, _) => const CreateTripPage(),
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: const CreateTripPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutePaths.tripDetail,
         name: TripRoutes.tripDetail,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final raw = state.pathParameters['tripId'];
           final tripId = int.tryParse(raw ?? '');
           if (tripId == null) {
-            return UnknownRoutePage(error: 'Invalid trip id');
+            return buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const UnknownRoutePage(error: 'Invalid trip id'),
+            );
           }
-          return TripDetailPage(tripId: tripId);
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: TripDetailPage(tripId: tripId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.tripExpenses,
         name: TripRoutes.tripExpenses,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
           if (tripId == null) {
-            return UnknownRoutePage(error: 'Invalid trip id');
+            return buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const UnknownRoutePage(error: 'Invalid trip id'),
+            );
           }
-          return ExpenseListPage(tripId: tripId);
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: ExpenseListPage(tripId: tripId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.tripExpenseCreate,
         name: TripRoutes.tripExpenseCreate,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
           if (tripId == null) {
-            return UnknownRoutePage(error: 'Invalid trip id');
+            return buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const UnknownRoutePage(error: 'Invalid trip id'),
+            );
           }
-          return CreateExpensePage(tripId: tripId);
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: CreateExpensePage(tripId: tripId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.tripExpenseDetail,
         name: TripRoutes.tripExpenseDetail,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
           final expenseId =
               int.tryParse(state.pathParameters['expenseId'] ?? '');
           if (tripId == null || expenseId == null) {
-            return UnknownRoutePage(error: 'Invalid expense route');
+            return buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const UnknownRoutePage(error: 'Invalid expense route'),
+            );
           }
-          return ExpenseDetailPage(tripId: tripId, expenseId: expenseId);
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: ExpenseDetailPage(tripId: tripId, expenseId: expenseId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.tripBalances,
         name: TripRoutes.tripBalances,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
           if (tripId == null) {
-            return UnknownRoutePage(error: 'Invalid trip id');
+            return buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const UnknownRoutePage(error: 'Invalid trip id'),
+            );
           }
-          return BalancesSettlementPage(tripId: tripId);
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: BalancesSettlementPage(tripId: tripId),
+          );
         },
       ),
       // Keep legacy `/` pointing at discover for old links.
       GoRoute(
         path: AppRoutePaths.home,
-        redirect: (_, _) => AppRoutePaths.discover,
+        redirect: (_, __) => AppRoutePaths.discover,
       ),
     ],
     errorBuilder: (context, state) => UnknownRoutePage(error: state.error),
@@ -195,11 +319,11 @@ class _AuthRefreshNotifier extends ChangeNotifier {
   _AuthRefreshNotifier(this._ref) {
     _authSubscription = _ref.listen<AsyncValue<bool>>(
       isAuthenticatedProvider,
-      (_, _) => notifyListeners(),
+      (_, __) => notifyListeners(),
     );
     _splashSubscription = _ref.listen<SplashState>(
       splashControllerProvider,
-      (_, _) => notifyListeners(),
+      (_, __) => notifyListeners(),
     );
   }
 
@@ -222,6 +346,9 @@ class UnknownRoutePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.color;
+    final textStyles = context.textStyle;
+
     return Scaffold(
       appBar: AppBar(title: Text(context.language.errorNotFound)),
       body: Center(
@@ -230,17 +357,40 @@ class UnknownRoutePage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.help_outline,
-                size: AppSize.iconLg,
-                color: context.color.icon,
+              Container(
+                padding: EdgeInsets.all(AppSize.space2xl),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHigh,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.help_outline,
+                  size: AppSize.iconLg,
+                  color: colors.icon,
+                ),
               ),
-              SizedBox(height: AppSize.spaceLg),
-              Text(context.language.errorNotFound, textAlign: TextAlign.center),
-              SizedBox(height: AppSize.spaceLg),
-              ElevatedButton(
+              SizedBox(height: AppSize.space2xl),
+              Text(
+                context.language.errorNotFound,
+                style: textStyles.titleLarge.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: AppSize.spaceSm),
+              Text(
+                'The page you are looking for could not be found.',
+                style: textStyles.bodyMedium.copyWith(
+                  color: colors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: AppSize.space2xl),
+              FilledButton.icon(
                 onPressed: () => context.go(AppRoutePaths.discover),
-                child: Text(context.language.tripsDiscoverTab),
+                icon: const Icon(Icons.home_outlined),
+                label: Text(context.language.tripsDiscoverTab),
               ),
             ],
           ),

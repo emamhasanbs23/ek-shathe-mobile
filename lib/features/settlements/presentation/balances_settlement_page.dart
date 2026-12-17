@@ -2,6 +2,7 @@ import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/money_format.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense_providers.dart';
@@ -42,8 +43,9 @@ class BalancesSettlementPage extends ConsumerWidget {
     final allConfirmed = _allPaymentsConfirmed(snapshot);
     final status = trip?.status;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.language.settlementsTitle)),
+    return CurvedAppBarScaffold(
+      title: context.language.settlementsTitle,
+      showBackButton: true,
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(tripBalancesProvider(tripId));

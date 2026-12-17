@@ -4,6 +4,7 @@ import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,20 +18,18 @@ class HomePage extends ConsumerWidget {
     final config = ref.watch(flavorConfigProvider);
     final userAsync = ref.watch(currentUserProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(context.language.homeTitle),
-        actions: [
-          IconButton(
-            tooltip: context.language.logoutAction,
-            onPressed: () async {
-              await ref.read(logoutControllerProvider)();
-              if (context.mounted) context.go(AppRoutePaths.login);
-            },
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
+    return CurvedAppBarScaffold(
+      title: context.language.homeTitle,
+      actions: [
+        CurvedAppBarIconButton(
+          tooltip: context.language.logoutAction,
+          onPressed: () async {
+            await ref.read(logoutControllerProvider)();
+            if (context.mounted) context.go(AppRoutePaths.login);
+          },
+          icon: Icons.logout,
+        ),
+      ],
       body: Padding(
         padding: AppSize.pagePadding,
         child: userAsync.when(

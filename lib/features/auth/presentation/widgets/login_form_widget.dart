@@ -3,10 +3,12 @@ import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_assets.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_loading_indicator.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class LoginFormWidget extends StatelessWidget {
+class LoginFormWidget extends StatefulWidget {
   const LoginFormWidget({
     required this.formKey,
     required this.emailController,
@@ -27,23 +29,73 @@ class LoginFormWidget extends StatelessWidget {
   final VoidCallback onSubmit;
 
   @override
+  State<LoginFormWidget> createState() => _LoginFormWidgetState();
+}
+
+class _LoginFormWidgetState extends State<LoginFormWidget> {
+  bool _obscurePassword = true;
+
+  @override
   Widget build(BuildContext context) {
     final language = context.language;
+    final colors = context.color;
+    final textStyles = context.textStyle;
 
     return Form(
-      key: formKey,
+      key: widget.formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Image.asset(
-            AppAssets.appLogo,
-            fit: BoxFit.contain,
-            height: 200,
+          // Hero Logo with gradient background
+          Container(
+            padding: EdgeInsets.all(AppSize.space3xl),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.primaryContainer,
+                  colors.primaryContainer.withValues(alpha: 0.5),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(AppSize.radiusXl),
+            ),
+            child: Image.asset(
+              AppAssets.appLogo,
+              fit: BoxFit.contain,
+              height: 120.h,
+            ),
           ),
+
+          SizedBox(height: AppSize.space3xl),
+
+          // Welcome text
+          Text(
+            language.loginWelcomeTitle,
+            style: textStyles.headlineSmall.copyWith(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: AppSize.spaceSm),
+          Text(
+            language.loginWelcomeSubtitle,
+            style: textStyles.bodyMedium.copyWith(
+              color: colors.textSecondary,
+            ),
+            textAlign: TextAlign.center,
+          ),
+
           SizedBox(height: AppSize.space2xl),
+
+          // Email field
           TextFormField(
-            controller: emailController,
-            decoration: InputDecoration(labelText: language.loginEmailLabel),
+            controller: widget.emailController,
+            decoration: InputDecoration(
+              labelText: language.loginEmailLabel,
+              prefixIcon: Icon(Icons.email_outlined, color: colors.icon),
+            ),
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.email],
@@ -54,13 +106,30 @@ class LoginFormWidget extends StatelessWidget {
               return null;
             },
           ),
+
           SizedBox(height: AppSize.spaceLg),
+
+          // Password field with visibility toggle
           TextFormField(
-            controller: passwordController,
-            decoration: InputDecoration(labelText: language.loginPasswordLabel),
-            obscureText: true,
+            controller: widget.passwordController,
+            decoration: InputDecoration(
+              labelText: language.loginPasswordLabel,
+              prefixIcon: Icon(Icons.lock_outline, color: colors.icon),
+              suffixIcon: IconButton(
+                onPressed: () {
+                  setState(() => _obscurePassword = !_obscurePassword);
+                },
+                icon: Icon(
+                  _obscurePassword
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  color: colors.icon,
+                ),
+              ),
+            ),
+            obscureText: _obscurePassword,
             textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => onSubmit(),
+            onFieldSubmitted: (_) => widget.onSubmit(),
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return language.loginPasswordRequired;
@@ -68,37 +137,61 @@ class LoginFormWidget extends StatelessWidget {
               return null;
             },
           ),
+
           SizedBox(height: AppSize.spaceSm),
-          CheckboxListTile(
-            value: rememberMe,
-            onChanged: isSubmitting
-                ? null
-                : (value) => onRememberMeChanged(value ?? false),
-            controlAffinity: ListTileControlAffinity.leading,
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            title: Text(
-              language.loginRememberMe,
-              style: context.textStyle.bodyMedium,
-            ),
+
+          // Remember me checkbox
+          Row(
+            children: [
+              Checkbox(
+                value: widget.rememberMe,
+                onChanged: widget.isSubmitting
+                    ? null
+                    : (value) => widget.onRememberMeChanged(value ?? false),
+              ),
+              GestureDetector(
+                onTap: widget.isSubmitting
+                    ? null
+                    : () => widget.onRememberMeChanged(!widget.rememberMe),
+                child: Text(
+                  language.loginRememberMe,
+                  style: textStyles.bodyMedium.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: AppSize.spaceLg),
-          ElevatedButton(
-            onPressed: isSubmitting ? null : onSubmit,
-            child: isSubmitting
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+
+          SizedBox(height: AppSize.space2xl),
+
+          // Submit button
+          FilledButton(
+            onPressed: widget.isSubmitting ? null : widget.onSubmit,
+            child: widget.isSubmitting
+                ? const AppLoadingIndicator.small(color: Colors.white)
                 : Text(language.loginSubmit),
           ),
+
           SizedBox(height: AppSize.spaceLg),
-          TextButton(
-            onPressed: isSubmitting
-                ? null
-                : () => context.push(AppRoutePaths.register),
-            child: Text(language.loginCreateAccount),
+
+          // Register link
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                language.loginNoAccount,
+                style: textStyles.bodyMedium.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+              TextButton(
+                onPressed: widget.isSubmitting
+                    ? null
+                    : () => context.push(AppRoutePaths.register),
+                child: Text(language.loginCreateAccount),
+              ),
+            ],
           ),
         ],
       ),

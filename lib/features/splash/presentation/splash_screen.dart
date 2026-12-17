@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
+import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/widgets/splash_branding.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/widgets/splash_dialogs.dart';
@@ -29,16 +29,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final splashState = ref.watch(splashControllerProvider);
+    final colors = context.color;
     _handleDialogs(splashState);
 
+    // Use M3 surface colors
+    final brightness = colors.scaffold.computeLuminance() > 0.5
+        ? Brightness.dark
+        : Brightness.light;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(
+      value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        systemNavigationBarColor: AppPalette.white,
+        statusBarIconBrightness: brightness,
+        systemNavigationBarColor: colors.scaffold,
+        systemNavigationBarIconBrightness: brightness,
       ),
-      child: const Scaffold(
-        backgroundColor: AppPalette.white,
-        body: SplashBranding(),
+      child: Scaffold(
+        backgroundColor: colors.scaffold,
+        body: const SplashBranding(),
       ),
     );
   }

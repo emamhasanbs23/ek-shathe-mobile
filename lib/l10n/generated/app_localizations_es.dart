@@ -24,6 +24,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorNotFound => 'No encontrado';
 
   @override
+  String get errorTitle => 'Error';
+
+  @override
   String get errorNoConnection => 'Sin conexión a internet. Verifica tu red.';
 
   @override
@@ -154,6 +157,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loginRememberMe => 'Recuérdame';
 
   @override
+  String get loginWelcomeTitle => 'Bienvenido de nuevo';
+
+  @override
+  String get loginWelcomeSubtitle => 'Inicia sesión para continuar tu viaje';
+
+  @override
+  String get loginNoAccount => '¿No tienes cuenta?';
+
+  @override
   String get registerTitle => 'Crear cuenta';
 
   @override
@@ -170,7 +182,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerSubmit => 'Registrarse';
 
   @override
-  String get registerHaveAccount => '¿Ya tienes cuenta? Inicia sesión';
+  String get registerSubtitle => 'Únete y empieza a planear tus aventuras';
+
+  @override
+  String get registerPasswordHint => 'Mínimo 8 caracteres';
+
+  @override
+  String get registerHaveAccountPrefix => '¿Ya tienes cuenta?';
+
+  @override
+  String get registerHaveAccount => 'Inicia sesión';
 
   @override
   String get registerSuccess => 'Cuenta creada. Inicia sesión.';

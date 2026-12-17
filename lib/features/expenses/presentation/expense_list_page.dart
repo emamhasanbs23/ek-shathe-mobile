@@ -3,6 +3,7 @@ import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/money_format.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense_providers.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
@@ -25,8 +26,9 @@ class ExpenseListPage extends ConsumerWidget {
     final names = memberNameMap(detailAsync.value?.members ?? const []);
     final locked = settlementAsync.value != null;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.language.expensesTitle)),
+    return CurvedAppBarScaffold(
+      title: context.language.expensesTitle,
+      showBackButton: true,
       floatingActionButton: locked
           ? null
           : FloatingActionButton(

@@ -2,6 +2,7 @@ import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/money_format.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense_providers.dart';
@@ -79,8 +80,9 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
     final userAsync = ref.watch(currentUserProvider);
     final busy = ref.watch(expenseActionControllerProvider).isLoading;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.language.expensesCreateTitle)),
+    return CurvedAppBarScaffold(
+      title: context.language.expensesCreateTitle,
+      showBackButton: true,
       body: detailAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(

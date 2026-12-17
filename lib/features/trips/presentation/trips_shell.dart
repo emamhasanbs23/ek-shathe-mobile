@@ -1,5 +1,6 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/riverpod/notification_providers.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,9 @@ class TripsShell extends ConsumerWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) {
+          // Add haptic feedback on navigation
+          HapticFeedback.lightImpact();
+
           navigationShell.goBranch(index);
           if (index == 2) {
             ref.invalidate(notificationsFeedProvider);
