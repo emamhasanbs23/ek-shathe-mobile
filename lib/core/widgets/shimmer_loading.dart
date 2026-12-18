@@ -45,8 +45,7 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
 
   @override
   Widget build(BuildContext context) {
-    final baseColor =
-        widget.baseColor ?? context.color.surfaceContainerHighest;
+    final baseColor = widget.baseColor ?? context.color.surfaceContainerHighest;
     final highlightColor =
         widget.highlightColor ?? context.color.surfaceContainerLow;
 
@@ -58,16 +57,8 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
             return LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                baseColor,
-                highlightColor,
-                baseColor,
-              ],
-              stops: [
-                0.0,
-                0.5 + _animation.value * 0.25,
-                1.0,
-              ],
+              colors: [baseColor, highlightColor, baseColor],
+              stops: [0.0, 0.5 + _animation.value * 0.25, 1.0],
               transform: _SlidingGradientTransform(_animation.value),
             ).createShader(bounds);
           },

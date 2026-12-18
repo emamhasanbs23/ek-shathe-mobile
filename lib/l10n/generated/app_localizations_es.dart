@@ -206,6 +206,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationsTab => 'Avisos';
 
   @override
+  String get profileTab => 'Perfil';
+
+  @override
   String get notificationsTitle => 'Notificaciones';
 
   @override
@@ -213,6 +216,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationsMarkAllRead => 'Marcar todo leído';
+
+  @override
+  String get notificationsUnreadTab => 'No leídas';
+
+  @override
+  String get notificationsAllTab => 'Todas';
+
+  @override
+  String get notificationsUnreadEmptyTitle => '¡Todo al día!';
+
+  @override
+  String get notificationsUnreadEmptySubtitle =>
+      'No tienes notificaciones sin leer.';
 
   @override
   String get tripsDiscoverTitle => 'Explorar viajes';
@@ -296,6 +312,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tripsJoinFull => 'Este viaje está lleno.';
 
   @override
+  String get tripsJoinRequestPendingTitle => 'Solicitud enviada';
+
+  @override
+  String get tripsJoinRequestPendingBody =>
+      'Tu solicitud está esperando la respuesta del organizador.';
+
+  @override
+  String get tripsJoinRequestRejectedTitle => 'Solicitud rechazada';
+
+  @override
+  String get tripsJoinRequestRejectedBody =>
+      'El organizador rechazó tu última solicitud. Puedes enviar una nueva.';
+
+  @override
   String get tripsAccept => 'Aceptar';
 
   @override
@@ -318,7 +348,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tripsExpensesAction => 'Gastos';
 
   @override
-  String get tripsBalancesAction => 'Saldos y liquidación';
+  String get tripsBalancesAction => 'Liquidaciones';
 
   @override
   String get expensesTitle => 'Gastos';
@@ -343,15 +373,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expensesAmountBdtLabel => 'Importe (BDT)';
 
   @override
-  String get expensesTypeLabel => 'Tipo';
-
-  @override
-  String get expensesTypeShared => 'Compartido';
-
-  @override
-  String get expensesTypePersonal => 'Personal';
-
-  @override
   String get expensesPaidByLabel => 'Pagado por';
 
   @override
@@ -372,22 +393,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expensesSharesTitle => 'Cuotas';
 
   @override
-  String get expensesAdjustmentsTitle => 'Ajustes';
-
-  @override
-  String get expensesNoAdjustments => 'Aún no hay ajustes.';
-
-  @override
-  String get expensesAdjustmentAmountLabel => 'Importe del ajuste (BDT)';
-
-  @override
-  String get expensesAdjustmentReasonLabel => 'Motivo';
-
-  @override
-  String get expensesAddAdjustment => 'Añadir ajuste';
-
-  @override
-  String get settlementsTitle => 'Saldos y liquidación';
+  String get settlementsTitle => 'Liquidaciones';
 
   @override
   String get settlementsBalancesTitle => 'Saldos';
@@ -445,4 +451,155 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settlementsAllConfirmed =>
       'Todas las transferencias están confirmadas.';
+
+  @override
+  String get profileMyTitle => 'Mi perfil';
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileNameLabel => 'Nombre';
+
+  @override
+  String get profileEmailLabel => 'Correo';
+
+  @override
+  String get profileMemberSinceLabel => 'Miembro desde';
+
+  @override
+  String get profileEditName => 'Editar nombre';
+
+  @override
+  String get profileChangePhoto => 'Cambiar foto';
+
+  @override
+  String get profileSave => 'Guardar';
+
+  @override
+  String get profileCancel => 'Cancelar';
+
+  @override
+  String get profileNameUpdated => 'Nombre actualizado';
+
+  @override
+  String get profileAvatarUpdated => 'Foto de perfil actualizada';
+
+  @override
+  String get profileAvatarUploadFailed => 'No se pudo subir la foto de perfil';
+
+  @override
+  String get profileNameTooShort =>
+      'El nombre debe tener al menos 2 caracteres';
+
+  @override
+  String get profileEmailReadOnlyHint =>
+      'El correo es visible en los perfiles y no se puede cambiar aquí.';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get endTripDialogTitle => '¿Terminar este viaje?';
+
+  @override
+  String get endTripDialogMessage =>
+      'Los gastos se bloquearán y Ek-Shathe calculará quién paga a quién. Esto no se puede deshacer.';
+
+  @override
+  String get endTripDialogConfirm => 'Terminar viaje';
+
+  @override
+  String get expensesTotalSpent => 'Total gastado';
+
+  @override
+  String expensesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gastos',
+      one: '1 gasto',
+      zero: 'Sin gastos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesPaidBy(String name) {
+    return 'Pagado por $name';
+  }
+
+  @override
+  String get expensesAllTitle => 'Todos los gastos';
+
+  @override
+  String get expensesEmptySubtitle =>
+      'Agrega tu primer gasto para empezar a dividir costos.';
+
+  @override
+  String get settlementsTripTotal => 'Total del viaje';
+
+  @override
+  String settlementsYouOwe(String amount) {
+    return 'Debes $amount';
+  }
+
+  @override
+  String settlementsYouGetBack(String amount) {
+    return 'Recibes $amount';
+  }
+
+  @override
+  String get settlementsAllSquare => 'Estás al día';
+
+  @override
+  String get settlementsPaidLabel => 'Pagado';
+
+  @override
+  String get settlementsShareLabel => 'Parte';
+
+  @override
+  String get settlementsGetsBack => 'Recibe';
+
+  @override
+  String get settlementsOwes => 'Debe';
+
+  @override
+  String get settlementsSettled => 'Saldado';
+
+  @override
+  String get settlementsYouTag => 'Tú';
+
+  @override
+  String get settlementsStatusPending => 'Pendiente';
+
+  @override
+  String get settlementsStatusMarkedPaid => 'Marcado pagado';
+
+  @override
+  String get settlementsStatusConfirmed => 'Confirmado';
+
+  @override
+  String expensesSplitBetween(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dividido entre $count personas',
+      one: 'Dividido con 1 persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesPayerTag => 'Pagó';
+
+  @override
+  String get expensesDeleteTitle => '¿Eliminar este gasto?';
+
+  @override
+  String get expensesDeleteMessage =>
+      'Se quitará del viaje y se recalcularán los saldos de todos.';
+
+  @override
+  String get expensesDeleteConfirm => 'Eliminar';
 }

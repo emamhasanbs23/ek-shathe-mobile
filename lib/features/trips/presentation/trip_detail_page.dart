@@ -6,8 +6,8 @@ import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/core/widgets/shimmer_loading.dart';
-import 'package:ek_shathe_mobile/core/widgets/status_chip.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
+import 'package:ek_shathe_mobile/features/settlements/presentation/widgets/end_trip_confirm_dialog.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
@@ -50,15 +50,16 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
     final message = err is Failure
         ? err.toMessage(context)
         : context.language.errorUnexpected;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
     final detailAsync = ref.watch(tripDetailProvider(widget.tripId));
-    final actionBusy = ref.watch(tripActionControllerProvider).isLoading ||
+    final actionBusy =
+        ref.watch(tripActionControllerProvider).isLoading ||
         ref.watch(settlementActionControllerProvider).isLoading;
 
     return Scaffold(
@@ -102,7 +103,8 @@ class _TripDetailContent extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final trip = detail.trip;
     final settlement = ref.watch(tripSettlementProvider(tripId)).value;
-    final allConfirmed = settlement != null &&
+    final allConfirmed =
+        settlement != null &&
         (settlement.settlements.isEmpty ||
             settlement.settlements.every(
               (s) => s.payment?.status == 'CONFIRMED',
@@ -122,10 +124,7 @@ class _TripDetailContent extends ConsumerWidget {
               delegate: SliverChildListDelegate([
                 // Status Banner (for SETTLING/COMPLETED)
                 if (trip.status == 'SETTLING' || trip.status == 'COMPLETED')
-                  _StatusBanner(
-                    trip: trip,
-                    allConfirmed: allConfirmed,
-                  ),
+                  _StatusBanner(trip: trip, allConfirmed: allConfirmed),
 
                 // Quick Info Cards
                 _QuickInfoSection(trip: trip),
@@ -169,6 +168,7 @@ class _TripDetailContent extends ConsumerWidget {
                   _JoinRequestSection(
                     trip: trip,
                     tripId: tripId,
+                    myRequest: detail.myJoinRequest,
                     actionBusy: actionBusy,
                     controller: joinMessageController,
                     onRunAction: onRunAction,
@@ -210,96 +210,263 @@ class _TripHeroHeader extends StatelessWidget {
   static const _backgroundImageUrl =
       'https://miro.medium.com/v2/1*bZ-wbouQDCxKoLKRkGLcBQ.jpeg';
 
+  String get _title => (trip.title?.trim().isNotEmpty ?? false)
+      ? trip.title!.trim()
+      : trip.destination;
+
+  String get _route {
+    final origin = trip.origin?.trim();
+    if (origin == null || origin.isEmpty) return trip.destination;
+    return '$origin  →  ${trip.destination}';
+  }
+
+  String get _dates {
+    final start = trip.startDate;
+    final end = trip.endDate;
+    if (start.year == end.year) {
+      return '${DateFormat.MMMd().format(start)} – '
+          '${DateFormat.yMMMd().format(end)}';
+    }
+    return '${DateFormat.yMMMd().format(start)} – '
+        '${DateFormat.yMMMd().format(end)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
-
-    final title = (trip.title?.trim().isNotEmpty ?? false)
-        ? trip.title!.trim()
-        : trip.destination;
+    final expandedHeight = 220.h;
+    final canPop = context.canPop();
 
     return SliverAppBar(
-      expandedHeight: 200.h,
+      expandedHeight: expandedHeight,
       pinned: true,
       stretch: true,
       backgroundColor: colors.primary,
       foregroundColor: Colors.white,
+      iconTheme: const IconThemeData(color: Colors.white),
+      // The global IconButtonTheme tints icons grey; force white here.
+      leading: canPop
+          ? IconButton(
+              onPressed: () => context.pop(),
+              icon: const Icon(Icons.arrow_back),
+              color: Colors.white,
+              style: IconButton.styleFrom(foregroundColor: Colors.white),
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            )
+          : null,
+      automaticallyImplyLeading: false,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
-          // Calculate collapse progress (0 = expanded, 1 = collapsed)
-          final expandedHeight = 200.h;
-          final collapsedHeight = kToolbarHeight + MediaQuery.of(context).padding.top;
-          final currentHeight = constraints.maxHeight;
-          final collapseProgress = 1 - ((currentHeight - collapsedHeight) / (expandedHeight - collapsedHeight)).clamp(0.0, 1.0);
+          final topPadding = MediaQuery.of(context).padding.top;
+          final collapsedHeight = kToolbarHeight + topPadding;
+          final t =
+              ((constraints.maxHeight - collapsedHeight) /
+                      (expandedHeight - collapsedHeight))
+                  .clamp(0.0, 1.0);
+          // t: 1 = fully expanded, 0 = collapsed.
+          final collapsedTitleOpacity = ((0.35 - t) / 0.35).clamp(0.0, 1.0);
+          final expandedContentOpacity = ((t - 0.35) / 0.65).clamp(0.0, 1.0);
 
-          return FlexibleSpaceBar(
-            titlePadding: EdgeInsets.only(
-              left: collapseProgress > 0.5 ? 56.w : AppSize.spaceLg,
-              right: AppSize.spaceLg,
-              bottom: 14.h,
-            ),
-            title: Text(
-              title,
-              style: textStyles.titleMedium.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withValues(alpha: 0.5),
-                    blurRadius: 4,
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.network(
+                _backgroundImageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [colors.primary, colors.primaryContainer],
+                    ),
                   ),
-                ],
+                ),
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            background: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Background image
-                Image.network(
-                  _backgroundImageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          colors.primary,
-                          colors.primaryContainer,
-                        ],
+              // Darken top (for status bar/back button) and bottom (for text).
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.45),
+                      Colors.black.withValues(alpha: 0.10),
+                      Colors.black.withValues(alpha: 0.75),
+                    ],
+                    stops: const [0.0, 0.4, 1.0],
+                  ),
+                ),
+              ),
+              // Solid bar colour fades in as the header collapses.
+              IgnorePointer(
+                child: ColoredBox(
+                  color: colors.primary.withValues(alpha: 1 - t),
+                ),
+              ),
+              // Expanded content: status, title, route, dates.
+              Positioned(
+                left: AppSize.spaceLg,
+                right: AppSize.spaceLg,
+                bottom: AppSize.spaceLg,
+                child: Opacity(
+                  opacity: expandedContentOpacity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _HeroStatusPill(status: trip.status),
+                      SizedBox(height: AppSize.spaceSm),
+                      Text(
+                        _title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textStyles.headlineSmall.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          shadows: const [
+                            Shadow(color: Colors.black54, blurRadius: 6),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: AppSize.spaceSm),
+                      _HeroInfoRow(icon: Icons.place_outlined, text: _route),
+                      SizedBox(height: 4.h),
+                      _HeroInfoRow(
+                        icon: Icons.calendar_today_outlined,
+                        text: _dates,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // Collapsed title, aligned with the toolbar.
+              Positioned(
+                top: topPadding,
+                left: canPop ? 56.w : AppSize.spaceLg,
+                right: AppSize.spaceLg,
+                height: kToolbarHeight,
+                child: IgnorePointer(
+                  child: Opacity(
+                    opacity: collapsedTitleOpacity,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        _title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textStyles.titleMedium.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
                 ),
-                // Dark gradient overlay for text visibility
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0.2),
-                        Colors.black.withValues(alpha: 0.4),
-                        Colors.black.withValues(alpha: 0.6),
-                      ],
-                      stops: const [0.0, 0.5, 1.0],
-                    ),
-                  ),
-                ),
-                // Content - positioned at bottom
-                Positioned(
-                  left: AppSize.spaceLg,
-                  right: AppSize.spaceLg,
-                  bottom: 50.h,
-                  child: StatusChip.fromString(trip.status),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _HeroInfoRow extends StatelessWidget {
+  const _HeroInfoRow({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 16.sp, color: Colors.white.withValues(alpha: 0.9)),
+        SizedBox(width: 6.w),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textStyle.bodyMedium.copyWith(
+              color: Colors.white.withValues(alpha: 0.92),
+              fontWeight: FontWeight.w500,
+              shadows: const [Shadow(color: Colors.black45, blurRadius: 4)],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Compact translucent pill with a coloured dot, readable on top of a photo.
+class _HeroStatusPill extends StatelessWidget {
+  const _HeroStatusPill({required this.status});
+
+  final String status;
+
+  (String, Color) get _style {
+    switch (status.toUpperCase()) {
+      case 'OPEN':
+        return ('Open', const Color(0xFF4ADE80));
+      case 'STARTED':
+        return ('Ongoing', const Color(0xFF60A5FA));
+      case 'SETTLING':
+        return ('Settling', const Color(0xFFFBBF24));
+      case 'COMPLETED':
+        return ('Completed', const Color(0xFFD1D5DB));
+      case 'CANCELLED':
+        return ('Cancelled', const Color(0xFFF87171));
+      default:
+        final s = status.toLowerCase();
+        return (
+          s.isEmpty ? status : '${s[0].toUpperCase()}${s.substring(1)}',
+          const Color(0xFFD1D5DB),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, dotColor) = _style;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8.r,
+            height: 8.r,
+            decoration: BoxDecoration(
+              color: dotColor,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: dotColor.withValues(alpha: 0.6),
+                  blurRadius: 6,
                 ),
               ],
             ),
-          );
-        },
+          ),
+          SizedBox(width: 6.w),
+          Text(
+            label,
+            style: context.textStyle.labelMedium.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.3,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -310,10 +477,7 @@ class _TripHeroHeader extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _StatusBanner extends StatelessWidget {
-  const _StatusBanner({
-    required this.trip,
-    required this.allConfirmed,
-  });
+  const _StatusBanner({required this.trip, required this.allConfirmed});
 
   final TripDto trip;
   final bool allConfirmed;
@@ -330,15 +494,17 @@ class _StatusBanner extends StatelessWidget {
         : (allConfirmed ? colors.successContainer : colors.warningContainer);
     final textColor = isCompleted
         ? colors.textSecondary
-        : (allConfirmed ? colors.onSuccessContainer : colors.onWarningContainer);
+        : (allConfirmed
+              ? colors.onSuccessContainer
+              : colors.onWarningContainer);
     final icon = isCompleted
         ? Icons.check_circle_outline
         : (allConfirmed ? Icons.verified_outlined : Icons.payments_outlined);
     final message = isCompleted
         ? language.tripsCompletedBanner
         : (allConfirmed
-            ? language.tripsAllSettledBanner
-            : language.tripsSettlingBanner);
+              ? language.tripsAllSettledBanner
+              : language.tripsSettlingBanner);
 
     return Container(
       margin: EdgeInsets.only(bottom: AppSize.spaceLg),
@@ -459,9 +625,7 @@ class _InfoCard extends StatelessWidget {
             SizedBox(height: 2.h),
             Text(
               label,
-              style: textStyles.labelSmall.copyWith(
-                color: colors.textTertiary,
-              ),
+              style: textStyles.labelSmall.copyWith(color: colors.textTertiary),
             ),
           ],
         ),
@@ -492,11 +656,7 @@ class _DescriptionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.info_outline,
-                  color: colors.icon,
-                  size: 20.sp,
-                ),
+                Icon(Icons.info_outline, color: colors.icon, size: 20.sp),
                 SizedBox(width: AppSize.spaceSm),
                 Text(
                   'About this trip',
@@ -539,9 +699,8 @@ class _ActionButtonsSection extends StatelessWidget {
       children: [
         Expanded(
           child: FilledButton.icon(
-            onPressed: () => context.push(
-              AppRoutePaths.tripExpensesPath(tripId),
-            ),
+            onPressed: () =>
+                context.push(AppRoutePaths.tripExpensesPath(tripId)),
             icon: const Icon(Icons.receipt_long_outlined),
             label: Text(language.tripsExpensesAction),
           ),
@@ -549,9 +708,8 @@ class _ActionButtonsSection extends StatelessWidget {
         SizedBox(width: AppSize.spaceMd),
         Expanded(
           child: OutlinedButton.icon(
-            onPressed: () => context.push(
-              AppRoutePaths.tripBalancesPath(tripId),
-            ),
+            onPressed: () =>
+                context.push(AppRoutePaths.tripBalancesPath(tripId)),
             icon: const Icon(Icons.account_balance_wallet_outlined),
             label: Text(language.tripsBalancesAction),
           ),
@@ -592,14 +750,17 @@ class _OrganizerActionsSection extends ConsumerWidget {
           onPressed: actionBusy
               ? null
               : () async {
+                  final confirmed = await showEndTripConfirmDialog(context);
+                  if (!confirmed || !context.mounted) return;
                   final result = await ref
                       .read(settlementActionControllerProvider.notifier)
                       .generate(tripId);
                   if (!context.mounted) return;
                   final messenger = ScaffoldMessenger.of(context);
                   if (result == null) {
-                    final err =
-                        ref.read(settlementActionControllerProvider).error;
+                    final err = ref
+                        .read(settlementActionControllerProvider)
+                        .error;
                     messenger.showSnackBar(
                       SnackBar(
                         content: Text(
@@ -611,9 +772,7 @@ class _OrganizerActionsSection extends ConsumerWidget {
                     );
                   } else {
                     messenger.showSnackBar(
-                      SnackBar(
-                        content: Text(language.settlementsGenerated),
-                      ),
+                      SnackBar(content: Text(language.settlementsGenerated)),
                     );
                     ref.invalidate(tripDetailProvider(tripId));
                   }
@@ -635,10 +794,10 @@ class _OrganizerActionsSection extends ConsumerWidget {
           onPressed: actionBusy || !allConfirmed
               ? null
               : () => onRunAction(
-                    () => ref
-                        .read(tripActionControllerProvider.notifier)
-                        .completeTrip(tripId: tripId),
-                  ),
+                  () => ref
+                      .read(tripActionControllerProvider.notifier)
+                      .completeTrip(tripId: tripId),
+                ),
           icon: const Icon(Icons.check_circle_outline),
           label: Text(language.tripsCompleteTrip),
           style: FilledButton.styleFrom(
@@ -676,11 +835,7 @@ class _MembersSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.groups_outlined,
-                  color: colors.icon,
-                  size: 20.sp,
-                ),
+                Icon(Icons.groups_outlined, color: colors.icon, size: 20.sp),
                 SizedBox(width: AppSize.spaceSm),
                 Text(
                   language.tripsMembersTitle,
@@ -691,10 +846,7 @@ class _MembersSection extends StatelessWidget {
                 ),
                 const Spacer(),
                 Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.w,
-                    vertical: 4.h,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
                     color: colors.primaryContainer,
                     borderRadius: BorderRadius.circular(12.r),
@@ -729,65 +881,67 @@ class _MemberTile extends StatelessWidget {
     final textStyles = context.textStyle;
     final isOrganizer = member.role == 'ORGANIZER';
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
-      child: Row(
-        children: [
-          MemberAvatar(
-            name: userDisplayName(member.userId, userName: member.userName),
-            size: 40.sp,
-          ),
-          SizedBox(width: AppSize.spaceMd),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  userDisplayName(member.userId, userName: member.userName),
-                  style: textStyles.bodyMedium.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Text(
-                  member.role.toLowerCase(),
-                  style: textStyles.labelSmall.copyWith(
-                    color: colors.textTertiary,
-                  ),
-                ),
-              ],
+    return InkWell(
+      onTap: () => context.push(AppRoutePaths.userProfilePath(member.userId)),
+      borderRadius: BorderRadius.circular(12.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
+        child: Row(
+          children: [
+            MemberAvatar(
+              name: userDisplayName(member.userId, userName: member.userName),
+              imageUrl: member.avatarUrl,
+              size: 40.sp,
             ),
-          ),
-          if (isOrganizer)
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 8.w,
-                vertical: 4.h,
-              ),
-              decoration: BoxDecoration(
-                color: colors.secondaryContainer,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+            SizedBox(width: AppSize.spaceMd),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.star,
-                    color: colors.onSecondaryContainer,
-                    size: 14.sp,
-                  ),
-                  SizedBox(width: 4.w),
                   Text(
-                    'Host',
+                    userDisplayName(member.userId, userName: member.userName),
+                    style: textStyles.bodyMedium.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Text(
+                    member.role.toLowerCase(),
                     style: textStyles.labelSmall.copyWith(
-                      color: colors.onSecondaryContainer,
-                      fontWeight: FontWeight.w600,
+                      color: colors.textTertiary,
                     ),
                   ),
                 ],
               ),
             ),
-        ],
+            if (isOrganizer)
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: colors.secondaryContainer,
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.star,
+                      color: colors.onSecondaryContainer,
+                      size: 14.sp,
+                    ),
+                    SizedBox(width: 4.w),
+                    Text(
+                      'Host',
+                      style: textStyles.labelSmall.copyWith(
+                        color: colors.onSecondaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -801,6 +955,7 @@ class _JoinRequestSection extends ConsumerWidget {
   const _JoinRequestSection({
     required this.trip,
     required this.tripId,
+    required this.myRequest,
     required this.actionBusy,
     required this.controller,
     required this.onRunAction,
@@ -808,6 +963,7 @@ class _JoinRequestSection extends ConsumerWidget {
 
   final TripDto trip;
   final int tripId;
+  final JoinRequestDto? myRequest;
   final bool actionBusy;
   final TextEditingController controller;
   final Future<void> Function(Future<bool> Function()) onRunAction;
@@ -817,6 +973,17 @@ class _JoinRequestSection extends ConsumerWidget {
     final colors = context.color;
     final textStyles = context.textStyle;
     final language = context.language;
+
+    if (myRequest?.status == 'PENDING') {
+      return _JoinRequestStatusCard(
+        icon: Icons.hourglass_top_rounded,
+        title: language.tripsJoinRequestPendingTitle,
+        body: language.tripsJoinRequestPendingBody,
+        message: myRequest!.message,
+        background: colors.infoContainer,
+        foreground: colors.onInfoContainer,
+      );
+    }
 
     if (trip.status != 'OPEN' || trip.seatsLeft <= 0) {
       return Card(
@@ -870,6 +1037,17 @@ class _JoinRequestSection extends ConsumerWidget {
                 ),
               ],
             ),
+            if (myRequest?.status == 'REJECTED') ...[
+              SizedBox(height: AppSize.spaceMd),
+              _JoinRequestStatusCard(
+                icon: Icons.info_outline,
+                title: language.tripsJoinRequestRejectedTitle,
+                body: language.tripsJoinRequestRejectedBody,
+                background: colors.warningContainer,
+                foreground: colors.onWarningContainer,
+                dense: true,
+              ),
+            ],
             SizedBox(height: AppSize.spaceMd),
             TextField(
               controller: controller,
@@ -884,20 +1062,91 @@ class _JoinRequestSection extends ConsumerWidget {
               onPressed: actionBusy
                   ? null
                   : () => onRunAction(
-                        () => ref
-                            .read(tripActionControllerProvider.notifier)
-                            .join(
-                              tripId: tripId,
-                              message: controller.text.trim().isEmpty
-                                  ? null
-                                  : controller.text.trim(),
-                            ),
-                      ),
+                      () => ref
+                          .read(tripActionControllerProvider.notifier)
+                          .join(
+                            tripId: tripId,
+                            message: controller.text.trim().isEmpty
+                                ? null
+                                : controller.text.trim(),
+                          ),
+                    ),
               icon: const Icon(Icons.person_add_outlined),
               label: Text(language.tripsRequestJoin),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _JoinRequestStatusCard extends StatelessWidget {
+  const _JoinRequestStatusCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.background,
+    required this.foreground,
+    this.message,
+    this.dense = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final String? message;
+  final Color background;
+  final Color foreground;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyles = context.textStyle;
+    final note = message?.trim();
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(dense ? AppSize.spaceMd : AppSize.spaceLg),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: foreground, size: dense ? 20.sp : 24.sp),
+          SizedBox(width: AppSize.spaceMd),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: textStyles.titleSmall.copyWith(
+                    color: foreground,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  body,
+                  style: textStyles.bodySmall.copyWith(color: foreground),
+                ),
+                if (note != null && note.isNotEmpty) ...[
+                  SizedBox(height: AppSize.spaceSm),
+                  Text(
+                    '“$note”',
+                    style: textStyles.bodySmall.copyWith(
+                      color: foreground.withValues(alpha: 0.85),
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1035,23 +1284,43 @@ class _PendingRequestTile extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              MemberAvatar(
-                name: userDisplayName(request.userId, userName: request.userName),
-                size: 36.sp,
-              ),
-              SizedBox(width: AppSize.spaceMd),
-              Expanded(
-                child: Text(
-                  userDisplayName(request.userId, userName: request.userName),
-                  style: textStyles.bodyMedium.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w500,
+          InkWell(
+            onTap: () =>
+                context.push(AppRoutePaths.userProfilePath(request.userId)),
+            borderRadius: BorderRadius.circular(12.r),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 2.h),
+              child: Row(
+                children: [
+                  MemberAvatar(
+                    name: userDisplayName(
+                      request.userId,
+                      userName: request.userName,
+                    ),
+                    imageUrl: request.avatarUrl,
+                    size: 36.sp,
                   ),
-                ),
+                  SizedBox(width: AppSize.spaceMd),
+                  Expanded(
+                    child: Text(
+                      userDisplayName(
+                        request.userId,
+                        userName: request.userName,
+                      ),
+                      style: textStyles.bodyMedium.copyWith(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right,
+                    color: colors.textTertiary,
+                    size: 20.sp,
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
           if (request.message != null &&
               request.message!.trim().isNotEmpty) ...[
@@ -1092,10 +1361,10 @@ class _PendingRequestTile extends ConsumerWidget {
                   onPressed: actionBusy
                       ? null
                       : () => onRunAction(
-                            () => ref
-                                .read(tripActionControllerProvider.notifier)
-                                .accept(tripId: tripId, requestId: request.id),
-                          ),
+                          () => ref
+                              .read(tripActionControllerProvider.notifier)
+                              .accept(tripId: tripId, requestId: request.id),
+                        ),
                   style: FilledButton.styleFrom(
                     backgroundColor: colors.success,
                     foregroundColor: Colors.white,
@@ -1109,10 +1378,10 @@ class _PendingRequestTile extends ConsumerWidget {
                   onPressed: actionBusy
                       ? null
                       : () => onRunAction(
-                            () => ref
-                                .read(tripActionControllerProvider.notifier)
-                                .reject(tripId: tripId, requestId: request.id),
-                          ),
+                          () => ref
+                              .read(tripActionControllerProvider.notifier)
+                              .reject(tripId: tripId, requestId: request.id),
+                        ),
                   child: Text(language.tripsReject),
                 ),
               ),
@@ -1154,10 +1423,10 @@ class _OrganizerOpenTripActions extends ConsumerWidget {
           onPressed: actionBusy || actualMemberCount < 2
               ? null
               : () => onRunAction(
-                    () => ref
-                        .read(tripActionControllerProvider.notifier)
-                        .updateStatus(tripId: tripId, status: 'STARTED'),
-                  ),
+                  () => ref
+                      .read(tripActionControllerProvider.notifier)
+                      .updateStatus(tripId: tripId, status: 'STARTED'),
+                ),
           icon: const Icon(Icons.play_arrow_outlined),
           label: Text(language.tripsStartTrip),
         ),
@@ -1165,9 +1434,7 @@ class _OrganizerOpenTripActions extends ConsumerWidget {
           SizedBox(height: AppSize.spaceXs),
           Text(
             language.tripsStartNeedsMembers,
-            style: textStyles.bodySmall.copyWith(
-              color: colors.textSecondary,
-            ),
+            style: textStyles.bodySmall.copyWith(color: colors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],
@@ -1176,10 +1443,10 @@ class _OrganizerOpenTripActions extends ConsumerWidget {
           onPressed: actionBusy
               ? null
               : () => onRunAction(
-                    () => ref
-                        .read(tripActionControllerProvider.notifier)
-                        .updateStatus(tripId: tripId, status: 'CANCELLED'),
-                  ),
+                  () => ref
+                      .read(tripActionControllerProvider.notifier)
+                      .updateStatus(tripId: tripId, status: 'CANCELLED'),
+                ),
           icon: Icon(Icons.cancel_outlined, color: colors.error),
           label: Text(
             language.tripsCancelTrip,
@@ -1213,9 +1480,7 @@ class _TripDetailSkeleton extends StatelessWidget {
           backgroundColor: colors.surfaceContainerHigh,
           flexibleSpace: FlexibleSpaceBar(
             background: ShimmerLoading(
-              child: Container(
-                color: colors.surfaceContainerHigh,
-              ),
+              child: Container(color: colors.surfaceContainerHigh),
             ),
           ),
         ),

@@ -44,21 +44,6 @@ abstract class ExpenseApi {
     CancelToken? cancelToken,
   });
 
-  @GET('/api/v1/trips/{tripId}/expenses/{expenseId}/adjustments')
-  Future<ExpenseAdjustmentListResponse> listAdjustments(
-    @Path('tripId') int tripId,
-    @Path('expenseId') int expenseId, {
-    CancelToken? cancelToken,
-  });
-
-  @POST('/api/v1/trips/{tripId}/expenses/{expenseId}/adjustments')
-  Future<ExpenseAdjustmentResponse> addAdjustment(
-    @Path('tripId') int tripId,
-    @Path('expenseId') int expenseId,
-    @Body() CreateAdjustmentRequest request, {
-    CancelToken? cancelToken,
-  });
-
   @GET('/api/v1/trips/{tripId}/balances')
   Future<BalanceListResponse> getBalances(
     @Path('tripId') int tripId, {

@@ -207,6 +207,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsTab => 'Alerts';
 
   @override
+  String get profileTab => 'Profile';
+
+  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -214,6 +217,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationsUnreadTab => 'Unread';
+
+  @override
+  String get notificationsAllTab => 'All';
+
+  @override
+  String get notificationsUnreadEmptyTitle => 'All caught up!';
+
+  @override
+  String get notificationsUnreadEmptySubtitle =>
+      'You have no unread notifications.';
 
   @override
   String get tripsDiscoverTitle => 'Discover trips';
@@ -296,6 +312,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripsJoinFull => 'This trip is full.';
 
   @override
+  String get tripsJoinRequestPendingTitle => 'Request sent';
+
+  @override
+  String get tripsJoinRequestPendingBody =>
+      'Your join request is waiting for the organizer to respond.';
+
+  @override
+  String get tripsJoinRequestRejectedTitle => 'Request declined';
+
+  @override
+  String get tripsJoinRequestRejectedBody =>
+      'The organizer declined your last request. You can send a new one.';
+
+  @override
   String get tripsAccept => 'Accept';
 
   @override
@@ -318,7 +348,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripsExpensesAction => 'Expenses';
 
   @override
-  String get tripsBalancesAction => 'Balances & settle';
+  String get tripsBalancesAction => 'Settlements';
 
   @override
   String get expensesTitle => 'Expenses';
@@ -342,15 +372,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesAmountBdtLabel => 'Amount (BDT)';
 
   @override
-  String get expensesTypeLabel => 'Type';
-
-  @override
-  String get expensesTypeShared => 'Shared';
-
-  @override
-  String get expensesTypePersonal => 'Personal';
-
-  @override
   String get expensesPaidByLabel => 'Paid by';
 
   @override
@@ -369,22 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesSharesTitle => 'Shares';
 
   @override
-  String get expensesAdjustmentsTitle => 'Adjustments';
-
-  @override
-  String get expensesNoAdjustments => 'No adjustments yet.';
-
-  @override
-  String get expensesAdjustmentAmountLabel => 'Adjustment amount (BDT)';
-
-  @override
-  String get expensesAdjustmentReasonLabel => 'Reason';
-
-  @override
-  String get expensesAddAdjustment => 'Add adjustment';
-
-  @override
-  String get settlementsTitle => 'Balances & settle';
+  String get settlementsTitle => 'Settlements';
 
   @override
   String get settlementsBalancesTitle => 'Balances';
@@ -439,4 +445,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settlementsAllConfirmed => 'All transfers are confirmed.';
+
+  @override
+  String get profileMyTitle => 'My profile';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileNameLabel => 'Name';
+
+  @override
+  String get profileEmailLabel => 'Email';
+
+  @override
+  String get profileMemberSinceLabel => 'Member since';
+
+  @override
+  String get profileEditName => 'Edit name';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileCancel => 'Cancel';
+
+  @override
+  String get profileNameUpdated => 'Name updated';
+
+  @override
+  String get profileAvatarUpdated => 'Profile photo updated';
+
+  @override
+  String get profileAvatarUploadFailed => 'Could not upload profile photo';
+
+  @override
+  String get profileNameTooShort => 'Name must be at least 2 characters';
+
+  @override
+  String get profileEmailReadOnlyHint =>
+      'Email is visible on profiles and cannot be changed here.';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get endTripDialogTitle => 'End this trip?';
+
+  @override
+  String get endTripDialogMessage =>
+      'Expenses will be locked and Ek-Shathe will work out who pays whom. This can\'t be undone.';
+
+  @override
+  String get endTripDialogConfirm => 'End trip';
+
+  @override
+  String get expensesTotalSpent => 'Total spent';
+
+  @override
+  String expensesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+      zero: 'No expenses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesPaidBy(String name) {
+    return 'Paid by $name';
+  }
+
+  @override
+  String get expensesAllTitle => 'All expenses';
+
+  @override
+  String get expensesEmptySubtitle =>
+      'Add your first expense to start splitting costs.';
+
+  @override
+  String get settlementsTripTotal => 'Trip total';
+
+  @override
+  String settlementsYouOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String settlementsYouGetBack(String amount) {
+    return 'You get back $amount';
+  }
+
+  @override
+  String get settlementsAllSquare => 'You\'re all square';
+
+  @override
+  String get settlementsPaidLabel => 'Paid';
+
+  @override
+  String get settlementsShareLabel => 'Share';
+
+  @override
+  String get settlementsGetsBack => 'Gets back';
+
+  @override
+  String get settlementsOwes => 'Owes';
+
+  @override
+  String get settlementsSettled => 'Settled';
+
+  @override
+  String get settlementsYouTag => 'You';
+
+  @override
+  String get settlementsStatusPending => 'Pending';
+
+  @override
+  String get settlementsStatusMarkedPaid => 'Marked paid';
+
+  @override
+  String get settlementsStatusConfirmed => 'Confirmed';
+
+  @override
+  String expensesSplitBetween(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Split between $count people',
+      one: 'Split with 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesPayerTag => 'Paid';
+
+  @override
+  String get expensesDeleteTitle => 'Delete this expense?';
+
+  @override
+  String get expensesDeleteMessage =>
+      'It will be removed from the trip and everyone\'s balances will be recalculated.';
+
+  @override
+  String get expensesDeleteConfirm => 'Delete';
 }

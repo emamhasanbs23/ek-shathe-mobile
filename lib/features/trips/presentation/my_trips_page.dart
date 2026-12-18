@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
@@ -33,11 +35,6 @@ class MyTripsPage extends ConsumerWidget {
           icon: Icons.logout,
         ),
       ],
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(AppRoutePaths.createTrip),
-        icon: const Icon(Icons.add),
-        label: Text(context.language.tripsCreateTitle),
-      ),
       body: tripsAsync.when(
         loading: () => const ShimmerCardList(itemCount: 5),
         error: (error, _) => ErrorState(
@@ -50,7 +47,8 @@ class MyTripsPage extends ConsumerWidget {
         data: (trips) {
           if (trips.isEmpty) {
             return NoTripsEmptyState(
-              onCreateTrip: () => context.push(AppRoutePaths.createTrip),
+              onCreateTrip: () =>
+                  unawaited(context.push(AppRoutePaths.createTrip)),
             );
           }
 
@@ -61,7 +59,8 @@ class MyTripsPage extends ConsumerWidget {
                 left: AppSize.spaceLg,
                 right: AppSize.spaceLg,
                 top: AppSize.spaceMd,
-                bottom: 80.h, // Space for FAB
+                // Clear the raised create button over the nav bar.
+                bottom: 48.h,
               ),
               itemCount: trips.length,
               separatorBuilder: (_, __) => SizedBox(height: AppSize.spaceMd),
@@ -69,9 +68,8 @@ class MyTripsPage extends ConsumerWidget {
                 final trip = trips[index];
                 return TripCard(
                   trip: trip,
-                  onTap: () => context.push(
-                    AppRoutePaths.tripDetailPath(trip.id),
-                  ),
+                  onTap: () =>
+                      context.push(AppRoutePaths.tripDetailPath(trip.id)),
                 );
               },
             ),

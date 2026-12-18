@@ -36,17 +36,5 @@ abstract class ExpenseRepository {
     required int expenseId,
   });
 
-  Future<Either<Failure, List<ExpenseAdjustmentDto>>> listAdjustments({
-    required int tripId,
-    required int expenseId,
-  });
-
-  Future<Either<Failure, ExpenseAdjustmentDto>> addAdjustment({
-    required int tripId,
-    required int expenseId,
-    required String amount,
-    required String reason,
-  });
-
   Future<Either<Failure, List<BalanceDto>>> getBalances(int tripId);
 }

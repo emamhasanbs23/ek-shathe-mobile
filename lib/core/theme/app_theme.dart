@@ -277,9 +277,7 @@ class AppTheme {
         ),
         actionTextColor: colors.inversePrimary,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.r),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
         insetPadding: EdgeInsets.symmetric(
           horizontal: AppSize.spaceLg,
           vertical: AppSize.spaceMd,
@@ -323,9 +321,7 @@ class AppTheme {
         }),
         checkColor: WidgetStateProperty.all(colors.onPrimary),
         side: BorderSide(color: colors.outline, width: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(2.r),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2.r)),
       ),
 
       // ─────────────────────────────────────────────────────────────────────
@@ -525,11 +521,19 @@ class AppTheme {
       // ─────────────────────────────────────────────────────────────────────
       textTheme: TextTheme(
         displayLarge: textStyles.displayLarge.copyWith(color: colors.onSurface),
-        displayMedium: textStyles.displayMedium.copyWith(color: colors.onSurface),
+        displayMedium: textStyles.displayMedium.copyWith(
+          color: colors.onSurface,
+        ),
         displaySmall: textStyles.displaySmall.copyWith(color: colors.onSurface),
-        headlineLarge: textStyles.headlineLarge.copyWith(color: colors.onSurface),
-        headlineMedium: textStyles.headlineMedium.copyWith(color: colors.onSurface),
-        headlineSmall: textStyles.headlineSmall.copyWith(color: colors.onSurface),
+        headlineLarge: textStyles.headlineLarge.copyWith(
+          color: colors.onSurface,
+        ),
+        headlineMedium: textStyles.headlineMedium.copyWith(
+          color: colors.onSurface,
+        ),
+        headlineSmall: textStyles.headlineSmall.copyWith(
+          color: colors.onSurface,
+        ),
         titleLarge: textStyles.titleLarge.copyWith(color: colors.onSurface),
         titleMedium: textStyles.titleMedium.copyWith(color: colors.onSurface),
         titleSmall: textStyles.titleSmall.copyWith(color: colors.onSurface),

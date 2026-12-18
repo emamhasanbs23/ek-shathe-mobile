@@ -77,7 +77,9 @@ class ErrorState extends StatelessWidget {
             Text(
               message,
               style: textStyles.bodyMedium.copyWith(
-                color: title != null ? colors.textSecondary : colors.textPrimary,
+                color: title != null
+                    ? colors.textSecondary
+                    : colors.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -188,10 +190,7 @@ class ErrorBanner extends StatelessWidget {
               icon: Icon(Icons.close, size: 18.sp),
               color: colors.onErrorContainer,
               padding: EdgeInsets.zero,
-              constraints: BoxConstraints(
-                minWidth: 32.w,
-                minHeight: 32.h,
-              ),
+              constraints: BoxConstraints(minWidth: 32.w, minHeight: 32.h),
             ),
         ],
       ),

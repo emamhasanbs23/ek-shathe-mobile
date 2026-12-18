@@ -19,7 +19,9 @@ ExpenseRepository expenseRepository(Ref ref) {
 
 @riverpod
 Future<List<ExpenseDto>> tripExpenses(Ref ref, int tripId) async {
-  final result = await ref.watch(expenseRepositoryProvider).listExpenses(tripId);
+  final result = await ref
+      .watch(expenseRepositoryProvider)
+      .listExpenses(tripId);
   return switch (result) {
     Left(:final value) => throw value,
     Right(:final value) => value,
@@ -28,26 +30,9 @@ Future<List<ExpenseDto>> tripExpenses(Ref ref, int tripId) async {
 
 @riverpod
 Future<ExpenseDto> expenseDetail(Ref ref, int tripId, int expenseId) async {
-  final result = await ref.watch(expenseRepositoryProvider).getExpense(
-        tripId: tripId,
-        expenseId: expenseId,
-      );
-  return switch (result) {
-    Left(:final value) => throw value,
-    Right(:final value) => value,
-  };
-}
-
-@riverpod
-Future<List<ExpenseAdjustmentDto>> expenseAdjustments(
-  Ref ref,
-  int tripId,
-  int expenseId,
-) async {
-  final result = await ref.watch(expenseRepositoryProvider).listAdjustments(
-        tripId: tripId,
-        expenseId: expenseId,
-      );
+  final result = await ref
+      .watch(expenseRepositoryProvider)
+      .getExpense(tripId: tripId, expenseId: expenseId);
   return switch (result) {
     Left(:final value) => throw value,
     Right(:final value) => value,
@@ -73,7 +58,6 @@ class ExpenseActionController extends _$ExpenseActionController {
     ref.invalidate(tripBalancesProvider(tripId));
     if (expenseId != null) {
       ref.invalidate(expenseDetailProvider(tripId, expenseId));
-      ref.invalidate(expenseAdjustmentsProvider(tripId, expenseId));
     }
   }
 
@@ -87,7 +71,9 @@ class ExpenseActionController extends _$ExpenseActionController {
     String? category,
   }) async {
     state = const AsyncLoading();
-    final result = await ref.read(expenseRepositoryProvider).createExpense(
+    final result = await ref
+        .read(expenseRepositoryProvider)
+        .createExpense(
           tripId: tripId,
           title: title,
           amount: amount,
@@ -109,29 +95,9 @@ class ExpenseActionController extends _$ExpenseActionController {
 
   Future<bool> delete({required int tripId, required int expenseId}) async {
     state = const AsyncLoading();
-    final result = await ref.read(expenseRepositoryProvider).deleteExpense(
-          tripId: tripId,
-          expenseId: expenseId,
-        );
-    return switch (result) {
-      Left(:final value) => _fail(value),
-      Right() => _ok(tripId, expenseId: expenseId),
-    };
-  }
-
-  Future<bool> addAdjustment({
-    required int tripId,
-    required int expenseId,
-    required String amount,
-    required String reason,
-  }) async {
-    state = const AsyncLoading();
-    final result = await ref.read(expenseRepositoryProvider).addAdjustment(
-          tripId: tripId,
-          expenseId: expenseId,
-          amount: amount,
-          reason: reason,
-        );
+    final result = await ref
+        .read(expenseRepositoryProvider)
+        .deleteExpense(tripId: tripId, expenseId: expenseId);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, expenseId: expenseId),

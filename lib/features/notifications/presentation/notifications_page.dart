@@ -3,6 +3,9 @@ import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'dart:async';
+
+import 'package:ek_shathe_mobile/core/widgets/app_loading_indicator.dart';
 import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/core/widgets/empty_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
@@ -15,12 +18,70 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NotificationsPage extends ConsumerWidget {
+class NotificationsPage extends ConsumerStatefulWidget {
   const NotificationsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final feedAsync = ref.watch(notificationsFeedProvider);
+  ConsumerState<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends ConsumerState<NotificationsPage>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  bool _isMarkingAllRead = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(
+      length: NotificationFilter.values.length,
+      initialIndex: ref.read(notificationFilterControllerProvider).index,
+      vsync: this,
+    )..addListener(_onTabChanged);
+  }
+
+  void _onTabChanged() {
+    if (_tabController.indexIsChanging) return;
+    ref
+        .read(notificationFilterControllerProvider.notifier)
+        .select(NotificationFilter.values[_tabController.index]);
+  }
+
+  Future<void> _onMarkAllRead() async {
+    if (_isMarkingAllRead) return;
+    final unreadCount =
+        ref.read(notificationsUnreadCountProvider).value ?? 0;
+    if (unreadCount == 0) return;
+
+    setState(() => _isMarkingAllRead = true);
+    try {
+      await ref
+          .read(notificationActionControllerProvider.notifier)
+          .markAllRead();
+    } finally {
+      if (mounted) setState(() => _isMarkingAllRead = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController
+      ..removeListener(_onTabChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // The page stays mounted inside the shell's IndexedStack, so keep the
+    // TabController in step when the shell resets the filter to "Unread".
+    ref.listen(notificationFilterControllerProvider, (_, next) {
+      if (_tabController.index != next.index) {
+        _tabController.animateTo(next.index);
+      }
+    });
+
+    final unreadCount = ref.watch(notificationsUnreadCountProvider).value ?? 0;
     final colors = context.color;
 
     return CurvedAppBarScaffold(
@@ -29,48 +90,127 @@ class NotificationsPage extends ConsumerWidget {
         CurvedAppBarIconButton(
           icon: Icons.done_all,
           tooltip: context.language.notificationsMarkAllRead,
-          onPressed: () async {
-            await ref
-                .read(notificationActionControllerProvider.notifier)
-                .markAllRead();
+          onPressed: () {
+            if (unreadCount == 0 || _isMarkingAllRead) return;
+            unawaited(_onMarkAllRead());
           },
         ),
       ],
-      body: feedAsync.when(
-        loading: () => const ShimmerListTileList(itemCount: 8),
-        error: (error, _) => ErrorState(
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              Material(
+                color: colors.surface,
+                child: TabBar(
+                  controller: _tabController,
+                  tabs: [
+                    Tab(
+                      text: unreadCount > 0
+                          ? '${context.language.notificationsUnreadTab} '
+                              '(${unreadCount > 99 ? '99+' : unreadCount})'
+                          : context.language.notificationsUnreadTab,
+                    ),
+                    Tab(text: context.language.notificationsAllTab),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: const [
+                    _NotificationsList(filter: NotificationFilter.unread),
+                    _NotificationsList(filter: NotificationFilter.all),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (_isMarkingAllRead) const LoadingOverlay(),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotificationsList extends ConsumerWidget {
+  const _NotificationsList({required this.filter});
+
+  final NotificationFilter filter;
+
+  Future<void> _refresh(WidgetRef ref) async {
+    ref
+      ..invalidate(notificationsFeedProvider)
+      ..invalidate(notificationsUnreadCountProvider);
+    await ref.read(notificationsFeedProvider.future);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feedAsync = ref.watch(notificationsFeedProvider);
+    final colors = context.color;
+
+    // Prefer .value over .when so optimistic / refreshed lists are not
+    // masked by skipLoadingOnRefresh keeping a stale data callback.
+    final allItems = feedAsync.value;
+    if (allItems == null) {
+      if (feedAsync.hasError) {
+        final error = feedAsync.error;
+        return ErrorState(
           title: context.language.errorTitle,
           message: error is Failure
               ? error.toMessage(context)
               : context.language.errorUnexpected,
           onRetry: () => ref.invalidate(notificationsFeedProvider),
-        ),
-        data: (items) {
-          if (items.isEmpty) {
-            return const NoNotificationsEmptyState();
-          }
+        );
+      }
+      return const ShimmerListTileList(itemCount: 8);
+    }
 
-          return RefreshIndicator(
-            onRefresh: () async {
-              ref.invalidate(notificationsFeedProvider);
-              ref.invalidate(notificationsUnreadCountProvider);
-              await ref.read(notificationsFeedProvider.future);
-            },
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
-              itemCount: items.length,
-              separatorBuilder: (_, __) => Divider(
-                height: 1,
-                indent: AppSize.spaceLg + 40.w,
-                color: colors.outlineVariant,
-              ),
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return _NotificationTile(item: item);
-              },
+    final items = filter == NotificationFilter.unread
+        ? allItems.where((n) => n.readAt == null).toList()
+        : allItems;
+
+    if (items.isEmpty) {
+      final empty = filter == NotificationFilter.unread
+          ? EmptyState(
+              icon: Icons.notifications_none_outlined,
+              title: context.language.notificationsUnreadEmptyTitle,
+              subtitle: context.language.notificationsUnreadEmptySubtitle,
+            )
+          : EmptyState(
+              icon: Icons.notifications_none_outlined,
+              title: context.language.notificationsEmpty,
+            );
+
+      // Keep pull-to-refresh available on an empty list.
+      return RefreshIndicator(
+        onRefresh: () => _refresh(ref),
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: SizedBox(
+              height: constraints.maxHeight,
+              child: empty,
             ),
-          );
-        },
+          ),
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: () => _refresh(ref),
+      child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
+        itemCount: items.length,
+        separatorBuilder: (_, _) => Divider(
+          height: 1,
+          indent: AppSize.spaceLg + 40.w,
+          color: colors.outlineVariant,
+        ),
+        itemBuilder: (context, index) =>
+            _NotificationTile(item: items[index]),
       ),
     );
   }

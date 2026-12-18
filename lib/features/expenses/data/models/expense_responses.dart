@@ -32,34 +32,6 @@ abstract class ExpenseListResponse
 }
 
 @freezed
-abstract class ExpenseAdjustmentResponse
-    with _$ExpenseAdjustmentResponse
-    implements ApiResponse {
-  const factory ExpenseAdjustmentResponse({
-    bool? success,
-    String? message,
-    ExpenseAdjustmentDto? data,
-  }) = _ExpenseAdjustmentResponse;
-
-  factory ExpenseAdjustmentResponse.fromJson(Map<String, dynamic> json) =>
-      _$ExpenseAdjustmentResponseFromJson(json);
-}
-
-@freezed
-abstract class ExpenseAdjustmentListResponse
-    with _$ExpenseAdjustmentListResponse
-    implements ApiResponse {
-  const factory ExpenseAdjustmentListResponse({
-    bool? success,
-    String? message,
-    @Default([]) List<ExpenseAdjustmentDto> data,
-  }) = _ExpenseAdjustmentListResponse;
-
-  factory ExpenseAdjustmentListResponse.fromJson(Map<String, dynamic> json) =>
-      _$ExpenseAdjustmentListResponseFromJson(json);
-}
-
-@freezed
 abstract class BalanceListResponse
     with _$BalanceListResponse
     implements ApiResponse {

@@ -33,3 +33,18 @@ String? bdtToPositivePoisha(String input) {
   if (poisha == null || poisha.startsWith('-') || poisha == '0') return null;
   return poisha;
 }
+
+/// Like [poishaToBdtLabel] but with thousands separators (e.g. ৳12,500.00).
+/// Pass [absolute] to drop the sign.
+String poishaToBdtDisplay(String poisha, {bool absolute = false}) {
+  final value = BigInt.tryParse(poisha) ?? BigInt.zero;
+  final negative = value < BigInt.zero && !absolute;
+  final abs = value < BigInt.zero ? -value : value;
+  final whole = (abs ~/ BigInt.from(100)).toString();
+  final frac = (abs % BigInt.from(100)).toInt().toString().padLeft(2, '0');
+  final grouped = whole.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => ',',
+  );
+  return '${negative ? '-' : ''}৳$grouped.$frac';
+}

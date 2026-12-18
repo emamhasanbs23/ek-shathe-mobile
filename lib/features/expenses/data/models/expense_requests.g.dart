@@ -53,14 +53,3 @@ Map<String, dynamic> _$UpdateExpenseRequestToJson(
   'type': instance.type,
   'participantUserIds': instance.participantUserIds,
 };
-
-_CreateAdjustmentRequest _$CreateAdjustmentRequestFromJson(
-  Map<String, dynamic> json,
-) => _CreateAdjustmentRequest(
-  amount: json['amount'] as String,
-  reason: json['reason'] as String,
-);
-
-Map<String, dynamic> _$CreateAdjustmentRequestToJson(
-  _CreateAdjustmentRequest instance,
-) => <String, dynamic>{'amount': instance.amount, 'reason': instance.reason};

@@ -246,88 +246,6 @@ final class ExpenseDetailFamily extends $Family
   String toString() => r'expenseDetailProvider';
 }
 
-@ProviderFor(expenseAdjustments)
-final expenseAdjustmentsProvider = ExpenseAdjustmentsFamily._();
-
-final class ExpenseAdjustmentsProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<ExpenseAdjustmentDto>>,
-          List<ExpenseAdjustmentDto>,
-          FutureOr<List<ExpenseAdjustmentDto>>
-        >
-    with
-        $FutureModifier<List<ExpenseAdjustmentDto>>,
-        $FutureProvider<List<ExpenseAdjustmentDto>> {
-  ExpenseAdjustmentsProvider._({
-    required ExpenseAdjustmentsFamily super.from,
-    required (int, int) super.argument,
-  }) : super(
-         retry: null,
-         name: r'expenseAdjustmentsProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$expenseAdjustmentsHash();
-
-  @override
-  String toString() {
-    return r'expenseAdjustmentsProvider'
-        ''
-        '$argument';
-  }
-
-  @$internal
-  @override
-  $FutureProviderElement<List<ExpenseAdjustmentDto>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<ExpenseAdjustmentDto>> create(Ref ref) {
-    final argument = this.argument as (int, int);
-    return expenseAdjustments(ref, argument.$1, argument.$2);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is ExpenseAdjustmentsProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$expenseAdjustmentsHash() =>
-    r'ebd8e8ffa42a3cbe3af768fd3eff0366a3d5749e';
-
-final class ExpenseAdjustmentsFamily extends $Family
-    with
-        $FunctionalFamilyOverride<
-          FutureOr<List<ExpenseAdjustmentDto>>,
-          (int, int)
-        > {
-  ExpenseAdjustmentsFamily._()
-    : super(
-        retry: null,
-        name: r'expenseAdjustmentsProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  ExpenseAdjustmentsProvider call(int tripId, int expenseId) =>
-      ExpenseAdjustmentsProvider._(argument: (tripId, expenseId), from: this);
-
-  @override
-  String toString() => r'expenseAdjustmentsProvider';
-}
-
 @ProviderFor(tripBalances)
 final tripBalancesProvider = TripBalancesFamily._();
 
@@ -436,7 +354,7 @@ final class ExpenseActionControllerProvider
 }
 
 String _$expenseActionControllerHash() =>
-    r'ee7dfd2750f9998f46a9894d4f4d98ec1c178229';
+    r'178beb3a9b2d733edd7c37c2bf695d3d5d5fe2cc';
 
 abstract class _$ExpenseActionController
     extends $Notifier<AsyncValue<String?>> {

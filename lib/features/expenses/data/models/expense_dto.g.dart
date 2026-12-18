@@ -73,36 +73,6 @@ Map<String, dynamic> _$ExpenseDtoToJson(_ExpenseDto instance) =>
       'updatedAt': instance.updatedAt?.toIso8601String(),
     };
 
-_ExpenseAdjustmentDto _$ExpenseAdjustmentDtoFromJson(
-  Map<String, dynamic> json,
-) => _ExpenseAdjustmentDto(
-  id: (json['id'] as num).toInt(),
-  expenseId: (json['expenseId'] as num).toInt(),
-  tripId: (json['tripId'] as num).toInt(),
-  createdBy: (json['createdBy'] as num).toInt(),
-  amount: json['amount'] as String,
-  reason: json['reason'] as String,
-  createdAt: json['createdAt'] == null
-      ? null
-      : DateTime.parse(json['createdAt'] as String),
-  updatedAt: json['updatedAt'] == null
-      ? null
-      : DateTime.parse(json['updatedAt'] as String),
-);
-
-Map<String, dynamic> _$ExpenseAdjustmentDtoToJson(
-  _ExpenseAdjustmentDto instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'expenseId': instance.expenseId,
-  'tripId': instance.tripId,
-  'createdBy': instance.createdBy,
-  'amount': instance.amount,
-  'reason': instance.reason,
-  'createdAt': instance.createdAt?.toIso8601String(),
-  'updatedAt': instance.updatedAt?.toIso8601String(),
-};
-
 _BalanceDto _$BalanceDtoFromJson(Map<String, dynamic> json) => _BalanceDto(
   userId: (json['userId'] as num).toInt(),
   totalPaid: json['totalPaid'] as String,

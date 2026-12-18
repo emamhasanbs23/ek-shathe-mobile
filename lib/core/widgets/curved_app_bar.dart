@@ -49,10 +49,7 @@ class CurvedAppBar extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            colors.primary,
-            colors.primary.withValues(alpha: 0.85),
-          ],
+          colors: [colors.primary, colors.primary.withValues(alpha: 0.85)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24.r),
@@ -126,10 +123,7 @@ class CurvedAppBar extends StatelessWidget {
 
 /// Styled icon button for the curved app bar.
 class _AppBarIconButton extends StatelessWidget {
-  const _AppBarIconButton({
-    required this.icon,
-    required this.onPressed,
-  });
+  const _AppBarIconButton({required this.icon, required this.onPressed});
 
   final IconData icon;
   final VoidCallback onPressed;
@@ -148,11 +142,7 @@ class _AppBarIconButton extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(12.r),
           ),
-          child: Icon(
-            icon,
-            color: Colors.white,
-            size: 20.sp,
-          ),
+          child: Icon(icon, color: Colors.white, size: 20.sp),
         ),
       ),
     );
@@ -186,11 +176,7 @@ class CurvedAppBarIconButton extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(12.r),
           ),
-          child: Icon(
-            icon,
-            color: Colors.white,
-            size: 20.sp,
-          ),
+          child: Icon(icon, color: Colors.white, size: 20.sp),
         ),
       ),
     );

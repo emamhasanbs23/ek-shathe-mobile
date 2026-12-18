@@ -32,6 +32,9 @@ abstract class TripRepository {
     String? status,
   });
 
+  /// The current user's latest join request for [tripId], or null if none.
+  Future<Either<Failure, JoinRequestDto?>> getMyJoinRequest(int tripId);
+
   Future<Either<Failure, AcceptJoinData>> acceptJoinRequest({
     required int tripId,
     required int requestId,

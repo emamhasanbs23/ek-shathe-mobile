@@ -36,11 +36,7 @@ class ConnectivityBanner extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                Icons.wifi_off,
-                color: colors.onErrorContainer,
-                size: 18.sp,
-              ),
+              Icon(Icons.wifi_off, color: colors.onErrorContainer, size: 18.sp),
               SizedBox(width: AppSize.spaceSm),
               Expanded(
                 child: Text(

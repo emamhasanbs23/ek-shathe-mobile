@@ -17,34 +17,80 @@ NotificationRepository notificationRepository(Ref ref) {
   return NotificationRepositoryImpl(api: ref.watch(notificationApiProvider));
 }
 
-@riverpod
-Future<List<NotificationDto>> notificationsFeed(Ref ref) async {
-  final result =
-      await ref.watch(notificationRepositoryProvider).listNotifications();
-  return switch (result) {
-    Left(:final value) => throw value,
-    Right(:final value) => value,
-  };
+@Riverpod(keepAlive: true)
+class NotificationsFeed extends _$NotificationsFeed {
+  @override
+  Future<List<NotificationDto>> build() async {
+    final result =
+        await ref.read(notificationRepositoryProvider).listNotifications();
+    return switch (result) {
+      Left(:final value) => throw value,
+      Right(:final value) => value,
+    };
+  }
+
+  /// Instantly mark every item as read in the in-memory feed.
+  void applyMarkAllRead() {
+    final items = state.value;
+    if (items == null) return;
+    final now = DateTime.now().toUtc();
+    state = AsyncData([
+      for (final n in items)
+        if (n.readAt != null) n else n.copyWith(readAt: now),
+    ]);
+  }
+
+  /// Replace one notification with its updated server DTO.
+  void applyMarkRead(NotificationDto updated) {
+    final items = state.value;
+    if (items == null) return;
+    state = AsyncData([
+      for (final n in items)
+        if (n.id == updated.id) updated else n,
+    ]);
+  }
 }
 
-@riverpod
-Future<int> notificationsUnreadCount(Ref ref) async {
-  final result = await ref.watch(notificationRepositoryProvider).unreadCount();
-  return switch (result) {
-    Left(:final value) => throw value,
-    Right(:final value) => value,
-  };
+@Riverpod(keepAlive: true)
+class NotificationsUnreadCount extends _$NotificationsUnreadCount {
+  @override
+  Future<int> build() async {
+    final result =
+        await ref.read(notificationRepositoryProvider).unreadCount();
+    return switch (result) {
+      Left(:final value) => throw value,
+      Right(:final value) => value,
+    };
+  }
+
+  // ignore: use_setters_to_change_properties
+  void setCount(int count) {
+    state = AsyncData(count < 0 ? 0 : count);
+  }
 }
 
-@riverpod
+/// Which slice of the feed the notifications screen is showing.
+enum NotificationFilter { unread, all }
+
+/// Selected tab on the notifications screen. Defaults to
+/// [NotificationFilter.unread] and is reset to it each time the user enters
+/// the screen from the bottom nav.
+@Riverpod(keepAlive: true)
+class NotificationFilterController extends _$NotificationFilterController {
+  @override
+  NotificationFilter build() => NotificationFilter.unread;
+
+  void select(NotificationFilter filter) => state = filter;
+
+  void reset() => state = NotificationFilter.unread;
+}
+
+/// keepAlive: markAllRead awaits the API; without keepAlive the autoDispose
+/// notifier can be disposed mid-await and never update the feed listeners.
+@Riverpod(keepAlive: true)
 class NotificationActionController extends _$NotificationActionController {
   @override
   AsyncValue<String?> build() => const AsyncData(null);
-
-  void _invalidate() {
-    ref.invalidate(notificationsFeedProvider);
-    ref.invalidate(notificationsUnreadCountProvider);
-  }
 
   Future<NotificationDto?> markRead(int id) async {
     state = const AsyncLoading();
@@ -55,7 +101,11 @@ class NotificationActionController extends _$NotificationActionController {
         state = AsyncError(value, StackTrace.current);
         return null;
       case Right(:final value):
-        _invalidate();
+        ref.read(notificationsFeedProvider.notifier).applyMarkRead(value);
+        final current = ref.read(notificationsUnreadCountProvider).value ?? 1;
+        ref
+            .read(notificationsUnreadCountProvider.notifier)
+            .setCount(current - 1);
         state = const AsyncData(null);
         return value;
     }
@@ -70,7 +120,22 @@ class NotificationActionController extends _$NotificationActionController {
         state = AsyncError(value, StackTrace.current);
         return false;
       case Right():
-        _invalidate();
+        // 1) Patch local feed so Unread clears as soon as the API succeeds.
+        ref.read(notificationsFeedProvider.notifier).applyMarkAllRead();
+        ref.read(notificationsUnreadCountProvider.notifier).setCount(0);
+
+        // 2) Re-fetch from server so UI matches DB before the loader hides.
+        ref.invalidate(notificationsFeedProvider);
+        ref.invalidate(notificationsUnreadCountProvider);
+        try {
+          await Future.wait([
+            ref.read(notificationsFeedProvider.future),
+            ref.read(notificationsUnreadCountProvider.future),
+          ]);
+        } catch (_) {
+          // Keep the optimistic local state if refresh fails.
+        }
+
         state = const AsyncData(null);
         return true;
     }

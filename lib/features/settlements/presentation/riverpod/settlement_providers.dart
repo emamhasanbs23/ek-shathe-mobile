@@ -21,8 +21,9 @@ SettlementRepository settlementRepository(Ref ref) {
 
 @riverpod
 Future<SettlementSnapshotDto?> tripSettlement(Ref ref, int tripId) async {
-  final result =
-      await ref.watch(settlementRepositoryProvider).getSettlement(tripId);
+  final result = await ref
+      .watch(settlementRepositoryProvider)
+      .getSettlement(tripId);
   return switch (result) {
     Left(:final value) => throw value,
     Right(:final value) => value,
@@ -43,8 +44,9 @@ class SettlementActionController extends _$SettlementActionController {
 
   Future<SettlementSnapshotDto?> generate(int tripId) async {
     state = const AsyncLoading();
-    final result =
-        await ref.read(settlementRepositoryProvider).generateSettlement(tripId);
+    final result = await ref
+        .read(settlementRepositoryProvider)
+        .generateSettlement(tripId);
     switch (result) {
       case Left(:final value):
         state = AsyncError(value, StackTrace.current);
@@ -61,25 +63,20 @@ class SettlementActionController extends _$SettlementActionController {
     required int settlementId,
   }) async {
     state = const AsyncLoading();
-    final result = await ref.read(settlementRepositoryProvider).markPaid(
-          tripId: tripId,
-          settlementId: settlementId,
-        );
+    final result = await ref
+        .read(settlementRepositoryProvider)
+        .markPaid(tripId: tripId, settlementId: settlementId);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId),
     };
   }
 
-  Future<bool> confirm({
-    required int tripId,
-    required int settlementId,
-  }) async {
+  Future<bool> confirm({required int tripId, required int settlementId}) async {
     state = const AsyncLoading();
-    final result = await ref.read(settlementRepositoryProvider).confirmPayment(
-          tripId: tripId,
-          settlementId: settlementId,
-        );
+    final result = await ref
+        .read(settlementRepositoryProvider)
+        .confirmPayment(tripId: tripId, settlementId: settlementId);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId),

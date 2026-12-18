@@ -66,10 +66,7 @@ class TripRepositoryImpl implements TripRepository {
   @override
   Future<Either<Failure, List<TripDto>>> listMine() {
     return _run('TripRepository.listMine', () async {
-      final response = await guardApi(
-        'TripRepository.listMine',
-        _api.listMine,
-      );
+      final response = await guardApi('TripRepository.listMine', _api.listMine);
       return response.data;
     });
   }
@@ -77,10 +74,7 @@ class TripRepositoryImpl implements TripRepository {
   @override
   Future<Either<Failure, List<TripDto>>> discover() {
     return _run('TripRepository.discover', () async {
-      final response = await guardApi(
-        'TripRepository.discover',
-        _api.discover,
-      );
+      final response = await guardApi('TripRepository.discover', _api.discover);
       return response.data;
     });
   }
@@ -106,10 +100,7 @@ class TripRepositoryImpl implements TripRepository {
     return _run('TripRepository.createJoinRequest', () async {
       final response = await guardApi(
         'TripRepository.createJoinRequest',
-        () => _api.createJoinRequest(
-          tripId,
-          JoinRequestBody(message: message),
-        ),
+        () => _api.createJoinRequest(tripId, JoinRequestBody(message: message)),
       );
       final data = response.data;
       if (data == null) throw const UnexpectedFailure();
@@ -126,6 +117,17 @@ class TripRepositoryImpl implements TripRepository {
       final response = await guardApi(
         'TripRepository.listJoinRequests',
         () => _api.listJoinRequests(tripId, status: status),
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, JoinRequestDto?>> getMyJoinRequest(int tripId) {
+    return _run('TripRepository.getMyJoinRequest', () async {
+      final response = await guardApi(
+        'TripRepository.getMyJoinRequest',
+        () => _api.getMyJoinRequest(tripId),
       );
       return response.data;
     });
@@ -182,10 +184,8 @@ class TripRepositoryImpl implements TripRepository {
     return _run('TripRepository.updateStatus', () async {
       final response = await guardApi(
         'TripRepository.updateStatus',
-        () => _api.updateStatus(
-          tripId,
-          UpdateTripStatusRequest(status: status),
-        ),
+        () =>
+            _api.updateStatus(tripId, UpdateTripStatusRequest(status: status)),
       );
       final data = response.data;
       if (data == null) throw const UnexpectedFailure();

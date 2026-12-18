@@ -5,11 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TripListTile extends StatelessWidget {
-  const TripListTile({
-    required this.trip,
-    required this.onTap,
-    super.key,
-  });
+  const TripListTile({required this.trip, required this.onTap, super.key});
 
   final TripDto trip;
   final VoidCallback onTap;
@@ -60,10 +56,7 @@ class TripListTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: Icon(
-        Icons.chevron_right,
-        color: context.color.icon,
-      ),
+      trailing: Icon(Icons.chevron_right, color: context.color.icon),
     );
   }
 }

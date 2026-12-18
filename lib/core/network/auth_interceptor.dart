@@ -114,13 +114,10 @@ class AuthInterceptor extends Interceptor {
     try {
       final repository = _authRepositoryBuilder();
       final result = await repository.refreshAccessToken();
-      final value = result.fold<String?>(
-        (failure) {
-          AppLogger.w('Refresh returned ${failure.runtimeType}');
-          return null;
-        },
-        (token) => token,
-      );
+      final value = result.fold<String?>((failure) {
+        AppLogger.w('Refresh returned ${failure.runtimeType}');
+        return null;
+      }, (token) => token);
       if (value != null && value.isNotEmpty) {
         await _storage.write(StorageKeys.authToken, value);
       }

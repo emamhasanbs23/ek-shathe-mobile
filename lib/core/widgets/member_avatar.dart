@@ -101,7 +101,8 @@ class MemberAvatarStack extends StatelessWidget {
 
     return SizedBox(
       height: avatarSize.sp,
-      width: (avatarSize.sp * (displayCount + (remaining > 0 ? 1 : 0))) -
+      width:
+          (avatarSize.sp * (displayCount + (remaining > 0 ? 1 : 0))) -
           (effectiveOverlap * (displayCount - 1 + (remaining > 0 ? 1 : 0))),
       child: Stack(
         children: [
@@ -111,15 +112,9 @@ class MemberAvatarStack extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: colors.scaffold,
-                    width: 2,
-                  ),
+                  border: Border.all(color: colors.scaffold, width: 2),
                 ),
-                child: MemberAvatar(
-                  name: names[i],
-                  size: avatarSize - 4,
-                ),
+                child: MemberAvatar(name: names[i], size: avatarSize - 4),
               ),
             ),
           if (remaining > 0)
@@ -128,10 +123,7 @@ class MemberAvatarStack extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: colors.scaffold,
-                    width: 2,
-                  ),
+                  border: Border.all(color: colors.scaffold, width: 2),
                 ),
                 child: CircleAvatar(
                   radius: (avatarSize - 4).sp / 2,
@@ -176,11 +168,7 @@ class MemberAvatarWithStatus extends StatelessWidget {
 
     return Stack(
       children: [
-        MemberAvatar(
-          name: name,
-          imageUrl: imageUrl,
-          size: size,
-        ),
+        MemberAvatar(name: name, imageUrl: imageUrl, size: size),
         if (showStatus)
           Positioned(
             right: 0,
@@ -191,10 +179,7 @@ class MemberAvatarWithStatus extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isOnline ? colors.success : colors.disabled,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: colors.scaffold,
-                  width: 2,
-                ),
+                border: Border.all(color: colors.scaffold, width: 2),
               ),
             ),
           ),

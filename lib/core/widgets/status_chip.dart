@@ -4,12 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Trip status values for color coding.
-enum TripStatus {
-  open,
-  started,
-  settling,
-  completed,
-}
+enum TripStatus { open, started, settling, completed }
 
 /// Color-coded status badge for trip and other statuses.
 class StatusChip extends StatelessWidget {
@@ -86,20 +81,13 @@ class StatusChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null && !compact) ...[
-            Icon(
-              icon,
-              size: 14.sp,
-              color: foregroundColor,
-            ),
+            Icon(icon, size: 14.sp, color: foregroundColor),
             SizedBox(width: 4.w),
           ],
           Text(
             label,
             style: (compact ? textStyles.labelSmall : textStyles.labelMedium)
-                .copyWith(
-              color: foregroundColor,
-              fontWeight: FontWeight.w600,
-            ),
+                .copyWith(color: foregroundColor, fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -173,10 +161,7 @@ class BalanceChip extends StatelessWidget {
       child: Text(
         '$prefix$currencySymbol$formattedAmount',
         style: (compact ? textStyles.labelSmall : textStyles.labelMedium)
-            .copyWith(
-          color: foregroundColor,
-          fontWeight: FontWeight.w600,
-        ),
+            .copyWith(color: foregroundColor, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -216,20 +201,13 @@ class ColoredChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(
-              icon,
-              size: compact ? 12.sp : 14.sp,
-              color: foregroundColor,
-            ),
+            Icon(icon, size: compact ? 12.sp : 14.sp, color: foregroundColor),
             SizedBox(width: 4.w),
           ],
           Text(
             label,
             style: (compact ? textStyles.labelSmall : textStyles.labelMedium)
-                .copyWith(
-              color: foregroundColor,
-              fontWeight: FontWeight.w600,
-            ),
+                .copyWith(color: foregroundColor, fontWeight: FontWeight.w600),
           ),
         ],
       ),

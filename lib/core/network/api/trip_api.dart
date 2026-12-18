@@ -44,6 +44,12 @@ abstract class TripApi {
     CancelToken? cancelToken,
   });
 
+  @GET('/api/v1/trips/{tripId}/join-requests/me')
+  Future<JoinRequestResponse> getMyJoinRequest(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
+
   @POST('/api/v1/trips/{tripId}/join-requests/{requestId}/accept')
   Future<AcceptJoinResponse> acceptJoinRequest(
     @Path('tripId') int tripId,

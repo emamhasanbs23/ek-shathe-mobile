@@ -9,11 +9,8 @@ part 'trip_responses.g.dart';
 
 @freezed
 abstract class TripResponse with _$TripResponse implements ApiResponse {
-  const factory TripResponse({
-    bool? success,
-    String? message,
-    TripDto? data,
-  }) = _TripResponse;
+  const factory TripResponse({bool? success, String? message, TripDto? data}) =
+      _TripResponse;
 
   factory TripResponse.fromJson(Map<String, dynamic> json) =>
       _$TripResponseFromJson(json);

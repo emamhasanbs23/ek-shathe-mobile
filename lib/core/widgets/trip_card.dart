@@ -42,9 +42,7 @@ class TripCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       elevation: 2,
       shadowColor: colors.shadow.withValues(alpha: 0.3),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: InkWell(
         onTap: onTap,
         child: Column(
@@ -66,10 +64,7 @@ class TripCard extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [
-                            colors.primary,
-                            colors.primaryContainer,
-                          ],
+                          colors: [colors.primary, colors.primaryContainer],
                         ),
                       ),
                     ),
@@ -266,10 +261,7 @@ class TripCardCompact extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [
-                        colors.primary,
-                        colors.primaryContainer,
-                      ],
+                      colors: [colors.primary, colors.primaryContainer],
                     ),
                   ),
                 ),

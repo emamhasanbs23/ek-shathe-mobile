@@ -41,44 +41,6 @@ Map<String, dynamic> _$ExpenseListResponseToJson(
   'data': instance.data,
 };
 
-_ExpenseAdjustmentResponse _$ExpenseAdjustmentResponseFromJson(
-  Map<String, dynamic> json,
-) => _ExpenseAdjustmentResponse(
-  success: json['success'] as bool?,
-  message: json['message'] as String?,
-  data: json['data'] == null
-      ? null
-      : ExpenseAdjustmentDto.fromJson(json['data'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$ExpenseAdjustmentResponseToJson(
-  _ExpenseAdjustmentResponse instance,
-) => <String, dynamic>{
-  'success': instance.success,
-  'message': instance.message,
-  'data': instance.data,
-};
-
-_ExpenseAdjustmentListResponse _$ExpenseAdjustmentListResponseFromJson(
-  Map<String, dynamic> json,
-) => _ExpenseAdjustmentListResponse(
-  success: json['success'] as bool?,
-  message: json['message'] as String?,
-  data:
-      (json['data'] as List<dynamic>?)
-          ?.map((e) => ExpenseAdjustmentDto.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-);
-
-Map<String, dynamic> _$ExpenseAdjustmentListResponseToJson(
-  _ExpenseAdjustmentListResponse instance,
-) => <String, dynamic>{
-  'success': instance.success,
-  'message': instance.message,
-  'data': instance.data,
-};
-
 _BalanceListResponse _$BalanceListResponseFromJson(Map<String, dynamic> json) =>
     _BalanceListResponse(
       success: json['success'] as bool?,

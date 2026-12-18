@@ -476,6 +476,12 @@ abstract class AppLocalizations {
   /// **'Alerts'**
   String get notificationsTab;
 
+  /// No description provided for @profileTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTab;
+
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -493,6 +499,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark all read'**
   String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsUnreadTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsUnreadTab;
+
+  /// No description provided for @notificationsAllTab.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsAllTab;
+
+  /// No description provided for @notificationsUnreadEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up!'**
+  String get notificationsUnreadEmptyTitle;
+
+  /// No description provided for @notificationsUnreadEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no unread notifications.'**
+  String get notificationsUnreadEmptySubtitle;
 
   /// No description provided for @tripsDiscoverTitle.
   ///
@@ -650,6 +680,30 @@ abstract class AppLocalizations {
   /// **'This trip is full.'**
   String get tripsJoinFull;
 
+  /// No description provided for @tripsJoinRequestPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get tripsJoinRequestPendingTitle;
+
+  /// No description provided for @tripsJoinRequestPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your join request is waiting for the organizer to respond.'**
+  String get tripsJoinRequestPendingBody;
+
+  /// No description provided for @tripsJoinRequestRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get tripsJoinRequestRejectedTitle;
+
+  /// No description provided for @tripsJoinRequestRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer declined your last request. You can send a new one.'**
+  String get tripsJoinRequestRejectedBody;
+
   /// No description provided for @tripsAccept.
   ///
   /// In en, this message translates to:
@@ -695,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripsBalancesAction.
   ///
   /// In en, this message translates to:
-  /// **'Balances & settle'**
+  /// **'Settlements'**
   String get tripsBalancesAction;
 
   /// No description provided for @expensesTitle.
@@ -740,24 +794,6 @@ abstract class AppLocalizations {
   /// **'Amount (BDT)'**
   String get expensesAmountBdtLabel;
 
-  /// No description provided for @expensesTypeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get expensesTypeLabel;
-
-  /// No description provided for @expensesTypeShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared'**
-  String get expensesTypeShared;
-
-  /// No description provided for @expensesTypePersonal.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal'**
-  String get expensesTypePersonal;
-
   /// No description provided for @expensesPaidByLabel.
   ///
   /// In en, this message translates to:
@@ -794,40 +830,10 @@ abstract class AppLocalizations {
   /// **'Shares'**
   String get expensesSharesTitle;
 
-  /// No description provided for @expensesAdjustmentsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjustments'**
-  String get expensesAdjustmentsTitle;
-
-  /// No description provided for @expensesNoAdjustments.
-  ///
-  /// In en, this message translates to:
-  /// **'No adjustments yet.'**
-  String get expensesNoAdjustments;
-
-  /// No description provided for @expensesAdjustmentAmountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjustment amount (BDT)'**
-  String get expensesAdjustmentAmountLabel;
-
-  /// No description provided for @expensesAdjustmentReasonLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason'**
-  String get expensesAdjustmentReasonLabel;
-
-  /// No description provided for @expensesAddAdjustment.
-  ///
-  /// In en, this message translates to:
-  /// **'Add adjustment'**
-  String get expensesAddAdjustment;
-
   /// No description provided for @settlementsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Balances & settle'**
+  /// **'Settlements'**
   String get settlementsTitle;
 
   /// No description provided for @settlementsBalancesTitle.
@@ -931,6 +937,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All transfers are confirmed.'**
   String get settlementsAllConfirmed;
+
+  /// No description provided for @profileMyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileMyTitle;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmailLabel;
+
+  /// No description provided for @profileMemberSinceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get profileMemberSinceLabel;
+
+  /// No description provided for @profileEditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get profileEditName;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// No description provided for @profileCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profileCancel;
+
+  /// No description provided for @profileNameUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated'**
+  String get profileNameUpdated;
+
+  /// No description provided for @profileAvatarUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated'**
+  String get profileAvatarUpdated;
+
+  /// No description provided for @profileAvatarUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload profile photo'**
+  String get profileAvatarUploadFailed;
+
+  /// No description provided for @profileNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be at least 2 characters'**
+  String get profileNameTooShort;
+
+  /// No description provided for @profileEmailReadOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is visible on profiles and cannot be changed here.'**
+  String get profileEmailReadOnlyHint;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @endTripDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this trip?'**
+  String get endTripDialogTitle;
+
+  /// No description provided for @endTripDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses will be locked and Ek-Shathe will work out who pays whom. This can\'t be undone.'**
+  String get endTripDialogMessage;
+
+  /// No description provided for @endTripDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip'**
+  String get endTripDialogConfirm;
+
+  /// No description provided for @expensesTotalSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get expensesTotalSpent;
+
+  /// No description provided for @expensesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No expenses} =1{1 expense} other{{count} expenses}}'**
+  String expensesCount(int count);
+
+  /// No description provided for @expensesPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String expensesPaidBy(String name);
+
+  /// No description provided for @expensesAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All expenses'**
+  String get expensesAllTitle;
+
+  /// No description provided for @expensesEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first expense to start splitting costs.'**
+  String get expensesEmptySubtitle;
+
+  /// No description provided for @settlementsTripTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip total'**
+  String get settlementsTripTotal;
+
+  /// No description provided for @settlementsYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String settlementsYouOwe(String amount);
+
+  /// No description provided for @settlementsYouGetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'You get back {amount}'**
+  String settlementsYouGetBack(String amount);
+
+  /// No description provided for @settlementsAllSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all square'**
+  String get settlementsAllSquare;
+
+  /// No description provided for @settlementsPaidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get settlementsPaidLabel;
+
+  /// No description provided for @settlementsShareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get settlementsShareLabel;
+
+  /// No description provided for @settlementsGetsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Gets back'**
+  String get settlementsGetsBack;
+
+  /// No description provided for @settlementsOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes'**
+  String get settlementsOwes;
+
+  /// No description provided for @settlementsSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get settlementsSettled;
+
+  /// No description provided for @settlementsYouTag.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get settlementsYouTag;
+
+  /// No description provided for @settlementsStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get settlementsStatusPending;
+
+  /// No description provided for @settlementsStatusMarkedPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked paid'**
+  String get settlementsStatusMarkedPaid;
+
+  /// No description provided for @settlementsStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get settlementsStatusConfirmed;
+
+  /// No description provided for @expensesSplitBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Split with 1 person} other{Split between {count} people}}'**
+  String expensesSplitBetween(int count);
+
+  /// No description provided for @expensesPayerTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get expensesPayerTag;
+
+  /// No description provided for @expensesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense?'**
+  String get expensesDeleteTitle;
+
+  /// No description provided for @expensesDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from the trip and everyone\'s balances will be recalculated.'**
+  String get expensesDeleteMessage;
+
+  /// No description provided for @expensesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expensesDeleteConfirm;
 }
 
 class _AppLocalizationsDelegate

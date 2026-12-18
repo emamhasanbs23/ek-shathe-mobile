@@ -12,6 +12,7 @@ _JoinRequestDto _$JoinRequestDtoFromJson(Map<String, dynamic> json) =>
       tripId: (json['tripId'] as num).toInt(),
       userId: (json['userId'] as num).toInt(),
       userName: json['userName'] as String?,
+      avatarUrl: json['avatarUrl'] as String?,
       message: json['message'] as String?,
       status: json['status'] as String,
       decidedAt: json['decidedAt'] == null
@@ -32,6 +33,7 @@ Map<String, dynamic> _$JoinRequestDtoToJson(_JoinRequestDto instance) =>
       'tripId': instance.tripId,
       'userId': instance.userId,
       'userName': instance.userName,
+      'avatarUrl': instance.avatarUrl,
       'message': instance.message,
       'status': instance.status,
       'decidedAt': instance.decidedAt?.toIso8601String(),

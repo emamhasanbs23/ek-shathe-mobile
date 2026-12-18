@@ -24,7 +24,10 @@ class CreateExpensePage extends ConsumerStatefulWidget {
 class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
-  String _type = 'SHARED';
+
+  /// Only shared expenses are offered in the app; the API still accepts
+  /// PERSONAL, so the type is sent explicitly.
+  static const _type = 'SHARED';
   int? _paidBy;
   final Set<int> _participants = {};
   String? _formError;
@@ -44,7 +47,7 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
       setState(() => _formError = context.language.expensesFormIncomplete);
       return;
     }
-    if (_type == 'SHARED' && _participants.isEmpty) {
+    if (_participants.isEmpty) {
       setState(() => _formError = context.language.expensesSelectParticipants);
       return;
     }
@@ -58,8 +61,7 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
           amount: poisha,
           paidBy: paidBy,
           type: _type,
-          participantUserIds:
-              _type == 'SHARED' ? _participants.toList() : null,
+          participantUserIds: _participants.toList(),
         );
     if (!mounted) return;
     if (expense == null) {
@@ -71,7 +73,12 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
       });
       return;
     }
-    context.go(AppRoutePaths.tripExpenseDetailPath(widget.tripId, expense.id));
+    // Replace the form with the detail page so back returns to the list.
+    // (`go` would rebuild the stack from the flat route and leave nothing
+    // beneath the detail page, giving a black screen on back.)
+    context.pushReplacement(
+      AppRoutePaths.tripExpenseDetailPath(widget.tripId, expense.id),
+    );
   }
 
   @override
@@ -85,18 +92,15 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
       showBackButton: true,
       body: detailAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
-          child: Text(error is Failure ? error.message : '$error'),
-        ),
+        error: (error, _) =>
+            Center(child: Text(error is Failure ? error.message : '$error')),
         data: (detail) {
           final names = memberNameMap(detail.members);
           final memberIds = names.keys.toList()..sort();
           final currentId = int.tryParse(userAsync.value?.id ?? '');
           _paidBy ??=
               currentId ?? (memberIds.isNotEmpty ? memberIds.first : null);
-          if (_type == 'SHARED' &&
-              _participants.isEmpty &&
-              memberIds.isNotEmpty) {
+          if (_participants.isEmpty && memberIds.isNotEmpty) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted) return;
               setState(() => _participants.addAll(memberIds));
@@ -123,38 +127,6 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
                 ),
               ),
               SizedBox(height: AppSize.spaceMd),
-              DropdownButtonFormField<String>(
-                initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: context.language.expensesTypeLabel,
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: 'SHARED',
-                    child: Text(context.language.expensesTypeShared),
-                  ),
-                  DropdownMenuItem(
-                    value: 'PERSONAL',
-                    child: Text(context.language.expensesTypePersonal),
-                  ),
-                ],
-                onChanged: busy
-                    ? null
-                    : (value) {
-                        if (value == null) return;
-                        setState(() {
-                          _type = value;
-                          if (value == 'SHARED') {
-                            _participants
-                              ..clear()
-                              ..addAll(memberIds);
-                          } else {
-                            _participants.clear();
-                          }
-                        });
-                      },
-              ),
-              SizedBox(height: AppSize.spaceMd),
               DropdownButtonFormField<int>(
                 initialValue: _paidBy,
                 decoration: InputDecoration(
@@ -172,31 +144,29 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
                     ? null
                     : (value) => setState(() => _paidBy = value),
               ),
-              if (_type == 'SHARED') ...[
-                SizedBox(height: AppSize.spaceLg),
-                Text(
-                  context.language.expensesParticipantsLabel,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+              SizedBox(height: AppSize.spaceLg),
+              Text(
+                context.language.expensesParticipantsLabel,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              ...memberIds.map(
+                (id) => CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(nameForUser(id, names)),
+                  value: _participants.contains(id),
+                  onChanged: busy
+                      ? null
+                      : (checked) {
+                          setState(() {
+                            if (checked == true) {
+                              _participants.add(id);
+                            } else {
+                              _participants.remove(id);
+                            }
+                          });
+                        },
                 ),
-                ...memberIds.map(
-                  (id) => CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(nameForUser(id, names)),
-                    value: _participants.contains(id),
-                    onChanged: busy
-                        ? null
-                        : (checked) {
-                            setState(() {
-                              if (checked == true) {
-                                _participants.add(id);
-                              } else {
-                                _participants.remove(id);
-                              }
-                            });
-                          },
-                  ),
-                ),
-              ],
+              ),
               if (_formError != null) ...[
                 SizedBox(height: AppSize.spaceMd),
                 Text(

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$JoinRequestDto {
 
- int get id; int get tripId; int get userId; String? get userName; String? get message; String get status; DateTime? get decidedAt; int? get decidedBy; DateTime? get createdAt; DateTime? get updatedAt;
+ int get id; int get tripId; int get userId; String? get userName; String? get avatarUrl; String? get message; String get status; DateTime? get decidedAt; int? get decidedBy; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of JoinRequestDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $JoinRequestDtoCopyWith<JoinRequestDto> get copyWith => _$JoinRequestDtoCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as JoinRequestDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is JoinRequestDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.userName, _this.userName) || other.userName == _this.userName)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.decidedAt, _this.decidedAt) || other.decidedAt == _this.decidedAt)&&(identical(other.decidedBy, _this.decidedBy) || other.decidedBy == _this.decidedBy)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is JoinRequestDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.userName, _this.userName) || other.userName == _this.userName)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.decidedAt, _this.decidedAt) || other.decidedAt == _this.decidedAt)&&(identical(other.decidedBy, _this.decidedBy) || other.decidedBy == _this.decidedBy)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as JoinRequestDto;
-  return Object.hash(runtimeType,_this.id,_this.tripId,_this.userId,_this.userName,_this.message,_this.status,_this.decidedAt,_this.decidedBy,_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.tripId,_this.userId,_this.userName,_this.avatarUrl,_this.message,_this.status,_this.decidedAt,_this.decidedBy,_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as JoinRequestDto;
-  return 'JoinRequestDto(id: ${_this.id}, tripId: ${_this.tripId}, userId: ${_this.userId}, userName: ${_this.userName}, message: ${_this.message}, status: ${_this.status}, decidedAt: ${_this.decidedAt}, decidedBy: ${_this.decidedBy}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'JoinRequestDto(id: ${_this.id}, tripId: ${_this.tripId}, userId: ${_this.userId}, userName: ${_this.userName}, avatarUrl: ${_this.avatarUrl}, message: ${_this.message}, status: ${_this.status}, decidedAt: ${_this.decidedAt}, decidedBy: ${_this.decidedBy}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $JoinRequestDtoCopyWith<$Res>  {
   factory $JoinRequestDtoCopyWith(JoinRequestDto value, $Res Function(JoinRequestDto) _then) = _$JoinRequestDtoCopyWithImpl;
 @useResult
 $Res call({
- int id, int tripId, int userId, String? userName, String? message, String status, DateTime? decidedAt, int? decidedBy, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int userId, String? userName, String? avatarUrl, String? message, String status, DateTime? decidedAt, int? decidedBy, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -71,12 +71,13 @@ class _$JoinRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of JoinRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? message = freezed,Object? status = null,Object? decidedAt = freezed,Object? decidedBy = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? avatarUrl = freezed,Object? message = freezed,Object? status = null,Object? decidedAt = freezed,Object? decidedBy = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(JoinRequestDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,decidedAt: freezed == decidedAt ? _self.decidedAt : decidedAt // ignore: cast_nullable_to_non_nullable
@@ -168,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String? avatarUrl,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _JoinRequestDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.avatarUrl,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -189,10 +190,10 @@ return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int userId,  String? userName,  String? avatarUrl,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _JoinRequestDto():
-return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.avatarUrl,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +210,10 @@ return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int userId,  String? userName,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int userId,  String? userName,  String? avatarUrl,  String? message,  String status,  DateTime? decidedAt,  int? decidedBy,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _JoinRequestDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.avatarUrl,_that.message,_that.status,_that.decidedAt,_that.decidedBy,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -224,13 +225,14 @@ return $default(_that.id,_that.tripId,_that.userId,_that.userName,_that.message,
 @JsonSerializable()
 
 class _JoinRequestDto implements JoinRequestDto {
-  const _JoinRequestDto({required this.id, required this.tripId, required this.userId, this.userName, this.message, required this.status, this.decidedAt, this.decidedBy, this.createdAt, this.updatedAt});
+  const _JoinRequestDto({required this.id, required this.tripId, required this.userId, this.userName, this.avatarUrl, this.message, required this.status, this.decidedAt, this.decidedBy, this.createdAt, this.updatedAt});
   factory _JoinRequestDto.fromJson(Map<String, dynamic> json) => _$JoinRequestDtoFromJson(json);
 
 @override final  int id;
 @override final  int tripId;
 @override final  int userId;
 @override final  String? userName;
+@override final  String? avatarUrl;
 @override final  String? message;
 @override final  String status;
 @override final  DateTime? decidedAt;
@@ -251,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JoinRequestDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.message, message) || other.message == message)&&(identical(other.status, status) || other.status == status)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JoinRequestDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.message, message) || other.message == message)&&(identical(other.status, status) || other.status == status)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.decidedBy, decidedBy) || other.decidedBy == decidedBy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,tripId,userId,userName,message,status,decidedAt,decidedBy,createdAt,updatedAt);
+    return Object.hash(runtimeType,id,tripId,userId,userName,avatarUrl,message,status,decidedAt,decidedBy,createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'JoinRequestDto(id: $id, tripId: $tripId, userId: $userId, userName: $userName, message: $message, status: $status, decidedAt: $decidedAt, decidedBy: $decidedBy, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'JoinRequestDto(id: $id, tripId: $tripId, userId: $userId, userName: $userName, avatarUrl: $avatarUrl, message: $message, status: $status, decidedAt: $decidedAt, decidedBy: $decidedBy, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -273,7 +275,7 @@ abstract mixin class _$JoinRequestDtoCopyWith<$Res> implements $JoinRequestDtoCo
   factory _$JoinRequestDtoCopyWith(_JoinRequestDto value, $Res Function(_JoinRequestDto) _then) = __$JoinRequestDtoCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int tripId, int userId, String? userName, String? message, String status, DateTime? decidedAt, int? decidedBy, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int userId, String? userName, String? avatarUrl, String? message, String status, DateTime? decidedAt, int? decidedBy, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -290,12 +292,13 @@ class __$JoinRequestDtoCopyWithImpl<$Res>
 
 /// Create a copy of JoinRequestDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? message = freezed,Object? status = null,Object? decidedAt = freezed,Object? decidedBy = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? userId = null,Object? userName = freezed,Object? avatarUrl = freezed,Object? message = freezed,Object? status = null,Object? decidedAt = freezed,Object? decidedBy = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_JoinRequestDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,decidedAt: freezed == decidedAt ? _self.decidedAt : decidedAt // ignore: cast_nullable_to_non_nullable

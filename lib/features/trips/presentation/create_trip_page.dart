@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
@@ -83,6 +85,16 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
     }
   }
 
+  /// Opened full screen over the shell; fall back to Discover if there is
+  /// nothing to pop (e.g. reached by a deep link).
+  void _close() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutePaths.discover);
+    }
+  }
+
   Future<void> _submit() async {
     setState(() => _formError = null);
     if (!_formKey.currentState!.validate()) return;
@@ -98,7 +110,9 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
     }
 
     final dateFormat = DateFormat('yyyy-MM-dd');
-    final trip = await ref.read(createTripControllerProvider.notifier).submit(
+    final trip = await ref
+        .read(createTripControllerProvider.notifier)
+        .submit(
           destination: _destinationController.text.trim(),
           startDate: dateFormat.format(_startDate!),
           endDate: dateFormat.format(_endDate!),
@@ -116,6 +130,8 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
 
     if (!mounted) return;
     if (trip != null) {
+      // Swap this screen for the new trip so Back returns to where the
+      // user started, not to an already-submitted form.
       context.pushReplacement(AppRoutePaths.tripDetailPath(trip.id));
       return;
     }
@@ -137,6 +153,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
     return CurvedAppBarScaffold(
       title: context.language.tripsCreateTitle,
       showBackButton: true,
+      onBackPressed: _close,
       body: Form(
         key: _formKey,
         child: ListView(

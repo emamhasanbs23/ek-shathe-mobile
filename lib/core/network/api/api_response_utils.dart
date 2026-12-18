@@ -12,10 +12,7 @@ ApiEnvelope? parseApiEnvelope(Object? data) {
 }
 
 /// Returns an [ApiFailure] when the envelope reports `success: false`.
-Failure? failureFromSuccessFlag({
-  required bool? success,
-  String? message,
-}) {
+Failure? failureFromSuccessFlag({required bool? success, String? message}) {
   if (success != false) return null;
 
   final trimmed = message?.trim();

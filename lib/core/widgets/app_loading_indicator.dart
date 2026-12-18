@@ -13,13 +13,13 @@ class AppLoadingIndicator extends StatelessWidget {
 
   /// Creates a small loading indicator.
   const AppLoadingIndicator.small({super.key, this.color})
-      : size = AppLoadingSize.small,
-        strokeWidth = null;
+    : size = AppLoadingSize.small,
+      strokeWidth = null;
 
   /// Creates a large loading indicator.
   const AppLoadingIndicator.large({super.key, this.color})
-      : size = AppLoadingSize.large,
-        strokeWidth = null;
+    : size = AppLoadingSize.large,
+      strokeWidth = null;
 
   final AppLoadingSize size;
   final Color? color;
@@ -59,18 +59,11 @@ class AppLoadingIndicator extends StatelessWidget {
 }
 
 /// Size variants for loading indicator.
-enum AppLoadingSize {
-  small,
-  medium,
-  large,
-}
+enum AppLoadingSize { small, medium, large }
 
 /// Full-screen loading overlay.
 class LoadingOverlay extends StatelessWidget {
-  const LoadingOverlay({
-    super.key,
-    this.message,
-  });
+  const LoadingOverlay({super.key, this.message});
 
   final String? message;
 

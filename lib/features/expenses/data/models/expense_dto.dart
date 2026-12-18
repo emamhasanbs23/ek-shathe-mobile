@@ -40,23 +40,6 @@ abstract class ExpenseDto with _$ExpenseDto {
 }
 
 @freezed
-abstract class ExpenseAdjustmentDto with _$ExpenseAdjustmentDto {
-  const factory ExpenseAdjustmentDto({
-    required int id,
-    required int expenseId,
-    required int tripId,
-    required int createdBy,
-    required String amount,
-    required String reason,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-  }) = _ExpenseAdjustmentDto;
-
-  factory ExpenseAdjustmentDto.fromJson(Map<String, dynamic> json) =>
-      _$ExpenseAdjustmentDtoFromJson(json);
-}
-
-@freezed
 abstract class BalanceDto with _$BalanceDto {
   const factory BalanceDto({
     required int userId,

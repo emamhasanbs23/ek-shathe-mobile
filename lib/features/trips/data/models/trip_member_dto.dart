@@ -10,6 +10,7 @@ abstract class TripMemberDto with _$TripMemberDto {
     required int tripId,
     required int userId,
     String? userName,
+    String? avatarUrl,
     required String role,
     required String status,
     DateTime? joinedAt,

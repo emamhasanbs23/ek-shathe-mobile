@@ -10,6 +10,7 @@ abstract class JoinRequestDto with _$JoinRequestDto {
     required int tripId,
     required int userId,
     String? userName,
+    String? avatarUrl,
     String? message,
     required String status,
     DateTime? decidedAt,

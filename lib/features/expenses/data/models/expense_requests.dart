@@ -32,14 +32,3 @@ abstract class UpdateExpenseRequest with _$UpdateExpenseRequest {
   factory UpdateExpenseRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateExpenseRequestFromJson(json);
 }
-
-@freezed
-abstract class CreateAdjustmentRequest with _$CreateAdjustmentRequest {
-  const factory CreateAdjustmentRequest({
-    required String amount,
-    required String reason,
-  }) = _CreateAdjustmentRequest;
-
-  factory CreateAdjustmentRequest.fromJson(Map<String, dynamic> json) =>
-      _$CreateAdjustmentRequestFromJson(json);
-}

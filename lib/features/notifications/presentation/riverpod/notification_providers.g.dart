@@ -99,26 +99,18 @@ final class NotificationRepositoryProvider
 String _$notificationRepositoryHash() =>
     r'88d10640acee74f71dbd64f40a8b29fe9cbfb35d';
 
-@ProviderFor(notificationsFeed)
+@ProviderFor(NotificationsFeed)
 final notificationsFeedProvider = NotificationsFeedProvider._();
 
 final class NotificationsFeedProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<NotificationDto>>,
-          List<NotificationDto>,
-          FutureOr<List<NotificationDto>>
-        >
-    with
-        $FutureModifier<List<NotificationDto>>,
-        $FutureProvider<List<NotificationDto>> {
+    extends $AsyncNotifierProvider<NotificationsFeed, List<NotificationDto>> {
   NotificationsFeedProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'notificationsFeedProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -128,31 +120,47 @@ final class NotificationsFeedProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<NotificationDto>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  NotificationsFeed create() => NotificationsFeed();
+}
 
+String _$notificationsFeedHash() => r'abf577f3694b77eff3610e24561a43c84e3eabf6';
+
+abstract class _$NotificationsFeed
+    extends $AsyncNotifier<List<NotificationDto>> {
+  FutureOr<List<NotificationDto>> build();
+  @$mustCallSuper
   @override
-  FutureOr<List<NotificationDto>> create(Ref ref) {
-    return notificationsFeed(ref);
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<AsyncValue<List<NotificationDto>>, List<NotificationDto>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<List<NotificationDto>>,
+                List<NotificationDto>
+              >,
+              AsyncValue<List<NotificationDto>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
   }
 }
 
-String _$notificationsFeedHash() => r'3878e2eed92e6ec05728a504d7bf6a5d8bc4d1ab';
-
-@ProviderFor(notificationsUnreadCount)
+@ProviderFor(NotificationsUnreadCount)
 final notificationsUnreadCountProvider = NotificationsUnreadCountProvider._();
 
 final class NotificationsUnreadCountProvider
-    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
-    with $FutureModifier<int>, $FutureProvider<int> {
+    extends $AsyncNotifierProvider<NotificationsUnreadCount, int> {
   NotificationsUnreadCountProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'notificationsUnreadCountProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -162,32 +170,121 @@ final class NotificationsUnreadCountProvider
 
   @$internal
   @override
-  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<int> create(Ref ref) {
-    return notificationsUnreadCount(ref);
-  }
+  NotificationsUnreadCount create() => NotificationsUnreadCount();
 }
 
 String _$notificationsUnreadCountHash() =>
-    r'7b3268e43491ca108921357924f366de65886874';
+    r'63be2ab5afbd66268354adeb695d42a9f5be817e';
+
+abstract class _$NotificationsUnreadCount extends $AsyncNotifier<int> {
+  FutureOr<int> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<int>, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<int>, int>,
+              AsyncValue<int>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Selected tab on the notifications screen. Defaults to
+/// [NotificationFilter.unread] and is reset to it each time the user enters
+/// the screen from the bottom nav.
+
+@ProviderFor(NotificationFilterController)
+final notificationFilterControllerProvider =
+    NotificationFilterControllerProvider._();
+
+/// Selected tab on the notifications screen. Defaults to
+/// [NotificationFilter.unread] and is reset to it each time the user enters
+/// the screen from the bottom nav.
+final class NotificationFilterControllerProvider
+    extends
+        $NotifierProvider<NotificationFilterController, NotificationFilter> {
+  /// Selected tab on the notifications screen. Defaults to
+  /// [NotificationFilter.unread] and is reset to it each time the user enters
+  /// the screen from the bottom nav.
+  NotificationFilterControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'notificationFilterControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$notificationFilterControllerHash();
+
+  @$internal
+  @override
+  NotificationFilterController create() => NotificationFilterController();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NotificationFilter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NotificationFilter>(value),
+    );
+  }
+}
+
+String _$notificationFilterControllerHash() =>
+    r'4c3860ef23a1ef5a1abc7f43a823175b10f26653';
+
+/// Selected tab on the notifications screen. Defaults to
+/// [NotificationFilter.unread] and is reset to it each time the user enters
+/// the screen from the bottom nav.
+
+abstract class _$NotificationFilterController
+    extends $Notifier<NotificationFilter> {
+  NotificationFilter build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<NotificationFilter, NotificationFilter>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<NotificationFilter, NotificationFilter>,
+              NotificationFilter,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// keepAlive: markAllRead awaits the API; without keepAlive the autoDispose
+/// notifier can be disposed mid-await and never update the feed listeners.
 
 @ProviderFor(NotificationActionController)
 final notificationActionControllerProvider =
     NotificationActionControllerProvider._();
 
+/// keepAlive: markAllRead awaits the API; without keepAlive the autoDispose
+/// notifier can be disposed mid-await and never update the feed listeners.
 final class NotificationActionControllerProvider
     extends
         $NotifierProvider<NotificationActionController, AsyncValue<String?>> {
+  /// keepAlive: markAllRead awaits the API; without keepAlive the autoDispose
+  /// notifier can be disposed mid-await and never update the feed listeners.
   NotificationActionControllerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'notificationActionControllerProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -209,7 +306,10 @@ final class NotificationActionControllerProvider
 }
 
 String _$notificationActionControllerHash() =>
-    r'a235142756f0e1c2e9604d30664a604542002718';
+    r'84737f46bf52375bb95a48f8e0f6aa811c00fe8d';
+
+/// keepAlive: markAllRead awaits the API; without keepAlive the autoDispose
+/// notifier can be disposed mid-await and never update the feed listeners.
 
 abstract class _$NotificationActionController
     extends $Notifier<AsyncValue<String?>> {

@@ -46,6 +46,5 @@ abstract class AuthApi {
 }
 
 /// Options that skip attaching the (possibly expired) access token.
-Options refreshRequestOptions() => Options(
-  extra: {AuthInterceptor.skipAuthKey: true},
-);
+Options refreshRequestOptions() =>
+    Options(extra: {AuthInterceptor.skipAuthKey: true});

@@ -35,7 +35,8 @@ class SectionHeader extends StatelessWidget {
     final textStyles = context.textStyle;
 
     return Padding(
-      padding: padding ??
+      padding:
+          padding ??
           EdgeInsets.symmetric(
             horizontal: AppSize.spaceLg,
             vertical: AppSize.spaceMd,
@@ -111,10 +112,7 @@ class SectionHeaderWithCount extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: 8.w,
-              vertical: 2.h,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
             decoration: BoxDecoration(
               color: colors.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(12.r),
@@ -147,11 +145,7 @@ class SectionHeaderWithCount extends StatelessWidget {
 
 /// Divider with section title.
 class SectionDivider extends StatelessWidget {
-  const SectionDivider({
-    super.key,
-    this.title,
-    this.padding,
-  });
+  const SectionDivider({super.key, this.title, this.padding});
 
   final String? title;
   final EdgeInsetsGeometry? padding;
@@ -169,7 +163,8 @@ class SectionDivider extends StatelessWidget {
     }
 
     return Padding(
-      padding: padding ??
+      padding:
+          padding ??
           EdgeInsets.symmetric(
             horizontal: AppSize.spaceLg,
             vertical: AppSize.spaceMd,
@@ -181,9 +176,7 @@ class SectionDivider extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: AppSize.spaceMd),
             child: Text(
               title!,
-              style: textStyles.labelSmall.copyWith(
-                color: colors.textTertiary,
-              ),
+              style: textStyles.labelSmall.copyWith(color: colors.textTertiary),
             ),
           ),
           const Expanded(child: Divider()),

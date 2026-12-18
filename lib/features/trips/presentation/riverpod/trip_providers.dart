@@ -20,12 +20,16 @@ class TripDetailView {
     required this.members,
     required this.pendingRequests,
     required this.role,
+    this.myJoinRequest,
   });
 
   final TripDto trip;
   final List<TripMemberDto> members;
   final List<JoinRequestDto> pendingRequests;
   final TripViewerRole role;
+
+  /// The viewer's latest join request (only loaded for non-members).
+  final JoinRequestDto? myJoinRequest;
 }
 
 @Riverpod(keepAlive: true)
@@ -73,14 +77,15 @@ Future<TripDetailView> tripDetail(Ref ref, int tripId) async {
   };
 
   final isOrganizer = userId != null && userId == trip.organizerId;
-  final isMember = userId != null &&
+  final isMember =
+      userId != null &&
       members.any((m) => m.userId == userId && m.status == 'ACTIVE');
 
   final role = isOrganizer
       ? TripViewerRole.organizer
       : isMember
-          ? TripViewerRole.member
-          : TripViewerRole.nonMember;
+      ? TripViewerRole.member
+      : TripViewerRole.nonMember;
 
   var pending = <JoinRequestDto>[];
   if (isOrganizer && trip.status == 'OPEN') {
@@ -94,11 +99,22 @@ Future<TripDetailView> tripDetail(Ref ref, int tripId) async {
     };
   }
 
+  JoinRequestDto? myJoinRequest;
+  if (role == TripViewerRole.nonMember) {
+    final myResult = await repo.getMyJoinRequest(tripId);
+    // Non-fatal: if this fails, fall back to showing the join form.
+    myJoinRequest = switch (myResult) {
+      Left() => null,
+      Right(:final value) => value,
+    };
+  }
+
   return TripDetailView(
     trip: trip,
     members: members,
     pendingRequests: pending,
     role: role,
+    myJoinRequest: myJoinRequest,
   );
 }
 
@@ -117,7 +133,9 @@ class CreateTripController extends _$CreateTripController {
     String? origin,
   }) async {
     state = const AsyncLoading();
-    final result = await ref.read(tripRepositoryProvider).createTrip(
+    final result = await ref
+        .read(tripRepositoryProvider)
+        .createTrip(
           destination: destination,
           startDate: startDate,
           endDate: endDate,
@@ -152,10 +170,9 @@ class TripActionController extends _$TripActionController {
 
   Future<bool> join({required int tripId, String? message}) async {
     state = const AsyncLoading();
-    final result = await ref.read(tripRepositoryProvider).createJoinRequest(
-          tripId: tripId,
-          message: message,
-        );
+    final result = await ref
+        .read(tripRepositoryProvider)
+        .createJoinRequest(tripId: tripId, message: message);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, 'joined'),
@@ -164,10 +181,9 @@ class TripActionController extends _$TripActionController {
 
   Future<bool> accept({required int tripId, required int requestId}) async {
     state = const AsyncLoading();
-    final result = await ref.read(tripRepositoryProvider).acceptJoinRequest(
-          tripId: tripId,
-          requestId: requestId,
-        );
+    final result = await ref
+        .read(tripRepositoryProvider)
+        .acceptJoinRequest(tripId: tripId, requestId: requestId);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, 'accepted'),
@@ -176,10 +192,9 @@ class TripActionController extends _$TripActionController {
 
   Future<bool> reject({required int tripId, required int requestId}) async {
     state = const AsyncLoading();
-    final result = await ref.read(tripRepositoryProvider).rejectJoinRequest(
-          tripId: tripId,
-          requestId: requestId,
-        );
+    final result = await ref
+        .read(tripRepositoryProvider)
+        .rejectJoinRequest(tripId: tripId, requestId: requestId);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, 'rejected'),
@@ -191,10 +206,9 @@ class TripActionController extends _$TripActionController {
     required String status,
   }) async {
     state = const AsyncLoading();
-    final result = await ref.read(tripRepositoryProvider).updateStatus(
-          tripId: tripId,
-          status: status,
-        );
+    final result = await ref
+        .read(tripRepositoryProvider)
+        .updateStatus(tripId: tripId, status: status);
     return switch (result) {
       Left(:final value) => _fail(value),
       Right() => _ok(tripId, 'status'),

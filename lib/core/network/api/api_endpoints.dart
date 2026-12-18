@@ -25,14 +25,11 @@ abstract final class ExpenseEndpoints {
   static String expenses(int tripId) => '/api/v1/trips/$tripId/expenses';
   static String expense(int tripId, int expenseId) =>
       '/api/v1/trips/$tripId/expenses/$expenseId';
-  static String adjustments(int tripId, int expenseId) =>
-      '/api/v1/trips/$tripId/expenses/$expenseId/adjustments';
   static String balances(int tripId) => '/api/v1/trips/$tripId/balances';
 }
 
 abstract final class SettlementEndpoints {
-  static String settlements(int tripId) =>
-      '/api/v1/trips/$tripId/settlements';
+  static String settlements(int tripId) => '/api/v1/trips/$tripId/settlements';
   static String markPaid(int tripId, int settlementId) =>
       '/api/v1/trips/$tripId/settlements/$settlementId/mark-paid';
   static String confirm(int tripId, int settlementId) =>

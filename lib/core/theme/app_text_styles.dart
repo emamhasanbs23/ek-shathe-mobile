@@ -24,49 +24,31 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     letterSpacing: -0.25,
   );
 
-  TextStyle get displayMedium => _base(
-    fontSize: 45.sp,
-    height: 1.16,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get displayMedium =>
+      _base(fontSize: 45.sp, height: 1.16, fontWeight: FontWeight.w400);
 
-  TextStyle get displaySmall => _base(
-    fontSize: 36.sp,
-    height: 1.22,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get displaySmall =>
+      _base(fontSize: 36.sp, height: 1.22, fontWeight: FontWeight.w400);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Headline Styles (Section headers)
   // ─────────────────────────────────────────────────────────────────────────
 
-  TextStyle get headlineLarge => _base(
-    fontSize: 32.sp,
-    height: 1.25,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get headlineLarge =>
+      _base(fontSize: 32.sp, height: 1.25, fontWeight: FontWeight.w400);
 
-  TextStyle get headlineMedium => _base(
-    fontSize: 28.sp,
-    height: 1.29,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get headlineMedium =>
+      _base(fontSize: 28.sp, height: 1.29, fontWeight: FontWeight.w400);
 
-  TextStyle get headlineSmall => _base(
-    fontSize: 24.sp,
-    height: 1.33,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get headlineSmall =>
+      _base(fontSize: 24.sp, height: 1.33, fontWeight: FontWeight.w400);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Title Styles (Card titles, app bar titles)
   // ─────────────────────────────────────────────────────────────────────────
 
-  TextStyle get titleLarge => _base(
-    fontSize: 22.sp,
-    height: 1.27,
-    fontWeight: FontWeight.w400,
-  );
+  TextStyle get titleLarge =>
+      _base(fontSize: 22.sp, height: 1.27, fontWeight: FontWeight.w400);
 
   TextStyle get titleMedium => _base(
     fontSize: 16.sp,

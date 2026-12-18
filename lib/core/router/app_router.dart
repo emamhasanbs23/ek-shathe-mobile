@@ -9,6 +9,7 @@ import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_p
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/notifications_page.dart';
+import 'package:ek_shathe_mobile/features/profiles/presentation/profile_page.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
@@ -57,6 +58,34 @@ CustomTransitionPage<T> buildPageWithTransition<T>({
   );
 }
 
+/// Slide-up page transition for full-screen task flows (e.g. create trip).
+CustomTransitionPage<T> buildSlideUpPageTransition<T>({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 320),
+    reverseTransitionDuration: const Duration(milliseconds: 260),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 1),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      );
+    },
+  );
+}
+
 /// Fade-only page transition for modals and overlays.
 CustomTransitionPage<T> buildFadePageTransition<T>({
   required BuildContext context,
@@ -70,10 +99,7 @@ CustomTransitionPage<T> buildFadePageTransition<T>({
     reverseTransitionDuration: const Duration(milliseconds: 200),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
       return FadeTransition(
-        opacity: CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOut,
-        ),
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
         child: child,
       );
     },
@@ -155,6 +181,19 @@ GoRouter appRouter(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: AppRoutePaths.myProfile,
+                name: TripRoutes.myProfile,
+                pageBuilder: (context, state) => buildFadePageTransition(
+                  context: context,
+                  state: state,
+                  child: const ProfilePage(),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: AppRoutePaths.notifications,
                 name: TripRoutes.notifications,
                 pageBuilder: (context, state) => buildFadePageTransition(
@@ -167,14 +206,27 @@ GoRouter appRouter(Ref ref) {
           ),
         ],
       ),
+      // Full screen, outside the shell, so the bottom nav is hidden. Must
+      // come before tripDetail or `/trips/create` matches `:tripId`.
       GoRoute(
         path: AppRoutePaths.createTrip,
         name: TripRoutes.createTrip,
-        pageBuilder: (context, state) => buildPageWithTransition(
+        pageBuilder: (context, state) => buildSlideUpPageTransition(
           context: context,
           state: state,
           child: const CreateTripPage(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.userProfile,
+        name: TripRoutes.userProfile,
+        builder: (context, state) {
+          final userId = int.tryParse(state.pathParameters['userId'] ?? '');
+          if (userId == null) {
+            return const UnknownRoutePage(error: 'Invalid user id');
+          }
+          return ProfilePage(userId: userId);
+        },
       ),
       GoRoute(
         path: AppRoutePaths.tripDetail,
@@ -239,8 +291,9 @@ GoRouter appRouter(Ref ref) {
         name: TripRoutes.tripExpenseDetail,
         pageBuilder: (context, state) {
           final tripId = int.tryParse(state.pathParameters['tripId'] ?? '');
-          final expenseId =
-              int.tryParse(state.pathParameters['expenseId'] ?? '');
+          final expenseId = int.tryParse(
+            state.pathParameters['expenseId'] ?? '',
+          );
           if (tripId == null || expenseId == null) {
             return buildPageWithTransition(
               context: context,

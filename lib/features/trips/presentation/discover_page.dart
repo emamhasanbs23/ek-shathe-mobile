@@ -45,9 +45,8 @@ class DiscoverPage extends ConsumerWidget {
                 final trip = trips[index];
                 return TripCard(
                   trip: trip,
-                  onTap: () => context.push(
-                    AppRoutePaths.tripDetailPath(trip.id),
-                  ),
+                  onTap: () =>
+                      context.push(AppRoutePaths.tripDetailPath(trip.id)),
                 );
               },
             ),
