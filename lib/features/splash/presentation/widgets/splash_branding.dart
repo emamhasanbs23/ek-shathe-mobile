@@ -55,10 +55,7 @@ class _SplashBrandingState extends State<SplashBranding>
         builder: (context, child) {
           return Opacity(
             opacity: _fadeAnimation.value,
-            child: Transform.scale(
-              scale: _scaleAnimation.value,
-              child: child,
-            ),
+            child: Transform.scale(scale: _scaleAnimation.value, child: child),
           );
         },
         child: Image.asset(

@@ -16,11 +16,11 @@ ProfileApi profileApi(Ref ref) => ProfileApi(ref.watch(dioProvider));
 
 @Riverpod(keepAlive: true)
 Dio avatarUploadDio(Ref ref) => Dio(
-      BaseOptions(
-        // Same as main Dio — free ngrok otherwise returns an HTML interstitial.
-        headers: const {'ngrok-skip-browser-warning': 'true'},
-      ),
-    );
+  BaseOptions(
+    // Same as main Dio — free ngrok otherwise returns an HTML interstitial.
+    headers: const {'ngrok-skip-browser-warning': 'true'},
+  ),
+);
 
 @Riverpod(keepAlive: true)
 ProfileRepository profileRepository(Ref ref) {
@@ -55,8 +55,7 @@ class ProfileActionController extends _$ProfileActionController {
 
   Future<ProfileDto?> updateName(String name) async {
     state = const AsyncLoading();
-    final result =
-        await ref.read(profileRepositoryProvider).updateName(name);
+    final result = await ref.read(profileRepositoryProvider).updateName(name);
     switch (result) {
       case Left(:final value):
         state = AsyncError(value, StackTrace.current);
@@ -74,10 +73,9 @@ class ProfileActionController extends _$ProfileActionController {
     required String contentType,
   }) async {
     state = const AsyncLoading();
-    final result = await ref.read(profileRepositoryProvider).uploadAvatar(
-          bytes: bytes,
-          contentType: contentType,
-        );
+    final result = await ref
+        .read(profileRepositoryProvider)
+        .uploadAvatar(bytes: bytes, contentType: contentType);
     switch (result) {
       case Left(:final value):
         state = AsyncError(value, StackTrace.current);

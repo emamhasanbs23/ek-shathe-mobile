@@ -16,19 +16,13 @@ import 'package:fpdart/fpdart.dart';
 
 /// Auth repository: calls [AuthApi] and owns token persistence.
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl({
-    required this._api,
-    required this._storage,
-  });
+  AuthRepositoryImpl({required this._api, required this._storage});
 
   final AuthApi _api;
   final SecureStorageService _storage;
 
-  AuthUser _toDomain(AuthUserDto dto) => AuthUser(
-        id: dto.id.toString(),
-        email: dto.email,
-        displayName: dto.name,
-      );
+  AuthUser _toDomain(AuthUserDto dto) =>
+      AuthUser(id: dto.id.toString(), email: dto.email, displayName: dto.name);
 
   Future<void> _persistUser(AuthUser user) async {
     await _storage.write(StorageKeys.userId, user.id);
@@ -96,9 +90,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final response = await guardApi(
         'AuthRepository.login',
-        () => _api.login(
-          LoginRequest(email: email, password: password),
-        ),
+        () => _api.login(LoginRequest(email: email, password: password)),
       );
 
       final data = response.data;

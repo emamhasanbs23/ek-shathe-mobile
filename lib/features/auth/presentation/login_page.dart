@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/storage/secure_storage_service.dart';
-import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/features/auth/data/remember_me_store.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/login_form_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -66,10 +66,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     final messenger = ScaffoldMessenger.of(context);
-    final success = await ref.read(loginControllerProvider.notifier).submit(
-          email: email,
-          password: password,
-        );
+    final success = await ref
+        .read(loginControllerProvider.notifier)
+        .submit(email: email, password: password);
 
     if (!success) {
       if (!mounted) return;
@@ -94,27 +93,24 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final state = ref.watch(loginControllerProvider);
     final isSubmitting = state is LoginSubmitting;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: AppSize.pagePadding,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: AppSize.maxContentWidth),
-              child: LoginFormWidget(
-                formKey: _formKey,
-                emailController: _emailController,
-                passwordController: _passwordController,
-                rememberMe: _rememberMe,
-                onRememberMeChanged: (value) {
-                  setState(() => _rememberMe = value);
-                },
-                isSubmitting: isSubmitting,
-                onSubmit: _submit,
-              ),
-            ),
-          ),
-        ),
+    return AuthShell(
+      title: context.language.loginWelcomeTitle,
+      subtitle: context.language.loginWelcomeSubtitle,
+      form: LoginFormWidget(
+        formKey: _formKey,
+        emailController: _emailController,
+        passwordController: _passwordController,
+        rememberMe: _rememberMe,
+        onRememberMeChanged: (value) {
+          setState(() => _rememberMe = value);
+        },
+        isSubmitting: isSubmitting,
+        onSubmit: _submit,
+      ),
+      footer: AuthFooterLink(
+        prompt: context.language.loginNoAccount,
+        action: context.language.loginCreateAccount,
+        onTap: isSubmitting ? null : () => context.push(AppRoutePaths.register),
       ),
     );
   }

@@ -160,7 +160,7 @@ List<Widget> tripFeedSlivers({
                   itemCount: list.length,
                   separatorBuilder: (_, _) => SizedBox(height: AppSize.spaceMd),
                   itemBuilder: (_, index) =>
-                      BookmarkableTripCard(trip: list[index]),
+                      BookmarkableTripCard(trip: list[index], position: index),
                 ),
               ),
             ],
@@ -170,9 +170,12 @@ List<Widget> tripFeedSlivers({
 
 /// [TripCard] wired to the local bookmarks and to trip details.
 class BookmarkableTripCard extends ConsumerWidget {
-  const BookmarkableTripCard({super.key, required this.trip});
+  const BookmarkableTripCard({super.key, required this.trip, this.position});
 
   final TripDto trip;
+
+  /// Index in the list; alternates the cover photo.
+  final int? position;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -184,6 +187,7 @@ class BookmarkableTripCard extends ConsumerWidget {
 
     return TripCard(
       trip: trip,
+      position: position,
       isBookmarked: isBookmarked,
       onBookmarkPressed: () =>
           ref.read(bookmarkedTripsProvider.notifier).toggle(trip),

@@ -298,11 +298,8 @@ class _NavItem extends StatelessWidget {
                 color: selected ? pill : pill.withValues(alpha: 0),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Badge(
-                isLabelVisible: count > 0,
-                backgroundColor: _NavColors.action,
-                textColor: Colors.white,
-                label: Text(count > 99 ? '99+' : '$count'),
+              child: _CountBadge(
+                count: count,
                 child: AnimatedSwitcher(
                   duration: _duration,
                   transitionBuilder: (child, animation) => ScaleTransition(
@@ -448,4 +445,65 @@ class _NavBarPainter extends CustomPainter {
       old.fill != fill ||
       old.border != border ||
       old.shadow != shadow;
+}
+
+/// Orange count on the top-right of a nav icon. A circle for one digit,
+/// a pill for more, with the number centered in it.
+class _CountBadge extends StatelessWidget {
+  const _CountBadge({required this.count, required this.child});
+
+  final int count;
+  final Widget child;
+
+  static const double _size = 18;
+
+  @override
+  Widget build(BuildContext context) {
+    if (count <= 0) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(
+          top: -6,
+          right: -10,
+          child: Container(
+            constraints: const BoxConstraints(
+              minWidth: _size,
+              minHeight: _size,
+              maxHeight: _size,
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _NavColors.action,
+              borderRadius: BorderRadius.circular(_size / 2),
+            ),
+            // Roboto digits sit a touch high in their line box; nudge them
+            // down so the ink is centered in the circle.
+            child: Transform.translate(
+              offset: const Offset(0, 0.5),
+              child: Text(
+                count > 99 ? '99+' : '$count',
+                textAlign: TextAlign.center,
+                // Tight line box so the digits sit in the middle, not on a
+                // baseline with extra space below.
+                textHeightBehavior: const TextHeightBehavior(
+                  applyHeightToFirstAscent: false,
+                  applyHeightToLastDescent: false,
+                ),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  height: 1,
+                  fontWeight: FontWeight.w700,
+                  leadingDistribution: TextLeadingDistribution.even,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -121,8 +121,8 @@ class _TripSearchFieldState extends State<TripSearchField> {
             filled: true,
             fillColor: context.raisedSurface,
             contentPadding: EdgeInsets.zero,
-            border: border(colors.outlineVariant.withValues(alpha: 0.4)),
-            enabledBorder: border(colors.outlineVariant.withValues(alpha: 0.4)),
+            border: border(colors.outlineVariant),
+            enabledBorder: border(colors.outlineVariant),
             focusedBorder: border(context.brandAccent, 1.5),
             prefixIcon: Padding(
               padding: EdgeInsets.only(

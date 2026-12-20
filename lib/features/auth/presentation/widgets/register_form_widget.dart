@@ -1,13 +1,11 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
-import 'package:ek_shathe_mobile/core/router/app_routes.dart';
-import 'package:ek_shathe_mobile/core/theme/app_assets.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
-import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
-import 'package:ek_shathe_mobile/core/widgets/app_loading_indicator.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Name, email, password and the sign up button. Sits inside the
+/// [AuthShell] card.
 class RegisterFormWidget extends StatefulWidget {
   const RegisterFormWidget({
     required this.formKey,
@@ -36,157 +34,70 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
   @override
   Widget build(BuildContext context) {
     final language = context.language;
-    final colors = context.color;
-    final textStyles = context.textStyle;
+    final busy = widget.isSubmitting;
 
     return Form(
       key: widget.formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Hero Logo with gradient background
-          Container(
-            padding: EdgeInsets.all(AppSize.space2xl),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colors.secondaryContainer,
-                  colors.secondaryContainer.withValues(alpha: 0.5),
-                ],
+      child: AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AuthField(
+              label: language.registerNameLabel,
+              controller: widget.nameController,
+              icon: Icons.person_outline_rounded,
+              hint: language.authNameHint,
+              enabled: !busy,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.name],
+              validator: (value) => value == null || value.trim().length < 2
+                  ? language.registerNameRequired
+                  : null,
+            ),
+            SizedBox(height: AppSize.spaceMd),
+            AuthField(
+              label: language.loginEmailLabel,
+              controller: widget.emailController,
+              icon: Icons.mail_outline_rounded,
+              hint: language.authEmailHint,
+              enabled: !busy,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.email],
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? language.loginEmailRequired
+                  : null,
+            ),
+            SizedBox(height: AppSize.spaceMd),
+            AuthField(
+              label: language.loginPasswordLabel,
+              controller: widget.passwordController,
+              icon: Icons.lock_outline_rounded,
+              hint: language.registerPasswordPlaceholder,
+              enabled: !busy,
+              obscureText: _obscurePassword,
+              textInputAction: TextInputAction.done,
+              autofillHints: const [AutofillHints.newPassword],
+              onFieldSubmitted: (_) => widget.onSubmit(),
+              suffix: AuthPasswordToggle(
+                obscured: _obscurePassword,
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
               ),
-              borderRadius: BorderRadius.circular(AppSize.radius),
+              // The 8-character rule shows here only when Sign up fails it.
+              validator: (value) => value == null || value.length < 8
+                  ? language.registerPasswordMin
+                  : null,
             ),
-            child: Image.asset(
-              AppAssets.appLogo,
-              height: 100.h,
-              fit: BoxFit.contain,
+            SizedBox(height: AppSize.spaceLg),
+            AppButton(
+              label: language.registerSubmit,
+              busy: busy,
+              onPressed: widget.onSubmit,
             ),
-          ),
-
-          SizedBox(height: AppSize.space2xl),
-
-          // Welcome text
-          Text(
-            language.registerTitle,
-            style: textStyles.headlineSmall.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: AppSize.spaceSm),
-          Text(
-            language.registerSubtitle,
-            style: textStyles.bodyMedium.copyWith(
-              color: colors.textSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-
-          SizedBox(height: AppSize.space2xl),
-
-          // Name field
-          TextFormField(
-            controller: widget.nameController,
-            decoration: InputDecoration(
-              labelText: language.registerNameLabel,
-              prefixIcon: Icon(Icons.person_outline, color: colors.icon),
-            ),
-            textInputAction: TextInputAction.next,
-            autofillHints: const [AutofillHints.name],
-            validator: (value) {
-              if (value == null || value.trim().length < 2) {
-                return language.registerNameRequired;
-              }
-              return null;
-            },
-          ),
-
-          SizedBox(height: AppSize.spaceLg),
-
-          // Email field
-          TextFormField(
-            controller: widget.emailController,
-            decoration: InputDecoration(
-              labelText: language.loginEmailLabel,
-              prefixIcon: Icon(Icons.email_outlined, color: colors.icon),
-            ),
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            autofillHints: const [AutofillHints.email],
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return language.loginEmailRequired;
-              }
-              return null;
-            },
-          ),
-
-          SizedBox(height: AppSize.spaceLg),
-
-          // Password field with visibility toggle
-          TextFormField(
-            controller: widget.passwordController,
-            decoration: InputDecoration(
-              labelText: language.loginPasswordLabel,
-              prefixIcon: Icon(Icons.lock_outline, color: colors.icon),
-              suffixIcon: IconButton(
-                onPressed: () {
-                  setState(() => _obscurePassword = !_obscurePassword);
-                },
-                icon: Icon(
-                  _obscurePassword
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                  color: colors.icon,
-                ),
-              ),
-              helperText: language.registerPasswordHint,
-            ),
-            obscureText: _obscurePassword,
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => widget.onSubmit(),
-            validator: (value) {
-              if (value == null || value.length < 8) {
-                return language.registerPasswordMin;
-              }
-              return null;
-            },
-          ),
-
-          SizedBox(height: AppSize.space2xl),
-
-          // Submit button
-          FilledButton(
-            onPressed: widget.isSubmitting ? null : widget.onSubmit,
-            child: widget.isSubmitting
-                ? const AppLoadingIndicator.small(color: Colors.white)
-                : Text(language.registerSubmit),
-          ),
-
-          SizedBox(height: AppSize.spaceLg),
-
-          // Login link
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                language.registerHaveAccountPrefix,
-                style: textStyles.bodyMedium.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-              TextButton(
-                onPressed: widget.isSubmitting
-                    ? null
-                    : () => context.go(AppRoutePaths.login),
-                child: Text(language.registerHaveAccount),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

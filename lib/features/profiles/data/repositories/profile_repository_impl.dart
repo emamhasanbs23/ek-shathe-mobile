@@ -10,11 +10,9 @@ import 'package:ek_shathe_mobile/features/profiles/domain/repositories/profile_r
 import 'package:fpdart/fpdart.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
-  ProfileRepositoryImpl({
-    required ProfileApi api,
-    required Dio uploadDio,
-  })  : _api = api,
-        _uploadDio = uploadDio;
+  ProfileRepositoryImpl({required ProfileApi api, required Dio uploadDio})
+    : _api = api,
+      _uploadDio = uploadDio;
 
   final ProfileApi _api;
   final Dio _uploadDio;
@@ -37,10 +35,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Future<Either<Failure, ProfileDto>> getMe() {
     return _run('ProfileRepository.getMe', () async {
-      final response = await guardApi(
-        'ProfileRepository.getMe',
-        _api.getMe,
-      );
+      final response = await guardApi('ProfileRepository.getMe', _api.getMe);
       final data = response.data;
       if (data == null) throw const UnexpectedFailure();
       return data;
@@ -104,9 +99,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
       final confirmed = await guardApi(
         'ProfileRepository.confirmAvatar',
-        () => _api.confirmAvatar(
-          ConfirmAvatarRequest(objectKey: meta.objectKey),
-        ),
+        () =>
+            _api.confirmAvatar(ConfirmAvatarRequest(objectKey: meta.objectKey)),
       );
       final data = confirmed.data;
       if (data == null) throw const UnexpectedFailure();

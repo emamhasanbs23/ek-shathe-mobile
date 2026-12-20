@@ -1,6 +1,6 @@
-# Ek-Shathe Mobile
+# Cholo-Mile Mobile
 
-Flutter client for **Ek-Shathe** — trip discovery and shared expenses.
+Flutter client for **Cholo-Mile** — trip discovery and shared expenses.
 
 Clean Architecture · Riverpod · GoRouter · Dio
 

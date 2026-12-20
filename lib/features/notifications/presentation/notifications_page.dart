@@ -300,6 +300,9 @@ class _FilterSegments extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Grey track around the white selected tab; the tab's corners shrink
+    // by the same amount so the gap stays even.
+    final inset = 5.r;
     final colors = context.color;
     final language = context.language;
 
@@ -322,7 +325,7 @@ class _FilterSegments extends StatelessWidget {
               color: isSelected
                   ? context.raisedSurface
                   : context.raisedSurface.withValues(alpha: 0),
-              borderRadius: BorderRadius.circular(AppSize.radius),
+              borderRadius: BorderRadius.circular(AppSize.radius - inset),
               boxShadow: [
                 if (isSelected)
                   BoxShadow(
@@ -370,8 +373,8 @@ class _FilterSegments extends StatelessWidget {
     }
 
     return Container(
-      height: 40.h,
-      padding: EdgeInsets.all(3.r),
+      height: 44.h,
+      padding: EdgeInsets.all(inset),
       decoration: BoxDecoration(
         color: context.isDarkMode
             ? colors.surfaceContainerHigh

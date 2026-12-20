@@ -9,7 +9,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Ek-Shathe';
+  String get appTitle => 'Cholo-Mile';
 
   @override
   String get errorUnexpected => 'Algo salió mal';
@@ -129,14 +129,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get splashForceUpdateMessage =>
-      'Hay una nueva versión de Ek-Shathe. Actualiza para continuar.';
+      'Hay una nueva versión de Cholo-Mile. Actualiza para continuar.';
 
   @override
   String get splashUpdateAvailableTitle => 'Actualización disponible';
 
   @override
   String get splashUpdateAvailableMessage =>
-      'Hay una nueva versión de Ek-Shathe. Actualiza ahora.';
+      'Hay una nueva versión de Cholo-Mile. Actualiza ahora.';
 
   @override
   String get splashUpdateAction => 'Actualizar';
@@ -169,7 +169,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTitle => 'Crear cuenta';
 
   @override
-  String get registerNameLabel => 'Nombre';
+  String get registerNameLabel => 'Nombre completo';
 
   @override
   String get registerNameRequired => 'Ingresa tu nombre (mínimo 2 caracteres)';
@@ -195,6 +195,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerSuccess => 'Cuenta creada. Inicia sesión.';
+
+  @override
+  String get authEmailHint => 'tu@ejemplo.com';
+
+  @override
+  String get authNameHint => 'Tu nombre';
+
+  @override
+  String get loginPasswordHint => 'Escribe tu contraseña';
+
+  @override
+  String get registerPasswordPlaceholder => 'Crea una contraseña';
 
   @override
   String get tripsDiscoverTab => 'Explorar';
@@ -535,7 +547,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get endTripDialogMessage =>
-      'Los gastos se bloquearán y Ek-Shathe calculará quién paga a quién. Esto no se puede deshacer.';
+      'Los gastos se bloquearán y Cholo-Mile calculará quién paga a quién. Esto no se puede deshacer.';
 
   @override
   String get endTripDialogConfirm => 'Terminar viaje';

@@ -4,6 +4,7 @@ import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/expenses/data/models/expense_dto.dart';
@@ -178,8 +179,7 @@ class BalancesSettlementPage extends ConsumerWidget {
         if (snapshot == null) ...[
           if (isOrganizer && status == 'STARTED') ...[
             SizedBox(height: AppSize.spaceLg),
-            DetailButton(
-              icon: Icons.flag_rounded,
+            AppButton(
               label: language.settlementsGenerate,
               busy: busy,
               onPressed: busy ? null : () => _endTripAndSettle(context, ref),
@@ -226,8 +226,7 @@ class BalancesSettlementPage extends ConsumerWidget {
             ),
           if (isOrganizer && status == 'SETTLING') ...[
             SizedBox(height: AppSize.spaceLg),
-            DetailButton(
-              icon: Icons.check_circle_rounded,
+            AppButton(
               label: language.settlementsCompleteTrip,
               busy: busy,
               color: colors.success,
@@ -673,8 +672,7 @@ class _TransferRow extends StatelessWidget {
           ),
           if (canAct && isPayer && payStatus == 'PENDING') ...[
             SizedBox(height: AppSize.spaceMd),
-            DetailButton(
-              icon: Icons.payments_rounded,
+            AppButton(
               label: language.settlementsMarkPaid,
               busy: busy,
               onPressed: busy ? null : onMarkPaid,
@@ -682,8 +680,7 @@ class _TransferRow extends StatelessWidget {
           ],
           if (canAct && isReceiver && payStatus == 'MARKED_PAID') ...[
             SizedBox(height: AppSize.spaceMd),
-            DetailButton(
-              icon: Icons.done_all_rounded,
+            AppButton(
               label: language.settlementsConfirm,
               busy: busy,
               color: colors.success,

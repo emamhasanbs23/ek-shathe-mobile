@@ -7,7 +7,9 @@ import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_date_pickers.dart';
+import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_page_header.dart';
 import 'package:flutter/services.dart';
@@ -37,7 +39,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
 
   DateTime? _startDate;
   DateTime? _endDate;
-  int _seats = 4;
+  int _seats = 3;
   String? _formError;
 
   @override
@@ -165,9 +167,8 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
         : -1;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: context.isDarkMode
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      // Light status icons over the navy bar.
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: context.pageBackground,
         bottomNavigationBar: _SubmitBar(
@@ -175,114 +176,117 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
           busy: creating,
           onPressed: creating ? null : _submit,
         ),
-        body: Form(
-          key: _formKey,
-          child: ListView(
-            padding: EdgeInsets.only(bottom: AppSize.spaceLg),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            children: [
-              TripPageHeader(
-                title: language.tripsCreateTitle,
-                leading: SquareIconButton(
-                  icon: Icons.arrow_back_ios_new_rounded,
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  size: 40.r,
-                  onPressed: _close,
-                ),
-              ),
-              _SectionLabel(language.createTripRoute),
-              _FormCard(
-                child: _RouteFields(
-                  originController: _originController,
-                  destinationController: _destinationController,
-                  onSwap: _swapRoute,
-                ),
-              ),
-              _SectionLabel(language.createTripDates),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: tripPageGutter),
-                child: Row(
+        body: Column(
+          children: [
+            CurvedAppBar(
+              title: language.tripsCreateTitle,
+              showBackButton: true,
+              onBackPressed: _close,
+            ),
+            Expanded(
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                  padding: EdgeInsets.only(bottom: AppSize.spaceLg),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   children: [
-                    Expanded(
-                      child: _DateTile(
-                        label: language.createTripStart,
-                        value: _startDate,
-                        highlighted: nextDate == 0,
-                        onTap: creating ? null : _pickStart,
+                    _SectionLabel(language.createTripRoute),
+                    _FormCard(
+                      child: _RouteFields(
+                        originController: _originController,
+                        destinationController: _destinationController,
+                        onSwap: _swapRoute,
                       ),
                     ),
-                    SizedBox(width: AppSize.spaceSm),
-                    Expanded(
-                      child: _DateTile(
-                        label: language.createTripEnd,
-                        value: _endDate,
-                        highlighted: nextDate == 1,
-                        onTap: creating ? null : _pickEnd,
+                    _SectionLabel(language.createTripDates),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: tripPageGutter),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _DateTile(
+                              label: language.createTripStart,
+                              value: _startDate,
+                              highlighted: nextDate == 0,
+                              onTap: creating ? null : _pickStart,
+                            ),
+                          ),
+                          SizedBox(width: AppSize.spaceSm),
+                          Expanded(
+                            child: _DateTile(
+                              label: language.createTripEnd,
+                              value: _endDate,
+                              highlighted: nextDate == 1,
+                              onTap: creating ? null : _pickEnd,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    SizedBox(height: AppSize.spaceSm),
+                    _FormCard(
+                      child: _SeatsRow(
+                        seats: _seats,
+                        onLess: _seats > _minSeats && !creating
+                            ? () => _changeSeats(-1)
+                            : null,
+                        onMore: _seats < _maxSeats && !creating
+                            ? () => _changeSeats(1)
+                            : null,
+                      ),
+                    ),
+                    _SectionLabel(language.createTripDetails),
+                    _FormCard(
+                      child: Padding(
+                        padding: EdgeInsets.all(AppSize.spaceMd),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _FieldLabel(language.createTripTitle),
+                            _BareField(
+                              controller: _titleController,
+                              hint: language.createTripTitleHint,
+                              textInputAction: TextInputAction.next,
+                              validator: (value) =>
+                                  (value == null || value.trim().isEmpty)
+                                  ? language.createTripTitleRequired
+                                  : null,
+                              capitalization: TextCapitalization.sentences,
+                            ),
+                            const _Hairline(),
+                            SizedBox(height: AppSize.spaceMd),
+                            _FieldLabel(language.createTripDescription),
+                            _BareField(
+                              controller: _descriptionController,
+                              hint: language.createTripDescriptionHint,
+                              validator: (value) =>
+                                  (value == null || value.trim().isEmpty)
+                                  ? language.createTripDescriptionRequired
+                                  : null,
+                              minLines: 3,
+                              maxLines: 6,
+                              capitalization: TextCapitalization.sentences,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (_formError != null)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          tripPageGutter,
+                          AppSize.spaceMd,
+                          tripPageGutter,
+                          0,
+                        ),
+                        child: _ErrorBanner(message: _formError!),
+                      ),
                   ],
                 ),
               ),
-              SizedBox(height: AppSize.spaceSm),
-              _FormCard(
-                child: _SeatsRow(
-                  seats: _seats,
-                  onLess: _seats > _minSeats && !creating
-                      ? () => _changeSeats(-1)
-                      : null,
-                  onMore: _seats < _maxSeats && !creating
-                      ? () => _changeSeats(1)
-                      : null,
-                ),
-              ),
-              _SectionLabel(language.createTripDetails),
-              _FormCard(
-                child: Padding(
-                  padding: EdgeInsets.all(AppSize.spaceMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _FieldLabel(language.createTripTitle),
-                      _BareField(
-                        controller: _titleController,
-                        hint: language.createTripTitleHint,
-                        textInputAction: TextInputAction.next,
-                        validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                            ? language.createTripTitleRequired
-                            : null,
-                        capitalization: TextCapitalization.sentences,
-                      ),
-                      const _Hairline(),
-                      SizedBox(height: AppSize.spaceMd),
-                      _FieldLabel(language.createTripDescription),
-                      _BareField(
-                        controller: _descriptionController,
-                        hint: language.createTripDescriptionHint,
-                        validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                            ? language.createTripDescriptionRequired
-                            : null,
-                        minLines: 3,
-                        maxLines: 6,
-                        capitalization: TextCapitalization.sentences,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (_formError != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    tripPageGutter,
-                    AppSize.spaceMd,
-                    tripPageGutter,
-                    0,
-                  ),
-                  child: _ErrorBanner(message: _formError!),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -850,44 +854,7 @@ class _SubmitBar extends StatelessWidget {
             tripPageGutter,
             AppSize.spaceMd,
           ),
-          child: SizedBox(
-            height: AppSize.buttonHeight,
-            child: FilledButton(
-              onPressed: onPressed,
-              style: FilledButton.styleFrom(
-                backgroundColor: context.brandAccent,
-                foregroundColor: context.onBrandAccent,
-                disabledBackgroundColor: context.brandAccent.withValues(
-                  alpha: 0.6,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSize.radius),
-                ),
-              ),
-              child: busy
-                  ? SizedBox.square(
-                      dimension: 20.r,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: context.onBrandAccent,
-                      ),
-                    )
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          label,
-                          style: context.textStyle.labelLarge.copyWith(
-                            color: context.onBrandAccent,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        SizedBox(width: AppSize.spaceSm),
-                        Icon(Icons.arrow_forward_rounded, size: 18.sp),
-                      ],
-                    ),
-            ),
-          ),
+          child: AppButton(label: label, busy: busy, onPressed: onPressed),
         ),
       ),
     );

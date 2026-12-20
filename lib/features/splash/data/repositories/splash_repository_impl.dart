@@ -9,10 +9,7 @@ import 'package:ek_shathe_mobile/features/splash/domain/repositories/splash_repo
 import 'package:fpdart/fpdart.dart';
 
 class SplashRepositoryImpl implements SplashRepository {
-  SplashRepositoryImpl({
-    required this._api,
-    required this._storage,
-  });
+  SplashRepositoryImpl({required this._api, required this._storage});
 
   final ConfigApi _api;
   final SecureStorageService _storage;
@@ -25,7 +22,7 @@ class SplashRepositoryImpl implements SplashRepository {
     required int buildNumber,
   }) async {
     try {
-      // Config/update API is not on Ek-Shathe backend yet — treat failures as
+      // Config/update API is not on Cholo-Mile backend yet — treat failures as
       // "no update required" so splash can proceed to auth.
       final response = await guard(
         'SplashRepository.checkAppUpdate',

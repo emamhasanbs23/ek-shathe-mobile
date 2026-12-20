@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Ek-Shathe';
+  String get appTitle => 'Cholo-Mile';
 
   @override
   String get errorUnexpected => 'Something went wrong';
@@ -131,14 +131,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashForceUpdateMessage =>
-      'A new version of Ek-Shathe is available. Please update to the latest version to continue.';
+      'A new version of Cholo-Mile is available. Please update to the latest version to continue.';
 
   @override
   String get splashUpdateAvailableTitle => 'Update Available';
 
   @override
   String get splashUpdateAvailableMessage =>
-      'A new version of Ek-Shathe is available. Please update to the latest version now.';
+      'A new version of Cholo-Mile is available. Please update to the latest version now.';
 
   @override
   String get splashUpdateAction => 'Update';
@@ -171,7 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTitle => 'Create account';
 
   @override
-  String get registerNameLabel => 'Name';
+  String get registerNameLabel => 'Full name';
 
   @override
   String get registerNameRequired => 'Enter your name (at least 2 characters)';
@@ -196,6 +196,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerSuccess => 'Account created. Please sign in.';
+
+  @override
+  String get authEmailHint => 'you@example.com';
+
+  @override
+  String get authNameHint => 'Your name';
+
+  @override
+  String get loginPasswordHint => 'Enter your password';
+
+  @override
+  String get registerPasswordPlaceholder => 'Create a password';
 
   @override
   String get tripsDiscoverTab => 'Discover';
@@ -528,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endTripDialogMessage =>
-      'Expenses will be locked and Ek-Shathe will work out who pays whom. This can\'t be undone.';
+      'Expenses will be locked and Cholo-Mile will work out who pays whom. This can\'t be undone.';
 
   @override
   String get endTripDialogConfirm => 'End trip';
@@ -654,7 +666,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesDeleteConfirm => 'Delete';
 
   @override
-  String get tripsSearchHint => 'Search here...';
+  String get tripsSearchHint => 'Search trips here...';
 
   @override
   String get tripsMySearchHint => 'Search your trips';

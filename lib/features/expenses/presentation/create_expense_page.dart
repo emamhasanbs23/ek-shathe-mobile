@@ -4,6 +4,7 @@ import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
@@ -897,9 +898,8 @@ class _SaveBar extends StatelessWidget {
                 _FieldError(error!),
                 SizedBox(height: AppSize.spaceSm),
               ],
-              DetailButton(
+              AppButton(
                 label: context.language.expensesCreateSubmit,
-                icon: Icons.check_rounded,
                 busy: busy,
                 onPressed: onPressed,
               ),

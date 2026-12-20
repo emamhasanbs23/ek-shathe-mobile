@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Application title shown in the OS task switcher.
   ///
   /// In en, this message translates to:
-  /// **'Ek-Shathe'**
+  /// **'Cholo-Mile'**
   String get appTitle;
 
   /// No description provided for @errorUnexpected.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashForceUpdateMessage.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Ek-Shathe is available. Please update to the latest version to continue.'**
+  /// **'A new version of Cholo-Mile is available. Please update to the latest version to continue.'**
   String get splashForceUpdateMessage;
 
   /// No description provided for @splashUpdateAvailableTitle.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashUpdateAvailableMessage.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Ek-Shathe is available. Please update to the latest version now.'**
+  /// **'A new version of Cholo-Mile is available. Please update to the latest version now.'**
   String get splashUpdateAvailableMessage;
 
   /// No description provided for @splashUpdateAction.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Name'**
+  /// **'Full name'**
   String get registerNameLabel;
 
   /// No description provided for @registerNameRequired.
@@ -457,6 +457,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account created. Please sign in.'**
   String get registerSuccess;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get authEmailHint;
+
+  /// No description provided for @authNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get authNameHint;
+
+  /// No description provided for @loginPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get loginPasswordHint;
+
+  /// No description provided for @registerPasswordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get registerPasswordPlaceholder;
 
   /// No description provided for @tripsDiscoverTab.
   ///
@@ -1091,7 +1115,7 @@ abstract class AppLocalizations {
   /// No description provided for @endTripDialogMessage.
   ///
   /// In en, this message translates to:
-  /// **'Expenses will be locked and Ek-Shathe will work out who pays whom. This can\'t be undone.'**
+  /// **'Expenses will be locked and Cholo-Mile will work out who pays whom. This can\'t be undone.'**
   String get endTripDialogMessage;
 
   /// No description provided for @endTripDialogConfirm.
@@ -1289,7 +1313,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripsSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search here...'**
+  /// **'Search trips here...'**
   String get tripsSearchHint;
 
   /// No description provided for @tripsMySearchHint.

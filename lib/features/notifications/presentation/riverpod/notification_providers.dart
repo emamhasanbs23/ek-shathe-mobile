@@ -21,8 +21,9 @@ NotificationRepository notificationRepository(Ref ref) {
 class NotificationsFeed extends _$NotificationsFeed {
   @override
   Future<List<NotificationDto>> build() async {
-    final result =
-        await ref.read(notificationRepositoryProvider).listNotifications();
+    final result = await ref
+        .read(notificationRepositoryProvider)
+        .listNotifications();
     return switch (result) {
       Left(:final value) => throw value,
       Right(:final value) => value,
@@ -55,8 +56,7 @@ class NotificationsFeed extends _$NotificationsFeed {
 class NotificationsUnreadCount extends _$NotificationsUnreadCount {
   @override
   Future<int> build() async {
-    final result =
-        await ref.read(notificationRepositoryProvider).unreadCount();
+    final result = await ref.read(notificationRepositoryProvider).unreadCount();
     return switch (result) {
       Left(:final value) => throw value,
       Right(:final value) => value,
@@ -94,8 +94,7 @@ class NotificationActionController extends _$NotificationActionController {
 
   Future<NotificationDto?> markRead(int id) async {
     state = const AsyncLoading();
-    final result =
-        await ref.read(notificationRepositoryProvider).markRead(id);
+    final result = await ref.read(notificationRepositoryProvider).markRead(id);
     switch (result) {
       case Left(:final value):
         state = AsyncError(value, StackTrace.current);
@@ -113,8 +112,7 @@ class NotificationActionController extends _$NotificationActionController {
 
   Future<bool> markAllRead() async {
     state = const AsyncLoading();
-    final result =
-        await ref.read(notificationRepositoryProvider).markAllRead();
+    final result = await ref.read(notificationRepositoryProvider).markAllRead();
     switch (result) {
       case Left(:final value):
         state = AsyncError(value, StackTrace.current);

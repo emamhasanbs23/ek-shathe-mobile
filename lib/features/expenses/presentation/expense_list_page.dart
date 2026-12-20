@@ -238,7 +238,10 @@ class _AddExpenseButton extends StatelessWidget {
       backgroundColor: AppPalette.accent,
       foregroundColor: Colors.white,
       elevation: 3,
-      shape: const StadiumBorder(),
+      // Standard app radius instead of a full pill.
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSize.radius),
+      ),
       icon: Icon(Icons.add_rounded, size: 20.sp),
       label: Text(
         label,

@@ -127,7 +127,8 @@ class DetailPage extends StatelessWidget {
   }
 }
 
-/// Eyebrow line (date, trip name) over the bold page title.
+/// Bold page title on the left with the [eyebrow] (e.g. the date) on the
+/// right of the same row.
 class _DetailLargeTitle extends StatelessWidget {
   const _DetailLargeTitle({required this.title, this.eyebrow});
 
@@ -137,33 +138,35 @@ class _DetailLargeTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyles = context.textStyle;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final hasEyebrow = eyebrow != null && eyebrow!.isNotEmpty;
+    return Row(
       children: [
-        if (eyebrow != null && eyebrow!.isNotEmpty) ...[
+        Expanded(
+          child: Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: textStyles.headlineMedium.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.6,
+              height: 1.15,
+              color: context.brandAccent,
+            ),
+          ),
+        ),
+        if (hasEyebrow) ...[
+          SizedBox(width: AppSize.spaceMd),
           Text(
             eyebrow!,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
             style: textStyles.labelMedium.copyWith(
               color: context.color.textSecondary,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.2,
             ),
           ),
-          SizedBox(height: AppSize.spaceXs),
         ],
-        Text(
-          title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: textStyles.headlineMedium.copyWith(
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.6,
-            height: 1.15,
-            color: context.brandAccent,
-          ),
-        ),
       ],
     );
   }
@@ -461,88 +464,6 @@ class DetailBanner extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Full-width 48px action button.
-class DetailButton extends StatelessWidget {
-  const DetailButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.icon,
-    this.color,
-    this.busy = false,
-    this.outlined = false,
-  });
-
-  final String label;
-  final VoidCallback? onPressed;
-  final IconData? icon;
-
-  /// Fill (or outline/text) color; defaults to the navy accent.
-  final Color? color;
-  final bool busy;
-  final bool outlined;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = color ?? context.brandAccent;
-    final onAccent = color == null ? context.onBrandAccent : Colors.white;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppSize.radius),
-    );
-    final fg = outlined ? accent : onAccent;
-    final content = busy
-        ? SizedBox.square(
-            dimension: 18.r,
-            child: CircularProgressIndicator(strokeWidth: 2, color: fg),
-          )
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 18.sp),
-                SizedBox(width: AppSize.spaceSm),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textStyle.labelLarge.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: fg,
-                  ),
-                ),
-              ),
-            ],
-          );
-
-    return SizedBox(
-      width: double.infinity,
-      height: AppSize.buttonHeight,
-      child: outlined
-          ? OutlinedButton(
-              onPressed: onPressed,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: accent,
-                side: BorderSide(color: accent.withValues(alpha: 0.5)),
-                shape: shape,
-              ),
-              child: content,
-            )
-          : FilledButton(
-              onPressed: onPressed,
-              style: FilledButton.styleFrom(
-                backgroundColor: accent,
-                foregroundColor: onAccent,
-                disabledBackgroundColor: accent.withValues(alpha: 0.4),
-                disabledForegroundColor: onAccent.withValues(alpha: 0.8),
-                shape: shape,
-              ),
-              child: content,
-            ),
     );
   }
 }

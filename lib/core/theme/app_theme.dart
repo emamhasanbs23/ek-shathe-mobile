@@ -258,7 +258,9 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppSize.radius)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppSize.radius),
+          ),
         ),
         dragHandleColor: colors.outlineVariant,
         dragHandleSize: Size(32.w, 4.h),
@@ -277,7 +279,9 @@ class AppTheme {
         ),
         actionTextColor: colors.inversePrimary,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSize.radius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSize.radius),
+        ),
         insetPadding: EdgeInsets.symmetric(
           horizontal: AppSize.spaceLg,
           vertical: AppSize.spaceMd,
@@ -445,17 +449,30 @@ class AppTheme {
         hintStyle: textStyles.bodyMedium.copyWith(color: colors.textTertiary),
         errorStyle: textStyles.bodySmall.copyWith(color: colors.error),
         helperStyle: textStyles.bodySmall.copyWith(color: colors.textSecondary),
+        // Compact, consistent field height across the app (a bit shorter
+        // than the 48 buttons): dense layout, tighter vertical padding and
+        // icon slots that don't stretch the field.
+        isDense: true,
         contentPadding: EdgeInsets.symmetric(
           horizontal: AppSize.spaceLg,
-          vertical: AppSize.spaceMd,
+          vertical: AppSize.fieldPaddingV,
         ),
+        prefixIconConstraints: BoxConstraints(
+          minWidth: AppSize.fieldIconSlot,
+          minHeight: AppSize.fieldIconSlot,
+        ),
+        suffixIconConstraints: BoxConstraints(
+          minWidth: AppSize.fieldIconSlot,
+          minHeight: AppSize.fieldIconSlot,
+        ),
+        // Light grey outline while not focused; focus/error styles below.
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSize.radius),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: colors.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSize.radius),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: colors.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSize.radius),
@@ -471,7 +488,9 @@ class AppTheme {
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSize.radius),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(
+            color: colors.outlineVariant.withValues(alpha: 0.5),
+          ),
         ),
       ),
 

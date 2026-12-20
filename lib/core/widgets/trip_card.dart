@@ -16,10 +16,12 @@ const _evenTripImageUrl =
 const oddTripImageUrl =
     'https://static.vecteezy.com/system/resources/thumbnails/060/286/820/small/four-people-with-backpacks-standing-on-a-hill-at-sunset-free-photo.jpeg';
 
-/// Cover photo for [trip]: alternates by even/odd trip id, so a trip shows
-/// the same picture on every screen.
-String tripImageUrl(TripDto trip) =>
-    trip.id.isEven ? _evenTripImageUrl : oddTripImageUrl;
+/// Cover photo for a trip card. In a list pass the card's [position], so
+/// the two photos alternate card by card (ids alone can repeat parity, e.g.
+/// 12 then 14, giving two identical covers in a row). Without a position it
+/// falls back to the trip id.
+String tripImageUrl(TripDto trip, {int? position}) =>
+    (position ?? trip.id).isEven ? _evenTripImageUrl : oddTripImageUrl;
 
 /// Soft pastel covers, picked per trip; shown behind the cover photo while
 /// it loads or if it fails.
@@ -48,11 +50,15 @@ class TripCard extends StatelessWidget {
     required this.onTap,
     this.isBookmarked = false,
     this.onBookmarkPressed,
+    this.position,
   });
 
   final TripDto trip;
   final VoidCallback onTap;
   final bool isBookmarked;
+
+  /// Index in the list; picks the alternating cover photo.
+  final int? position;
 
   /// Shows the bookmark button when non-null.
   final VoidCallback? onBookmarkPressed;
@@ -105,6 +111,7 @@ class TripCard extends StatelessWidget {
               children: [
                 _Cover(
                   trip: trip,
+                  position: position,
                   isBookmarked: isBookmarked,
                   onBookmarkPressed: onBookmarkPressed,
                 ),
@@ -235,11 +242,13 @@ class TripCard extends StatelessWidget {
 class _Cover extends StatelessWidget {
   const _Cover({
     required this.trip,
+    required this.position,
     required this.isBookmarked,
     required this.onBookmarkPressed,
   });
 
   final TripDto trip;
+  final int? position;
   final bool isBookmarked;
   final VoidCallback? onBookmarkPressed;
 
@@ -262,7 +271,7 @@ class _Cover extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               Image.network(
-                tripImageUrl(trip),
+                tripImageUrl(trip, position: position),
                 fit: BoxFit.cover,
                 frameBuilder: (context, child, frame, wasSyncLoaded) =>
                     wasSyncLoaded || frame != null

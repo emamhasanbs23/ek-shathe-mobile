@@ -4,6 +4,7 @@ import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/logout_confirm_dialog.dart';
@@ -181,9 +182,10 @@ class _ProfileMessage extends StatelessWidget {
               children: [
                 Text(message, textAlign: TextAlign.center),
                 SizedBox(height: AppSize.spaceMd),
-                ElevatedButton(
+                AppButton(
+                  label: context.language.tripsRetry,
+                  expand: false,
                   onPressed: onRetry,
-                  child: Text(context.language.tripsRetry),
                 ),
               ],
             ),
@@ -292,7 +294,13 @@ class _ProfileBody extends StatelessWidget {
                         autofocus: true,
                         decoration: InputDecoration(
                           labelText: language.profileNameLabel,
-                          prefixIcon: const Icon(Icons.person_outline),
+                          prefixIcon: Padding(
+                            padding: EdgeInsets.only(
+                              left: AppSize.spaceMd,
+                              right: AppSize.spaceSm,
+                            ),
+                            child: const Icon(Icons.person_outline),
+                          ),
                         ),
                         textInputAction: TextInputAction.done,
                         onSubmitted: (_) => onSaveName(),
@@ -301,23 +309,18 @@ class _ProfileBody extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: OutlinedButton(
+                            child: AppButton(
+                              label: language.profileCancel,
+                              outlined: true,
                               onPressed: actionBusy ? null : onCancelEdit,
-                              child: Text(language.profileCancel),
                             ),
                           ),
                           SizedBox(width: AppSize.spaceSm),
                           Expanded(
-                            child: ElevatedButton(
-                              onPressed: actionBusy ? null : onSaveName,
-                              child: actionBusy
-                                  ? SizedBox.square(
-                                      dimension: 18.r,
-                                      child: const CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : Text(language.profileSave),
+                            child: AppButton(
+                              label: language.profileSave,
+                              busy: actionBusy,
+                              onPressed: onSaveName,
                             ),
                           ),
                         ],

@@ -78,10 +78,7 @@ class LoginController extends _$LoginController {
   @override
   LoginState build() => const LoginIdle();
 
-  Future<bool> submit({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> submit({required String email, required String password}) async {
     state = const LoginSubmitting();
     final result = await ref
         .read(loginUseCaseProvider)

@@ -122,8 +122,10 @@ class DiscoverFilterBar extends StatelessWidget {
               SquareIconButton(
                 icon: Icons.calendar_today_rounded,
                 tooltip: language.discoverPickDates,
-                filled: true,
                 size: AppSize.buttonHeight,
+                // Same look as the search field beside it.
+                iconColor: context.color.icon,
+                borderColor: context.color.outlineVariant,
                 onPressed: () => unawaited(_pickRange(context)),
               ),
             ],

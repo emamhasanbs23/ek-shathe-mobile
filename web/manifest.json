@@ -1,11 +1,11 @@
 {
-    "name": "Ek-Shathe",
-    "short_name": "Ek-Shathe",
+    "name": "Cholo-Mile",
+    "short_name": "Cholo-Mile",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Ek-Shathe — trip discovery and shared expenses.",
+    "description": "Cholo-Mile — trip discovery and shared expenses.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

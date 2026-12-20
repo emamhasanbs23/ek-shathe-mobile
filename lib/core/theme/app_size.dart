@@ -24,6 +24,13 @@ class AppSize {
 
   static double get iconLg => 32.sp;
   static double get buttonHeight => 48.sp;
+
+  /// Vertical inner padding of text fields (see the input theme).
+  static double get fieldPaddingV => 8.sp;
+
+  /// Box for a field's leading/trailing icon; keeps icons from making the
+  /// field taller than the text needs.
+  static double get fieldIconSlot => 36.sp;
   static double get maxContentWidth => 480.w;
 
   /// Splash mark size — aligns with native centered splash symbol.

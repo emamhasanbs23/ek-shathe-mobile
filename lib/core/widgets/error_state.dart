@@ -1,5 +1,6 @@
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,10 +86,11 @@ class ErrorState extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               SizedBox(height: compact ? AppSize.spaceLg : AppSize.space2xl),
-              OutlinedButton.icon(
+              AppButton(
+                label: retryLabel ?? 'Try Again',
+                outlined: true,
+                expand: false,
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text(retryLabel ?? 'Try Again'),
               ),
             ],
           ],

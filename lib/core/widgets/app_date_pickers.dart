@@ -1,8 +1,9 @@
-import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// [showDatePicker] with a picker-safe theme. See [_pickerTheme].
+/// [showDatePicker] with the standard Material 3 look (light header, no
+/// custom colors), made picker-safe. See [_safeTypography].
 Future<DateTime?> showAppDatePicker({
   required BuildContext context,
   required DateTime initialDate,
@@ -16,11 +17,11 @@ Future<DateTime?> showAppDatePicker({
     firstDate: firstDate,
     lastDate: lastDate,
     helpText: helpText,
-    builder: _pickerTheme,
+    builder: _defaultPickerTheme,
   );
 }
 
-/// [showDateRangePicker] with a picker-safe theme. See [_pickerTheme].
+/// [showDateRangePicker] with a light header band. See [_rangePickerTheme].
 Future<DateTimeRange?> showAppDateRangePicker({
   required BuildContext context,
   required DateTime firstDate,
@@ -34,7 +35,7 @@ Future<DateTimeRange?> showAppDateRangePicker({
     lastDate: lastDate,
     initialDateRange: initialDateRange,
     helpText: helpText,
-    builder: _pickerTheme,
+    builder: _rangePickerTheme,
   );
 }
 
@@ -42,8 +43,8 @@ Future<DateTimeRange?> showAppDateRangePicker({
 /// pickers lay out their headers and toolbars at fixed heights. On larger
 /// screens the scaled text overflows them ("BOTTOM OVERFLOWED", a clipped
 /// Save button). Inside the pickers, use Material's standard unscaled
-/// typography, keep the app's colors and font, and cap system text scaling.
-Widget _pickerTheme(BuildContext context, Widget? child) {
+/// typography (with the app's font) instead.
+TextTheme _safeTypography(BuildContext context) {
   final base = Theme.of(context);
   final colors = context.color;
   final plain = ThemeData(
@@ -51,11 +52,41 @@ Widget _pickerTheme(BuildContext context, Widget? child) {
     brightness: base.brightness,
     colorScheme: base.colorScheme,
   );
-  final textTheme = plain.textTheme.apply(
+  return plain.textTheme.apply(
     fontFamily: base.textTheme.bodyMedium?.fontFamily,
     bodyColor: colors.textPrimary,
     displayColor: colors.textPrimary,
   );
+}
+
+/// Material's default date picker: only the app's color scheme and font,
+/// with picker-safe typography and capped system text scaling.
+Widget _defaultPickerTheme(BuildContext context, Widget? child) {
+  final base = Theme.of(context);
+  return MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.2,
+    child: Theme(
+      data: base.copyWith(
+        textTheme: _safeTypography(context),
+        // Drop the app's picker, button and icon button styling so Material's
+        // defaults apply.
+        datePickerTheme: const DatePickerThemeData(),
+        textButtonTheme: const TextButtonThemeData(),
+        iconButtonTheme: const IconButtonThemeData(),
+      ),
+      child: child!,
+    ),
+  );
+}
+
+/// Full-screen date range picker: Material's layout with a light grey
+/// header band (close, Save, title and the picked range) so it reads apart
+/// from the calendar, navy text, and picker-safe typography.
+Widget _rangePickerTheme(BuildContext context, Widget? child) {
+  final base = Theme.of(context);
+  final colors = context.color;
+  final textTheme = _safeTypography(context);
+  final accent = context.brandAccent;
 
   return MediaQuery.withClampedTextScaling(
     maxScaleFactor: 1.2,
@@ -64,46 +95,36 @@ Widget _pickerTheme(BuildContext context, Widget? child) {
         textTheme: textTheme,
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
-            foregroundColor: colors.primary,
+            foregroundColor: accent,
             textStyle: textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
         iconButtonTheme: const IconButtonThemeData(),
         datePickerTheme: DatePickerThemeData(
-          backgroundColor: colors.surface,
-          surfaceTintColor: Colors.transparent,
-          headerBackgroundColor: colors.primary,
-          headerForegroundColor: colors.onPrimary,
-          // Explicit, unscaled sizes with headroom for the fixed-height
-          // headers (the defaults leave almost none).
-          headerHeadlineStyle: textTheme.headlineSmall?.copyWith(height: 1.2),
-          headerHelpStyle: textTheme.labelLarge,
-          rangePickerHeaderHeadlineStyle: textTheme.titleLarge?.copyWith(
-            height: 1.2,
-          ),
-          rangePickerHeaderHelpStyle: textTheme.titleSmall,
-          dayStyle: textTheme.bodyLarge,
-          weekdayStyle: textTheme.bodyLarge,
-          yearStyle: textTheme.bodyLarge,
           rangePickerBackgroundColor: colors.surface,
           rangePickerSurfaceTintColor: Colors.transparent,
-          // The full-screen range picker keeps a light header so its Save
-          // button (primary text) stays readable.
-          rangePickerHeaderBackgroundColor: colors.surface,
-          rangePickerHeaderForegroundColor: colors.textPrimary,
-          rangeSelectionBackgroundColor: colors.primary.withValues(alpha: 0.12),
+          rangePickerHeaderBackgroundColor: context.pageBackground,
+          rangePickerHeaderForegroundColor: accent,
+          rangePickerHeaderHelpStyle: textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+          // Unscaled, with headroom for the fixed-height header.
+          rangePickerHeaderHeadlineStyle: textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            height: 1.2,
+          ),
+          dayStyle: textTheme.bodyLarge,
+          weekdayStyle: textTheme.bodyLarge,
+          rangeSelectionBackgroundColor: accent.withValues(alpha: 0.12),
           todayForegroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.selected)
-                ? colors.onPrimary
-                : colors.primary,
+                ? context.onBrandAccent
+                : accent,
           ),
-          todayBorder: BorderSide(color: colors.primary),
+          todayBorder: BorderSide(color: accent),
           dividerColor: colors.outlineVariant,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radius),
-          ),
         ),
       ),
       child: child!,

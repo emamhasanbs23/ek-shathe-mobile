@@ -2,6 +2,7 @@ import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/login_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/register_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
@@ -450,10 +451,10 @@ class UnknownRoutePage extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: AppSize.space2xl),
-              FilledButton.icon(
+              AppButton(
+                label: context.language.tripsDiscoverTab,
+                expand: false,
                 onPressed: () => context.go(AppRoutePaths.discover),
-                icon: const Icon(Icons.home_outlined),
-                label: Text(context.language.tripsDiscoverTab),
               ),
             ],
           ),

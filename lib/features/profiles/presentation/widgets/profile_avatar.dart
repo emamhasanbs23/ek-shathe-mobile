@@ -41,10 +41,7 @@ class ProfileAvatar extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       customBorder: const CircleBorder(),
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceXs),
-        child: child,
-      ),
+      child: Padding(padding: EdgeInsets.all(AppSize.spaceXs), child: child),
     );
   }
 }

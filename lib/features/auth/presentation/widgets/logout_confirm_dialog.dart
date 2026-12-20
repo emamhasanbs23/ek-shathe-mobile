@@ -1,6 +1,7 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -72,42 +73,16 @@ class _LogoutConfirmDialog extends StatelessWidget {
               ),
             ),
             SizedBox(height: AppSize.space2xl),
-            SizedBox(
-              width: double.infinity,
-              height: AppSize.buttonHeight,
-              child: FilledButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.error,
-                  foregroundColor: colors.onError,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSize.radius),
-                  ),
-                ),
-                child: Text(
-                  language.logoutDialogConfirm,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
+            AppButton(
+              label: language.logoutDialogConfirm,
+              color: colors.error,
+              onPressed: () => Navigator.of(context).pop(true),
             ),
             SizedBox(height: AppSize.spaceSm),
-            SizedBox(
-              width: double.infinity,
-              height: AppSize.buttonHeight,
-              child: OutlinedButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: colors.textPrimary,
-                  side: BorderSide(color: colors.outlineVariant),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSize.radius),
-                  ),
-                ),
-                child: Text(
-                  language.logoutDialogKeep,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
+            AppButton(
+              label: language.logoutDialogKeep,
+              outlined: true,
+              onPressed: () => Navigator.of(context).pop(false),
             ),
           ],
         ),

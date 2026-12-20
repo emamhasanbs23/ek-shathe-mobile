@@ -2,13 +2,13 @@ import 'package:ek_shathe_mobile/core/config/flavor.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('dev flavor uses Ek-Shathe display name', () {
+  test('dev flavor uses Cholo-Mile display name', () {
     final config = FlavorConfig.fromFlavor(Flavor.dev);
-    expect(config.appName, 'Ek-Shathe (Dev)');
+    expect(config.appName, 'Cholo-Mile (Dev)');
   });
 
-  test('prod flavor uses Ek-Shathe display name', () {
+  test('prod flavor uses Cholo-Mile display name', () {
     final config = FlavorConfig.fromFlavor(Flavor.prod);
-    expect(config.appName, 'Ek-Shathe');
+    expect(config.appName, 'Cholo-Mile');
   });
 }

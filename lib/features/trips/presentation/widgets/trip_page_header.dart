@@ -88,6 +88,8 @@ class SquareIconButton extends StatelessWidget {
     this.filled = false,
     this.badgeCount = 0,
     this.size,
+    this.iconColor,
+    this.borderColor,
   });
 
   final IconData icon;
@@ -99,20 +101,24 @@ class SquareIconButton extends StatelessWidget {
   final int badgeCount;
   final double? size;
 
+  /// Overrides the icon color (e.g. grey to match the search field).
+  final Color? iconColor;
+
+  /// Overrides the outline color of the unfilled button.
+  final Color? borderColor;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final dimension = size ?? 44.r;
     final radius = BorderRadius.circular(AppSize.radius);
     final background = filled ? context.brandAccent : context.raisedSurface;
-    final foreground = filled ? context.onBrandAccent : context.brandAccent;
+    final foreground =
+        iconColor ?? (filled ? context.onBrandAccent : context.brandAccent);
 
     final tile = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        border: filled
-            ? null
-            : Border.all(color: colors.outlineVariant.withValues(alpha: 0.4)),
         boxShadow: [
           BoxShadow(
             color: colors.shadow.withValues(
@@ -123,9 +129,20 @@ class SquareIconButton extends StatelessWidget {
           ),
         ],
       ),
+      // The outline lives on the Material's shape so its fill doesn't cover
+      // it.
       child: Material(
         color: background,
-        borderRadius: radius,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: filled
+              ? BorderSide.none
+              : BorderSide(
+                  color:
+                      borderColor ??
+                      colors.outlineVariant.withValues(alpha: 0.4),
+                ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,

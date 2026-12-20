@@ -1,7 +1,7 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
-import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/register_form_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,9 +55,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     if (!mounted) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(context.language.registerSuccess)),
-      );
+      ..showSnackBar(SnackBar(content: Text(context.language.registerSuccess)));
     context.go(AppRoutePaths.login);
   }
 
@@ -66,24 +64,21 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     final state = ref.watch(registerControllerProvider);
     final isSubmitting = state is RegisterSubmitting;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: AppSize.pagePadding,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: AppSize.maxContentWidth),
-              child: RegisterFormWidget(
-                formKey: _formKey,
-                nameController: _nameController,
-                emailController: _emailController,
-                passwordController: _passwordController,
-                isSubmitting: isSubmitting,
-                onSubmit: _submit,
-              ),
-            ),
-          ),
-        ),
+    return AuthShell(
+      title: context.language.registerTitle,
+      subtitle: context.language.registerSubtitle,
+      form: RegisterFormWidget(
+        formKey: _formKey,
+        nameController: _nameController,
+        emailController: _emailController,
+        passwordController: _passwordController,
+        isSubmitting: isSubmitting,
+        onSubmit: _submit,
+      ),
+      footer: AuthFooterLink(
+        prompt: context.language.registerHaveAccountPrefix,
+        action: context.language.registerHaveAccount,
+        onTap: isSubmitting ? null : () => context.go(AppRoutePaths.login),
       ),
     );
   }

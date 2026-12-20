@@ -3,10 +3,7 @@ import 'package:ek_shathe_mobile/core/storage/storage_keys.dart';
 
 /// Email + password saved when the user opts into Remember me on login.
 class RememberedCredentials {
-  const RememberedCredentials({
-    required this.email,
-    required this.password,
-  });
+  const RememberedCredentials({required this.email, required this.password});
 
   final String email;
   final String password;
@@ -32,10 +29,7 @@ class RememberMeStore {
     return RememberedCredentials(email: email, password: password);
   }
 
-  Future<void> save({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> save({required String email, required String password}) async {
     await _storage.write(StorageKeys.rememberMe, 'true');
     await _storage.write(StorageKeys.rememberedEmail, email);
     await _storage.write(StorageKeys.rememberedPassword, password);

@@ -1,4 +1,4 @@
-/// Secure-storage keys for Ek-Shathe session and preferences.
+/// Secure-storage keys for Cholo-Mile session and preferences.
 abstract final class StorageKeys {
   static const authToken = 'auth_token';
   static const refreshToken = 'refresh_token';

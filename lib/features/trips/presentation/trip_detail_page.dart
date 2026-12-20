@@ -5,6 +5,7 @@ import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/core/widgets/shimmer_loading.dart';
@@ -157,7 +158,16 @@ class _TripDetailContent extends ConsumerWidget {
     final showMoney = isMember && _moneyStatuses.contains(trip.status);
     final userId = int.tryParse(ref.watch(currentUserProvider).value?.id ?? '');
 
-    final settlement = ref.watch(tripSettlementProvider(tripId)).value;
+    final settlementAsync = ref.watch(tripSettlementProvider(tripId));
+    final settlement = settlementAsync.value;
+    // Same rule as the API (active member, ledger not yet settled), limited
+    // to started trips. Wait for the settlement check so the button does not
+    // flash in and out.
+    final canAddExpense =
+        isMember &&
+        trip.status == 'STARTED' &&
+        settlementAsync.hasValue &&
+        settlement == null;
     final allConfirmed =
         settlement != null &&
         (settlement.settlements.isEmpty ||
@@ -220,6 +230,16 @@ class _TripDetailContent extends ConsumerWidget {
                               ?.where((b) => b.userId == userId)
                               .firstOrNull,
                     balancesLoaded: balances != null,
+                  ),
+                  gap,
+                ],
+                if (canAddExpense) ...[
+                  AppButton(
+                    label: context.language.expensesCreateTitle,
+                    color: AppPalette.accent,
+                    onPressed: () => context.push(
+                      AppRoutePaths.tripExpenseCreatePath(tripId),
+                    ),
                   ),
                   gap,
                 ],
@@ -840,15 +860,13 @@ class _OrganizerLifecycleAction extends ConsumerWidget {
     final language = context.language;
 
     if (trip.status == 'STARTED') {
-      return DetailButton(
-        icon: Icons.flag_rounded,
+      return AppButton(
         label: language.tripsEndAndSettle,
         busy: actionBusy,
         onPressed: actionBusy ? null : () => _endAndSettle(context, ref),
       );
     }
-    return DetailButton(
-      icon: Icons.check_circle_outline_rounded,
+    return AppButton(
       label: language.tripsCompleteTrip,
       color: context.color.success,
       busy: actionBusy,
@@ -895,8 +913,7 @@ class _OrganizerOpenTripActions extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DetailButton(
-          icon: Icons.play_arrow_rounded,
+        AppButton(
           label: language.tripsStartTrip,
           onPressed: actionBusy || !canStart
               ? null
@@ -917,8 +934,7 @@ class _OrganizerOpenTripActions extends ConsumerWidget {
           ),
         ],
         SizedBox(height: AppSize.spaceSm),
-        DetailButton(
-          icon: Icons.close_rounded,
+        AppButton(
           label: language.tripsCancelTrip,
           color: colors.error,
           outlined: true,
@@ -1111,7 +1127,7 @@ class _JoinRequestSection extends ConsumerWidget {
 
     final fieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppSize.radius),
-      borderSide: BorderSide.none,
+      borderSide: BorderSide(color: colors.outlineVariant),
     );
 
     return GroupCard(
@@ -1162,8 +1178,7 @@ class _JoinRequestSection extends ConsumerWidget {
               ),
             ),
             SizedBox(height: AppSize.spaceMd),
-            DetailButton(
-              icon: Icons.person_add_alt_1_rounded,
+            AppButton(
               label: language.tripsRequestJoin,
               busy: actionBusy,
               onPressed: actionBusy
@@ -1401,7 +1416,7 @@ class _PendingRequestRow extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: DetailButton(
+                child: AppButton(
                   label: language.tripsAccept,
                   color: colors.success,
                   onPressed: actionBusy
@@ -1415,9 +1430,8 @@ class _PendingRequestRow extends ConsumerWidget {
               ),
               SizedBox(width: AppSize.spaceSm),
               Expanded(
-                child: DetailButton(
+                child: AppButton(
                   label: language.tripsReject,
-                  color: colors.textSecondary,
                   outlined: true,
                   onPressed: actionBusy
                       ? null

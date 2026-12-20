@@ -3,13 +3,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'api_envelope.freezed.dart';
 part 'api_envelope.g.dart';
 
-/// Implemented by feature DTOs that mirror the Ek-Shathe wire envelope.
+/// Implemented by feature DTOs that mirror the Cholo-Mile wire envelope.
 abstract interface class ApiResponse {
   bool? get success;
   String? get message;
 }
 
-/// Ek-Shathe wire envelope shared by success and error responses.
+/// Cholo-Mile wire envelope shared by success and error responses.
 ///
 /// Success: `{ success: true, data: { ... }, message? }`
 /// Error:   `{ success: false, message, errors? }`

@@ -111,17 +111,17 @@ class FlavorConfig {
     baseUrl: 'https://jawed-arrange-bounce.ngrok-free.dev/',
     pagesUrl: 'https://jawed-arrange-bounce.ngrok-free.dev/',
     cloudFrontUrl: 'https://jawed-arrange-bounce.ngrok-free.dev/',
-    appName: 'Ek-Shathe (Dev)',
+    appName: 'Cholo-Mile (Dev)',
     enableDioLogging: true,
   );
 
-  // Placeholder host: Ek-Shathe has no dedicated staging backend yet.
+  // Placeholder host: Cholo-Mile has no dedicated staging backend yet.
   static const FlavorConfig _stagingDefaults = FlavorConfig(
     flavor: Flavor.staging,
     baseUrl: 'https://api-staging.ek-shathe.com/',
     pagesUrl: 'https://staging.ek-shathe.com/',
     cloudFrontUrl: 'https://cdn-staging.ek-shathe.com',
-    appName: 'Ek-Shathe (Staging)',
+    appName: 'Cholo-Mile (Staging)',
     enableDioLogging: true,
   );
 
@@ -130,7 +130,7 @@ class FlavorConfig {
     baseUrl: 'https://api.ek-shathe.com/',
     pagesUrl: 'https://ek-shathe.com/',
     cloudFrontUrl: 'https://cdn.ek-shathe.com',
-    appName: 'Ek-Shathe',
+    appName: 'Cholo-Mile',
     enableDioLogging: false,
   );
 

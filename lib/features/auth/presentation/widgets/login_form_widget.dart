@@ -1,13 +1,14 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
-import 'package:ek_shathe_mobile/core/router/app_routes.dart';
-import 'package:ek_shathe_mobile/core/theme/app_assets.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
-import 'package:ek_shathe_mobile/core/widgets/app_loading_indicator.dart';
+import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Email, password, remember me and the sign in button. Sits inside the
+/// [AuthShell] card.
 class LoginFormWidget extends StatefulWidget {
   const LoginFormWidget({
     required this.formKey,
@@ -39,161 +40,104 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
   Widget build(BuildContext context) {
     final language = context.language;
     final colors = context.color;
-    final textStyles = context.textStyle;
+    final busy = widget.isSubmitting;
 
     return Form(
       key: widget.formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Hero Logo with gradient background
-          Container(
-            padding: EdgeInsets.all(AppSize.space3xl),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colors.primaryContainer,
-                  colors.primaryContainer.withValues(alpha: 0.5),
-                ],
+      child: AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AuthField(
+              label: language.loginEmailLabel,
+              controller: widget.emailController,
+              icon: Icons.mail_outline_rounded,
+              hint: language.authEmailHint,
+              enabled: !busy,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.email],
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? language.loginEmailRequired
+                  : null,
+            ),
+            SizedBox(height: AppSize.spaceMd),
+            AuthField(
+              label: language.loginPasswordLabel,
+              controller: widget.passwordController,
+              icon: Icons.lock_outline_rounded,
+              hint: language.loginPasswordHint,
+              enabled: !busy,
+              obscureText: _obscurePassword,
+              textInputAction: TextInputAction.done,
+              autofillHints: const [AutofillHints.password],
+              onFieldSubmitted: (_) => widget.onSubmit(),
+              suffix: AuthPasswordToggle(
+                obscured: _obscurePassword,
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
               ),
-              borderRadius: BorderRadius.circular(AppSize.radius),
+              validator: (value) => value == null || value.isEmpty
+                  ? language.loginPasswordRequired
+                  : null,
             ),
-            child: Image.asset(
-              AppAssets.appLogo,
-              fit: BoxFit.contain,
-              height: 120.h,
-            ),
-          ),
-
-          SizedBox(height: AppSize.space3xl),
-
-          // Welcome text
-          Text(
-            language.loginWelcomeTitle,
-            style: textStyles.headlineSmall.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: AppSize.spaceSm),
-          Text(
-            language.loginWelcomeSubtitle,
-            style: textStyles.bodyMedium.copyWith(
-              color: colors.textSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-
-          SizedBox(height: AppSize.space2xl),
-
-          // Email field
-          TextFormField(
-            controller: widget.emailController,
-            decoration: InputDecoration(
-              labelText: language.loginEmailLabel,
-              prefixIcon: Icon(Icons.email_outlined, color: colors.icon),
-            ),
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            autofillHints: const [AutofillHints.email],
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return language.loginEmailRequired;
-              }
-              return null;
-            },
-          ),
-
-          SizedBox(height: AppSize.spaceLg),
-
-          // Password field with visibility toggle
-          TextFormField(
-            controller: widget.passwordController,
-            decoration: InputDecoration(
-              labelText: language.loginPasswordLabel,
-              prefixIcon: Icon(Icons.lock_outline, color: colors.icon),
-              suffixIcon: IconButton(
-                onPressed: () {
-                  setState(() => _obscurePassword = !_obscurePassword);
-                },
-                icon: Icon(
-                  _obscurePassword
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                  color: colors.icon,
-                ),
-              ),
-            ),
-            obscureText: _obscurePassword,
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => widget.onSubmit(),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return language.loginPasswordRequired;
-              }
-              return null;
-            },
-          ),
-
-          SizedBox(height: AppSize.spaceSm),
-
-          // Remember me checkbox
-          Row(
-            children: [
-              Checkbox(
-                value: widget.rememberMe,
-                onChanged: widget.isSubmitting
-                    ? null
-                    : (value) => widget.onRememberMeChanged(value ?? false),
-              ),
-              GestureDetector(
-                onTap: widget.isSubmitting
+            SizedBox(height: AppSize.spaceMd),
+            // Remember me
+            Align(
+              alignment: Alignment.centerLeft,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppSize.radius),
+                onTap: busy
                     ? null
                     : () => widget.onRememberMeChanged(!widget.rememberMe),
-                child: Text(
-                  language.loginRememberMe,
-                  style: textStyles.bodyMedium.copyWith(
-                    color: colors.textSecondary,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: AppSize.spaceXs),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox.square(
+                        dimension: 24.r,
+                        child: Checkbox(
+                          value: widget.rememberMe,
+                          onChanged: busy
+                              ? null
+                              : (value) =>
+                                    widget.onRememberMeChanged(value ?? false),
+                          activeColor: context.brandAccent,
+                          checkColor: context.onBrandAccent,
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                          visualDensity: VisualDensity.compact,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
+                          side: BorderSide(
+                            color: colors.outlineVariant,
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: AppSize.spaceSm),
+                      Text(
+                        language.loginRememberMe,
+                        style: context.textStyle.bodyMedium.copyWith(
+                          color: colors.textPrimary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
-
-          SizedBox(height: AppSize.space2xl),
-
-          // Submit button
-          FilledButton(
-            onPressed: widget.isSubmitting ? null : widget.onSubmit,
-            child: widget.isSubmitting
-                ? const AppLoadingIndicator.small(color: Colors.white)
-                : Text(language.loginSubmit),
-          ),
-
-          SizedBox(height: AppSize.spaceLg),
-
-          // Register link
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                language.loginNoAccount,
-                style: textStyles.bodyMedium.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-              TextButton(
-                onPressed: widget.isSubmitting
-                    ? null
-                    : () => context.push(AppRoutePaths.register),
-                child: Text(language.loginCreateAccount),
-              ),
-            ],
-          ),
-        ],
+            ),
+            SizedBox(height: AppSize.spaceLg),
+            AppButton(
+              label: language.loginSubmit,
+              busy: busy,
+              onPressed: widget.onSubmit,
+            ),
+          ],
+        ),
       ),
     );
   }
