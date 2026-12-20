@@ -387,6 +387,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesSelectParticipants => 'Select at least one participant.';
 
   @override
+  String get expensesTitleHint => 'e.g. Breakfast, Hotel, Car rent';
+
+  @override
+  String get expensesSplitEquallyLabel => 'Split equally between';
+
+  @override
+  String get expensesSelectAll => 'Select all';
+
+  @override
+  String get expensesDeselectAll => 'Deselect all';
+
+  @override
+  String expensesShareAmount(String amount) {
+    return 'Share $amount';
+  }
+
+  @override
+  String get expensesTitleRequired => 'Enter a title for this expense.';
+
+  @override
+  String get expensesAmountRequired => 'Enter an amount greater than 0.';
+
+  @override
+  String get expensesMinParticipants =>
+      'Select at least 2 people to split this expense.';
+
+  @override
+  String get expensesNotEnoughMembers =>
+      'At least 2 active members are needed to add a shared expense.';
+
+  @override
   String get expensesSharesTitle => 'Shares';
 
   @override
@@ -503,6 +534,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endTripDialogConfirm => 'End trip';
 
   @override
+  String get cancelTripDialogTitle => 'Cancel this trip?';
+
+  @override
+  String get cancelTripDialogMessage =>
+      'The trip will be closed for everyone and no one can join it anymore. This can\'t be undone.';
+
+  @override
+  String get cancelTripDialogConfirm => 'Yes, cancel trip';
+
+  @override
+  String get cancelTripDialogKeep => 'Keep trip';
+
+  @override
+  String get logoutDialogTitle => 'Log out?';
+
+  @override
+  String get logoutDialogMessage =>
+      'You\'ll need to sign in again to see your trips and expenses.';
+
+  @override
+  String get logoutDialogConfirm => 'Yes, log out';
+
+  @override
+  String get logoutDialogKeep => 'Stay signed in';
+
+  @override
   String get expensesTotalSpent => 'Total spent';
 
   @override
@@ -595,4 +652,280 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesDeleteConfirm => 'Delete';
+
+  @override
+  String get tripsSearchHint => 'Search here...';
+
+  @override
+  String get tripsMySearchHint => 'Search your trips';
+
+  @override
+  String get tripsSearchClear => 'Clear search';
+
+  @override
+  String get tripsDateRangeAny => 'Any dates';
+
+  @override
+  String get tripsDateRangeHelp => 'Select trip dates';
+
+  @override
+  String get tripsDateRangeClear => 'Clear dates';
+
+  @override
+  String get tripsFiltersClearAll => 'Clear filters';
+
+  @override
+  String get tripsFilterNoResultsTitle => 'No trips found';
+
+  @override
+  String get tripsFilterNoResultsBody =>
+      'Try different keywords or a wider date range.';
+
+  @override
+  String get tripsMyFilterNoResultsBody =>
+      'None of your trips match this search.';
+
+  @override
+  String tripsResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips found',
+      one: '1 trip found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String discoverGreeting(String name) {
+    return '👋 Hi $name!';
+  }
+
+  @override
+  String get discoverGreetingFallback => '👋 Hi there';
+
+  @override
+  String get discoverHeadline => 'Where to next?';
+
+  @override
+  String get discoverDatesThisWeekend => 'This weekend';
+
+  @override
+  String get discoverDatesNextWeek => 'Next week';
+
+  @override
+  String get discoverDatesThisMonth => 'This month';
+
+  @override
+  String get discoverPickDates => 'Pick dates';
+
+  @override
+  String get discoverDepartingSoon => 'Departing soon';
+
+  @override
+  String get myTripsEyebrow => 'Your adventures';
+
+  @override
+  String get bookmarksTitle => 'Saved trips';
+
+  @override
+  String get bookmarksEmptyTitle => 'No saved trips yet';
+
+  @override
+  String get bookmarksEmptyBody =>
+      'Tap the bookmark on any trip to keep it here.';
+
+  @override
+  String bookmarksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips saved',
+      one: '1 trip saved',
+      zero: 'Nothing saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookmarkAdd => 'Save trip';
+
+  @override
+  String get bookmarkRemove => 'Remove from saved';
+
+  @override
+  String tripCardDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripCardSeatsLeft(int left, int capacity) {
+    return '$left of $capacity seats left';
+  }
+
+  @override
+  String get tripCardJoinRequestSent => 'Join request sent';
+
+  @override
+  String get tripCardFull => 'Trip is full';
+
+  @override
+  String get tripStatusOpen => 'Open';
+
+  @override
+  String get tripStatusStarted => 'Ongoing';
+
+  @override
+  String get tripStatusSettling => 'Settling';
+
+  @override
+  String get tripStatusCompleted => 'Completed';
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsYesterday => 'Yesterday';
+
+  @override
+  String get notificationsEarlier => 'Earlier';
+
+  @override
+  String get profileAccountSection => 'Account';
+
+  @override
+  String get profileEdit => 'Edit';
+
+  @override
+  String get profileEmailVisibleLabel => 'Email · visible on your profile';
+
+  @override
+  String get profileLogOut => 'Log out';
+
+  @override
+  String get createTripRoute => 'Route';
+
+  @override
+  String get createTripFrom => 'From';
+
+  @override
+  String get createTripTo => 'To';
+
+  @override
+  String get createTripOriginHint => 'Origin, e.g. Dhaka';
+
+  @override
+  String get createTripDestinationHint => 'Destination, e.g. Sylhet';
+
+  @override
+  String get createTripSwap => 'Swap origin and destination';
+
+  @override
+  String get createTripDates => 'Dates';
+
+  @override
+  String get createTripStart => 'Start';
+
+  @override
+  String get createTripEnd => 'End';
+
+  @override
+  String get createTripSeats => 'Seats';
+
+  @override
+  String get createTripSeatsHint => 'Including you';
+
+  @override
+  String get createTripSeatsLess => 'Fewer seats';
+
+  @override
+  String get createTripSeatsMore => 'More seats';
+
+  @override
+  String get createTripDetails => 'Details';
+
+  @override
+  String get createTripTitle => 'Title';
+
+  @override
+  String get createTripTitleHint => 'e.g. Tea gardens weekend';
+
+  @override
+  String get createTripDescription => 'Description';
+
+  @override
+  String get createTripDescriptionHint => 'Plan, budget, what to bring…';
+
+  @override
+  String get createTripOriginRequired => 'Enter where you\'re starting from';
+
+  @override
+  String get createTripTitleRequired => 'Give your trip a title';
+
+  @override
+  String get createTripDescriptionRequired => 'Add a short description';
+
+  @override
+  String get tripStatusCancelled => 'Cancelled';
+
+  @override
+  String get tripStatMembers => 'Members';
+
+  @override
+  String tripStatSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seats left',
+      one: 'Seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripStatDuration => 'Duration';
+
+  @override
+  String get tripAboutTitle => 'About this trip';
+
+  @override
+  String tripMembersOf(int count, int capacity) {
+    return '$count of $capacity';
+  }
+
+  @override
+  String get tripRoleOrganizer => 'Organizer';
+
+  @override
+  String get tripRoleMember => 'Member';
+
+  @override
+  String get tripHostTag => 'Host';
+
+  @override
+  String get tripJoinTitle => 'Want to join?';
+
+  @override
+  String get tripJoinHint => 'Say hello to the organizer…';
+
+  @override
+  String get expensesAmountLabel => 'Amount';
+
+  @override
+  String get settlementsYouOweLabel => 'You owe';
+
+  @override
+  String get settlementsYouGetBackLabel => 'You get back';
+
+  @override
+  String get tripShare => 'Share trip';
+
+  @override
+  String get tripShareCopied => 'Trip details copied';
 }

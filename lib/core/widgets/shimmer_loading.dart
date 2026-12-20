@@ -102,7 +102,7 @@ class ShimmerBox extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: context.color.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(borderRadius ?? AppSize.radiusSm),
+        borderRadius: BorderRadius.circular(borderRadius ?? AppSize.radius),
       ),
     );
   }

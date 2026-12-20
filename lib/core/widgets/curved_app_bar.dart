@@ -52,8 +52,8 @@ class CurvedAppBar extends StatelessWidget {
           colors: [colors.primary, colors.primary.withValues(alpha: 0.85)],
         ),
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(24.r),
-          bottomRight: Radius.circular(24.r),
+          bottomLeft: Radius.circular(AppSize.radius),
+          bottomRight: Radius.circular(AppSize.radius),
         ),
         boxShadow: [
           BoxShadow(
@@ -134,13 +134,13 @@ class _AppBarIconButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(AppSize.radius),
         child: Container(
           width: 40.w,
           height: 40.h,
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
           child: Icon(icon, color: Colors.white, size: 20.sp),
         ),
@@ -156,11 +156,15 @@ class CurvedAppBarIconButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     this.tooltip,
+    this.iconColor,
   });
 
   final IconData icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final String? tooltip;
+
+  /// Icon color; white by default (e.g. a soft red for delete).
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -168,15 +172,21 @@ class CurvedAppBarIconButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(AppSize.radius),
         child: Container(
           width: 40.w,
           height: 40.h,
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
-          child: Icon(icon, color: Colors.white, size: 20.sp),
+          child: Icon(
+            icon,
+            color: (iconColor ?? Colors.white).withValues(
+              alpha: onPressed == null ? 0.4 : 1,
+            ),
+            size: 20.sp,
+          ),
         ),
       ),
     );

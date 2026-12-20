@@ -27,7 +27,7 @@ class SplashBlockingDialog extends StatelessWidget {
     return AlertDialog(
       backgroundColor: context.color.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSize.radiusLg),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       title: Text(
         title,

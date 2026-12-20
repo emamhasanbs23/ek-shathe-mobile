@@ -1,10 +1,11 @@
 import 'package:ek_shathe_mobile/core/theme/app_colors.dart';
+import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Trip status values for color coding.
-enum TripStatus { open, started, settling, completed }
+enum TripStatus { open, started, settling, completed, cancelled }
 
 /// Color-coded status badge for trip and other statuses.
 class StatusChip extends StatelessWidget {
@@ -45,6 +46,8 @@ class StatusChip extends StatelessWidget {
         return 'Settling';
       case TripStatus.completed:
         return 'Completed';
+      case TripStatus.cancelled:
+        return 'Cancelled';
     }
   }
 
@@ -58,6 +61,8 @@ class StatusChip extends StatelessWidget {
         return Icons.payments_outlined;
       case TripStatus.completed:
         return Icons.check_circle_outline;
+      case TripStatus.cancelled:
+        return Icons.cancel_outlined;
     }
   }
 
@@ -75,7 +80,7 @@ class StatusChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(compact ? 4.r : 8.r),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -104,6 +109,8 @@ class StatusChip extends StatelessWidget {
         return (colors.warningContainer, colors.onWarningContainer);
       case TripStatus.completed:
         return (colors.surfaceContainerHigh, colors.textSecondary);
+      case TripStatus.cancelled:
+        return (colors.errorContainer, colors.onErrorContainer);
     }
   }
 }
@@ -156,7 +163,7 @@ class BalanceChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(compact ? 4.r : 8.r),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Text(
         '$prefix$currencySymbol$formattedAmount',
@@ -195,7 +202,7 @@ class ColoredChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(compact ? 4.r : 8.r),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

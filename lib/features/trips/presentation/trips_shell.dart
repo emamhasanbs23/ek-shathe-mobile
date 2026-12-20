@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
-import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_bottom_nav_bar.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/riverpod/notification_providers.dart';
 import 'package:flutter/services.dart';
@@ -45,7 +45,11 @@ class TripsShell extends ConsumerWidget {
 
     return Scaffold(
       // Matches the pages so the area beside the raised button blends in.
-      backgroundColor: context.color.surface,
+      backgroundColor: context.pageBackground,
+      // Pages scroll behind the nav bar and the raised button. The Scaffold
+      // adds the nav's height to the pages' MediaQuery bottom padding, which
+      // they use to keep their last item clear of it.
+      extendBody: true,
       body: navigationShell,
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: navigationShell.currentIndex,
@@ -53,7 +57,7 @@ class TripsShell extends ConsumerWidget {
         // Create trip opens full screen above the shell, without the nav.
         onCenterPressed: () =>
             unawaited(context.push(AppRoutePaths.createTrip)),
-        centerIcon: Icons.add_rounded,
+        centerIcon: Icons.add_circle,
         centerTooltip: language.tripsCreateTitle,
         items: [
           AppNavItem(

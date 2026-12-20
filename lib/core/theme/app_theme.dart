@@ -90,7 +90,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
@@ -108,7 +108,7 @@ class AppTheme {
           minimumSize: Size.fromHeight(AppSize.buttonHeight),
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radiusMd),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
           textStyle: textStyles.labelLarge,
         ),
@@ -126,7 +126,7 @@ class AppTheme {
           minimumSize: Size.fromHeight(AppSize.buttonHeight),
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radiusMd),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
           textStyle: textStyles.labelLarge,
           elevation: 1,
@@ -143,7 +143,7 @@ class AppTheme {
           minimumSize: Size.fromHeight(AppSize.buttonHeight),
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radiusMd),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
           side: BorderSide(color: colors.outline),
           textStyle: textStyles.labelLarge,
@@ -160,7 +160,7 @@ class AppTheme {
           minimumSize: Size(48.w, 40.h),
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radiusMd),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
           textStyle: textStyles.labelLarge,
         ),
@@ -175,7 +175,7 @@ class AppTheme {
           disabledForegroundColor: colors.disabled.withValues(alpha: 0.38),
           minimumSize: Size(48.w, 48.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSize.radiusMd),
+            borderRadius: BorderRadius.circular(AppSize.radius),
           ),
         ),
       ),
@@ -189,7 +189,7 @@ class AppTheme {
         elevation: 3,
         highlightElevation: 1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
         extendedTextStyle: textStyles.labelLarge,
       ),
@@ -204,7 +204,7 @@ class AppTheme {
         height: 80.h,
         indicatorColor: colors.secondaryContainer,
         indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -240,7 +240,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 6,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
         titleTextStyle: textStyles.headlineSmall.copyWith(
           color: colors.onSurface,
@@ -258,7 +258,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppSize.radius)),
         ),
         dragHandleColor: colors.outlineVariant,
         dragHandleSize: Size(32.w, 4.h),
@@ -277,7 +277,7 @@ class AppTheme {
         ),
         actionTextColor: colors.inversePrimary,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSize.radius)),
         insetPadding: EdgeInsets.symmetric(
           horizontal: AppSize.spaceLg,
           vertical: AppSize.spaceMd,
@@ -298,7 +298,7 @@ class AppTheme {
         ),
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           side: BorderSide(color: colors.outlineVariant),
         ),
         side: BorderSide(color: colors.outlineVariant),
@@ -388,7 +388,7 @@ class AppTheme {
           colors.primary.withValues(alpha: 0.1),
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28.r),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
       ),
 
@@ -411,7 +411,7 @@ class AppTheme {
           vertical: AppSize.spaceSm,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
         ),
         titleTextStyle: textStyles.bodyLarge.copyWith(color: colors.onSurface),
         subtitleTextStyle: textStyles.bodyMedium.copyWith(
@@ -450,27 +450,27 @@ class AppTheme {
           vertical: AppSize.spaceMd,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide(color: colors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide(color: colors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide(color: colors.error, width: 2),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSize.radiusMd),
+          borderRadius: BorderRadius.circular(AppSize.radius),
           borderSide: BorderSide.none,
         ),
       ),

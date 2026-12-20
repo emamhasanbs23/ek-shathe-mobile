@@ -155,7 +155,7 @@ class ErrorBanner extends StatelessWidget {
       padding: EdgeInsets.all(AppSize.spaceMd),
       decoration: BoxDecoration(
         color: colors.errorContainer,
-        borderRadius: BorderRadius.circular(AppSize.radiusMd),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Row(
         children: [

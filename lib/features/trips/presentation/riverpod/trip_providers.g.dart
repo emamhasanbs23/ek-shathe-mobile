@@ -91,6 +91,122 @@ final class TripRepositoryProvider
 
 String _$tripRepositoryHash() => r'b74c2e1870fdfa846360a57758912ccb912d9cef';
 
+/// Current Discover search criteria. [discoverTripsProvider] reacts to it.
+
+@ProviderFor(DiscoverFilter)
+final discoverFilterProvider = DiscoverFilterProvider._();
+
+/// Current Discover search criteria. [discoverTripsProvider] reacts to it.
+final class DiscoverFilterProvider
+    extends $NotifierProvider<DiscoverFilter, TripFilter> {
+  /// Current Discover search criteria. [discoverTripsProvider] reacts to it.
+  DiscoverFilterProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'discoverFilterProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$discoverFilterHash();
+
+  @$internal
+  @override
+  DiscoverFilter create() => DiscoverFilter();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TripFilter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TripFilter>(value),
+    );
+  }
+}
+
+String _$discoverFilterHash() => r'573e549a7dcb14358d3d755dda72192f287da50c';
+
+/// Current Discover search criteria. [discoverTripsProvider] reacts to it.
+
+abstract class _$DiscoverFilter extends $Notifier<TripFilter> {
+  TripFilter build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<TripFilter, TripFilter>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<TripFilter, TripFilter>,
+              TripFilter,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Current My Trips keyword. [myTripsProvider] reacts to it.
+
+@ProviderFor(MyTripsQuery)
+final myTripsQueryProvider = MyTripsQueryProvider._();
+
+/// Current My Trips keyword. [myTripsProvider] reacts to it.
+final class MyTripsQueryProvider
+    extends $NotifierProvider<MyTripsQuery, String> {
+  /// Current My Trips keyword. [myTripsProvider] reacts to it.
+  MyTripsQueryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'myTripsQueryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$myTripsQueryHash();
+
+  @$internal
+  @override
+  MyTripsQuery create() => MyTripsQuery();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
+}
+
+String _$myTripsQueryHash() => r'578fedb989c2cba9ca52b97c485e5bc5611b06fd';
+
+/// Current My Trips keyword. [myTripsProvider] reacts to it.
+
+abstract class _$MyTripsQuery extends $Notifier<String> {
+  String build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<String, String>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String, String>,
+              String,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(discoverTrips)
 final discoverTripsProvider = DiscoverTripsProvider._();
 
@@ -128,7 +244,7 @@ final class DiscoverTripsProvider
   }
 }
 
-String _$discoverTripsHash() => r'd6c3d4c5a8c2303c7c0dc566b1b7012be47daa65';
+String _$discoverTripsHash() => r'f4d885a06ca79635ed9e8ed96b575af941cc88ea';
 
 @ProviderFor(myTrips)
 final myTripsProvider = MyTripsProvider._();
@@ -167,7 +283,7 @@ final class MyTripsProvider
   }
 }
 
-String _$myTripsHash() => r'fe8fc2194727d01ffb92730096f2aaa8cdefe773';
+String _$myTripsHash() => r'e3fa49037e6ec0df182d62f598367086ec2d6719';
 
 @ProviderFor(tripDetail)
 final tripDetailProvider = TripDetailFamily._();

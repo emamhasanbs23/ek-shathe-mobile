@@ -25,6 +25,7 @@ _TripDto _$TripDtoFromJson(Map<String, dynamic> json) => _TripDto(
   updatedAt: json['updatedAt'] == null
       ? null
       : DateTime.parse(json['updatedAt'] as String),
+  joinRequestStatus: json['joinRequestStatus'] as String?,
 );
 
 Map<String, dynamic> _$TripDtoToJson(_TripDto instance) => <String, dynamic>{
@@ -42,4 +43,5 @@ Map<String, dynamic> _$TripDtoToJson(_TripDto instance) => <String, dynamic>{
   'seatsLeft': instance.seatsLeft,
   'createdAt': instance.createdAt?.toIso8601String(),
   'updatedAt': instance.updatedAt?.toIso8601String(),
+  'joinRequestStatus': instance.joinRequestStatus,
 };

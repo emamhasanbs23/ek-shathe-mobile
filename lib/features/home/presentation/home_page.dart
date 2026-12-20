@@ -6,6 +6,7 @@ import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/logout_confirm_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +25,9 @@ class HomePage extends ConsumerWidget {
         CurvedAppBarIconButton(
           tooltip: context.language.logoutAction,
           onPressed: () async {
+            if (!await showLogoutConfirmDialog(context) || !context.mounted) {
+              return;
+            }
             await ref.read(logoutControllerProvider)();
             if (context.mounted) context.go(AppRoutePaths.login);
           },

@@ -1,6 +1,7 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
@@ -12,6 +13,7 @@ import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense
 import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/user_display_name.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/detail_kit.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -44,29 +46,7 @@ class _ExpenseDetailPageState extends ConsumerState<ExpenseDetailPage> {
     final language = context.language;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: Icon(
-          Icons.delete_outline_rounded,
-          color: dialogContext.color.error,
-          size: 32.sp,
-        ),
-        title: Text(language.expensesDeleteTitle),
-        content: Text(language.expensesDeleteMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(language.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: dialogContext.color.error,
-              foregroundColor: dialogContext.color.onError,
-            ),
-            child: Text(language.expensesDeleteConfirm),
-          ),
-        ],
-      ),
+      builder: (_) => const _DeleteExpenseDialog(),
     );
     if (confirmed != true || !mounted) return;
 
@@ -103,220 +83,157 @@ class _ExpenseDetailPageState extends ConsumerState<ExpenseDetailPage> {
         (userId == expense.createdBy || userId == organizerId);
     final language = context.language;
     final colors = context.color;
+    final created = expense?.createdAt?.toLocal();
 
-    return CurvedAppBarScaffold(
-      title: language.expensesDetailTitle,
-      showBackButton: true,
-      actions: [
-        if (canMutate)
-          CurvedAppBarIconButton(
-            icon: Icons.delete_outline_rounded,
-            onPressed: busy ? () {} : _delete,
+    return DetailPage(
+      eyebrow: created == null
+          ? null
+          : '${DateFormat.yMMMd().format(created)} · '
+                '${DateFormat.jm().format(created)}',
+      barTitle: language.expensesDetailTitle,
+      title: expense?.title ?? language.expensesDetailTitle,
+      action: canMutate
+          ? CurvedAppBarIconButton(
+              icon: Icons.delete_outline_rounded,
+              iconColor: const Color(0xFFFF8A80),
+              tooltip: language.expensesDeleteConfirm,
+              onPressed: busy ? null : _delete,
+            )
+          : null,
+      onRefresh: () async {
+        ref.invalidate(expenseDetailProvider(widget.tripId, widget.expenseId));
+      },
+      children: expenseAsync.when(
+        loading: () => [
+          Padding(
+            padding: EdgeInsets.only(top: AppSize.space3xl),
+            child: const Center(child: CircularProgressIndicator()),
           ),
-      ],
-      body: expenseAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) =>
-            Center(child: Text(error is Failure ? error.message : '$error')),
-        data: (expense) {
-          return RefreshIndicator(
-            onRefresh: () async {
-              ref.invalidate(
-                expenseDetailProvider(widget.tripId, widget.expenseId),
-              );
-            },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(
-                AppSize.spaceLg,
-                AppSize.spaceLg,
-                AppSize.spaceLg,
-                AppSize.space3xl,
-              ),
-              children: [
-                _ExpenseHero(
-                  expense: expense,
-                  payer: infoForUser(expense.paidBy, memberInfo),
-                ),
-                if (locked) ...[
-                  SizedBox(height: AppSize.spaceMd),
-                  _InfoBanner(
-                    icon: Icons.lock_rounded,
-                    message: language.expensesLedgerLocked,
-                    background: colors.infoContainer,
-                    foreground: colors.onInfoContainer,
-                  ),
-                ],
-                SizedBox(height: AppSize.space2xl),
-                _SectionHeader(
-                  title: language.expensesSharesTitle,
-                  subtitle: language.expensesSplitBetween(
-                    expense.participants.length,
-                  ),
-                ),
-                SizedBox(height: AppSize.spaceMd),
-                _Card(
-                  child: Column(
-                    children: [
-                      for (final (i, p) in expense.participants.indexed) ...[
-                        if (i > 0)
-                          Divider(
-                            height: AppSize.space2xl,
-                            color: colors.outlineVariant.withValues(alpha: 0.5),
-                          ),
-                        _ShareRow(
-                          info: infoForUser(p.userId, memberInfo),
-                          isPayer: p.userId == expense.paidBy,
-                          isMe: p.userId == userId,
-                          share: p.shareAmount,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
+        ],
+        error: (error, _) => [
+          DetailBanner(
+            icon: Icons.error_outline_rounded,
+            message: error is Failure
+                ? error.message
+                : language.errorUnexpected,
+            color: colors.error,
+          ),
+        ],
+        data: (expense) => [
+          _AmountCard(
+            expense: expense,
+            payer: infoForUser(expense.paidBy, memberInfo),
+          ),
+          if (locked) ...[
+            SizedBox(height: AppSize.spaceMd),
+            DetailBanner(
+              icon: Icons.lock_rounded,
+              message: language.expensesLedgerLocked,
+              color: colors.textSecondary,
             ),
-          );
-        },
+          ],
+          DetailSectionLabel(
+            language.expensesSplitBetween(expense.participants.length),
+          ),
+          GroupCard(
+            dividerIndent: AppSize.spaceLg + 36.r + AppSize.spaceMd,
+            children: [
+              for (final p in expense.participants)
+                _ShareRow(
+                  info: infoForUser(p.userId, memberInfo),
+                  isPayer: p.userId == expense.paidBy,
+                  isMe: p.userId == userId,
+                  share: p.shareAmount,
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Hero
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _ExpenseHero extends StatelessWidget {
-  const _ExpenseHero({required this.expense, required this.payer});
+class _AmountCard extends StatelessWidget {
+  const _AmountCard({required this.expense, required this.payer});
 
   final ExpenseDto expense;
   final MemberDisplayInfo payer;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.color;
-    final textStyles = context.textStyle;
-    final language = context.language;
     final visual = expenseVisualFor(expense);
-    final created = expense.createdAt;
 
-    return Container(
-      padding: EdgeInsets.all(AppSize.space2xl),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSize.radiusXl),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.primary,
-            Color.lerp(colors.primary, colors.tertiary, 0.55)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withValues(alpha: 0.28),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
+    return NavyCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                width: 52.sp,
-                height: 52.sp,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppSize.radiusLg),
-                ),
-                child: Icon(visual.icon, color: visual.color, size: 26.sp),
+              TintedIcon(
+                icon: visual.icon,
+                color: visual.color,
+                size: 48.r,
+                background: Colors.white,
               ),
               SizedBox(width: AppSize.spaceMd),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      expense.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: textStyles.titleLarge.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (created != null)
-                      Text(
-                        DateFormat.yMMMd().add_jm().format(created.toLocal()),
-                        style: textStyles.labelMedium.copyWith(
-                          color: Colors.white.withValues(alpha: 0.75),
-                        ),
-                      ),
+                    NavyLabel(context.language.expensesAmountLabel),
+                    NavyAmount(poishaToBdtDisplay(expense.amount)),
                   ],
                 ),
               ),
             ],
           ),
-          SizedBox(height: AppSize.space2xl),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              poishaToBdtDisplay(expense.amount),
-              style: textStyles.displaySmall.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-              ),
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: AppSize.spaceMd),
+            child: Divider(
+              height: 1,
+              thickness: 1,
+              color: Colors.white.withValues(alpha: 0.14),
             ),
           ),
-          SizedBox(height: AppSize.spaceLg),
-          Container(
-            padding: EdgeInsets.fromLTRB(
-              AppSize.spaceXs,
-              AppSize.spaceXs,
-              AppSize.spaceMd,
-              AppSize.spaceXs,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                MemberAvatar(
-                  name: payer.name,
-                  imageUrl: payer.avatarUrl,
-                  size: 28,
-                ),
-                SizedBox(width: AppSize.spaceSm),
-                Flexible(
-                  child: Text(
-                    language.expensesPaidBy(payer.name),
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyles.labelLarge.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
+          Row(
+            children: [
+              MemberAvatar(
+                name: payer.name,
+                imageUrl: payer.avatarUrl,
+                size: 32,
+              ),
+              SizedBox(width: AppSize.spaceSm),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${context.language.expensesPaidByLabel} ',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.75),
+                        ),
+                      ),
+                      TextSpan(
+                        text: payer.name,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textStyle.bodyMedium,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Shares
-// ─────────────────────────────────────────────────────────────────────────────
 
 class _ShareRow extends StatelessWidget {
   const _ShareRow({
@@ -337,176 +254,161 @@ class _ShareRow extends StatelessWidget {
     final textStyles = context.textStyle;
     final language = context.language;
 
-    Widget tag(String text, Color bg, Color fg) => Container(
-      margin: EdgeInsets.only(left: AppSize.spaceXs),
+    return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: AppSize.spaceSm,
-        vertical: AppSize.spaceXxs,
+        horizontal: AppSize.spaceLg,
+        vertical: AppSize.spaceMd,
       ),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Text(
-        text,
-        style: textStyles.labelSmall.copyWith(
-          color: fg,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-
-    return Row(
-      children: [
-        MemberAvatar(name: info.name, imageUrl: info.avatarUrl, size: 40),
-        SizedBox(width: AppSize.spaceMd),
-        Expanded(
-          child: Row(
-            children: [
-              Flexible(
-                child: Text(
-                  info.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textStyles.titleSmall.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colors.textPrimary,
+      child: Row(
+        children: [
+          MemberAvatar(name: info.name, imageUrl: info.avatarUrl, size: 36),
+          SizedBox(width: AppSize.spaceMd),
+          Expanded(
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    info.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.titleSmall.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: colors.textPrimary,
+                    ),
                   ),
                 ),
-              ),
-              if (isMe)
-                tag(
-                  language.settlementsYouTag,
-                  colors.primaryContainer,
-                  colors.onPrimaryContainer,
-                ),
-              if (isPayer)
-                tag(
-                  language.expensesPayerTag,
-                  colors.successContainer,
-                  colors.onSuccessContainer,
-                ),
-            ],
+                if (isMe) ...[
+                  SizedBox(width: AppSize.spaceXs),
+                  Flexible(
+                    child: DetailPill(
+                      label: language.settlementsYouTag,
+                      color: context.brandAccent,
+                    ),
+                  ),
+                ],
+                if (isPayer) ...[
+                  SizedBox(width: AppSize.spaceXs),
+                  Flexible(
+                    child: DetailPill(
+                      label: language.expensesPayerTag,
+                      color: colors.success,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
-        ),
-        SizedBox(width: AppSize.spaceSm),
-        Text(
-          poishaToBdtDisplay(share),
-          style: textStyles.titleSmall.copyWith(
-            fontWeight: FontWeight.w700,
-            color: colors.textPrimary,
+          SizedBox(width: AppSize.spaceSm),
+          Text(
+            poishaToBdtDisplay(share),
+            style: textStyles.titleSmall.copyWith(
+              fontWeight: FontWeight.w700,
+              color: colors.textPrimary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Shared bits
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, this.subtitle});
-
-  final String title;
-  final String? subtitle;
+class _DeleteExpenseDialog extends StatelessWidget {
+  const _DeleteExpenseDialog();
 
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: textStyles.titleMedium.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colors.textPrimary,
-                ),
-              ),
-              if (subtitle != null)
-                Text(
-                  subtitle!,
-                  style: textStyles.labelMedium.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-            ],
-          ),
+    final language = context.language;
+
+    return Dialog(
+      backgroundColor: colors.surface,
+      surfaceTintColor: Colors.transparent,
+      insetPadding: EdgeInsets.symmetric(horizontal: AppSize.space2xl),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSize.radius),
+      ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          AppSize.space2xl,
+          AppSize.space2xl,
+          AppSize.space2xl,
+          AppSize.spaceLg,
         ),
-      ],
-    );
-  }
-}
-
-class _Card extends StatelessWidget {
-  const _Card({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.color;
-    return Container(
-      padding: EdgeInsets.all(AppSize.spaceLg),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AppSize.radiusXl),
-        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.6)),
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow.withValues(alpha: 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: child,
-    );
-  }
-}
-
-class _InfoBanner extends StatelessWidget {
-  const _InfoBanner({
-    required this.icon,
-    required this.message,
-    required this.background,
-    required this.foreground,
-  });
-
-  final IconData icon;
-  final String message;
-  final Color background;
-  final Color foreground;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(AppSize.spaceMd),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(AppSize.radiusLg),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18.sp, color: foreground),
-          SizedBox(width: AppSize.spaceSm),
-          Expanded(
-            child: Text(
-              message,
-              style: context.textStyle.bodySmall.copyWith(
-                color: foreground,
-                height: 1.4,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64.sp,
+              height: 64.sp,
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.delete_outline_rounded,
+                size: 32.sp,
+                color: colors.error,
               ),
             ),
-          ),
-        ],
+            SizedBox(height: AppSize.spaceLg),
+            Text(
+              language.expensesDeleteTitle,
+              textAlign: TextAlign.center,
+              style: textStyles.titleLarge.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.textPrimary,
+              ),
+            ),
+            SizedBox(height: AppSize.spaceSm),
+            Text(
+              language.expensesDeleteMessage,
+              textAlign: TextAlign.center,
+              style: textStyles.bodyMedium.copyWith(
+                color: colors.textSecondary,
+                height: 1.45,
+              ),
+            ),
+            SizedBox(height: AppSize.space2xl),
+            SizedBox(
+              width: double.infinity,
+              height: AppSize.buttonHeight,
+              child: FilledButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.error,
+                  foregroundColor: colors.onError,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSize.radius),
+                  ),
+                ),
+                child: Text(
+                  language.expensesDeleteConfirm,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+            SizedBox(height: AppSize.spaceSm),
+            SizedBox(
+              width: double.infinity,
+              height: AppSize.buttonHeight,
+              child: OutlinedButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.textPrimary,
+                  side: BorderSide(color: colors.outlineVariant),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSize.radius),
+                  ),
+                ),
+                child: Text(
+                  language.commonCancel,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -19,10 +19,18 @@ abstract class TripApi {
   });
 
   @GET(TripEndpoints.mine)
-  Future<TripListResponse> listMine({CancelToken? cancelToken});
+  Future<TripListResponse> listMine({
+    @Query('q') String? q,
+    CancelToken? cancelToken,
+  });
 
   @GET(TripEndpoints.discover)
-  Future<TripListResponse> discover({CancelToken? cancelToken});
+  Future<TripListResponse> discover({
+    @Query('q') String? q,
+    @Query('from') String? from,
+    @Query('to') String? to,
+    CancelToken? cancelToken,
+  });
 
   @GET('/api/v1/trips/{tripId}')
   Future<TripResponse> getTrip(

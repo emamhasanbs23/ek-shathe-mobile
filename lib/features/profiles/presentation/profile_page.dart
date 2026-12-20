@@ -1,15 +1,21 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
+import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
-import 'package:ek_shathe_mobile/core/widgets/curved_app_bar.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/widgets/logout_confirm_dialog.dart';
 import 'package:ek_shathe_mobile/features/profiles/data/models/profile_dto.dart';
 import 'package:ek_shathe_mobile/features/profiles/presentation/riverpod/profile_providers.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_page_header.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
@@ -99,78 +105,102 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     );
   }
 
+  Future<void> _logout() async {
+    if (!await showLogoutConfirmDialog(context) || !mounted) return;
+    await ref.read(logoutControllerProvider)();
+    if (mounted) context.go(AppRoutePaths.login);
+  }
+
   @override
   Widget build(BuildContext context) {
     final profileAsync = _isOwn
         ? ref.watch(myProfileProvider)
         : ref.watch(userProfileProvider(widget.userId!));
     final actionBusy = ref.watch(profileActionControllerProvider).isLoading;
-
-    final title = _isOwn
-        ? context.language.profileMyTitle
-        : context.language.profileTitle;
-
     final profile = profileAsync.value;
+
+    final Widget body;
     if (profile != null) {
-      // Cover photo runs under the status bar, so use light status icons.
-      return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
-        child: Scaffold(
-          backgroundColor: context.color.surface,
-          body: _ProfileBody(
-            profile: profile,
-            isOwn: _isOwn,
-            editingName: _editingName,
-            nameController: _nameController,
-            actionBusy: actionBusy,
-            onEditName: () {
-              _nameController.text = profile.name;
-              setState(() => _editingName = true);
-            },
-            onCancelEdit: () => setState(() => _editingName = false),
-            onSaveName: _saveName,
-            onChangePhoto: _pickAndUploadAvatar,
-          ),
-        ),
+      body = _ProfileBody(
+        profile: profile,
+        isOwn: _isOwn,
+        editingName: _editingName,
+        nameController: _nameController,
+        actionBusy: actionBusy,
+        onEditName: () {
+          _nameController.text = profile.name;
+          setState(() => _editingName = true);
+        },
+        onCancelEdit: () => setState(() => _editingName = false),
+        onSaveName: _saveName,
+        onChangePhoto: _pickAndUploadAvatar,
+        onLogout: _logout,
       );
+    } else if (profileAsync.hasError) {
+      final error = profileAsync.error;
+      body = _ProfileMessage(
+        message: error is Failure
+            ? error.toMessage(context)
+            : context.language.errorUnexpected,
+        onRetry: () {
+          if (_isOwn) {
+            ref.invalidate(myProfileProvider);
+          } else {
+            ref.invalidate(userProfileProvider(widget.userId!));
+          }
+        },
+      );
+    } else {
+      body = const Center(child: CircularProgressIndicator());
     }
 
-    return CurvedAppBarScaffold(
-      title: title,
-      // Own profile is a bottom-nav tab; there is nothing to go back to.
-      showBackButton: !_isOwn,
-      body: profileAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // Light status icons over the dark photo cover.
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(backgroundColor: context.pageBackground, body: body),
+    );
+  }
+}
+
+class _ProfileMessage extends StatelessWidget {
+  const _ProfileMessage({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final canPop = Navigator.of(context).canPop();
+    return Stack(
+      children: [
+        Center(
           child: Padding(
             padding: AppSize.pagePadding,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  error is Failure
-                      ? error.toMessage(context)
-                      : context.language.errorUnexpected,
-                  textAlign: TextAlign.center,
-                ),
+                Text(message, textAlign: TextAlign.center),
                 SizedBox(height: AppSize.spaceMd),
                 ElevatedButton(
-                  onPressed: () {
-                    if (_isOwn) {
-                      ref.invalidate(myProfileProvider);
-                    } else {
-                      ref.invalidate(userProfileProvider(widget.userId!));
-                    }
-                  },
+                  onPressed: onRetry,
                   child: Text(context.language.tripsRetry),
                 ),
               ],
             ),
           ),
         ),
-        // Handled above; only reached for a null payload.
-        data: (_) => const SizedBox.shrink(),
-      ),
+        if (canPop)
+          Positioned(
+            top: MediaQuery.paddingOf(context).top + AppSize.spaceMd,
+            left: tripPageGutter,
+            child: SquareIconButton(
+              icon: Icons.arrow_back_ios_new_rounded,
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              size: 40.r,
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -186,6 +216,7 @@ class _ProfileBody extends StatelessWidget {
     required this.onCancelEdit,
     required this.onSaveName,
     required this.onChangePhoto,
+    required this.onLogout,
   });
 
   final ProfileDto profile;
@@ -197,11 +228,20 @@ class _ProfileBody extends StatelessWidget {
   final VoidCallback onCancelEdit;
   final VoidCallback onSaveName;
   final VoidCallback onChangePhoto;
+  final VoidCallback onLogout;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
+    final language = context.language;
+    final locale = Localizations.localeOf(context).toString();
+    final divider = Divider(
+      height: 1,
+      thickness: 1,
+      indent: 64.w,
+      color: colors.outlineVariant.withValues(alpha: 0.35),
+    );
 
     return ListView(
       padding: EdgeInsets.zero,
@@ -214,17 +254,19 @@ class _ProfileBody extends StatelessWidget {
         ),
         SizedBox(height: AppSize.spaceMd),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSize.spaceLg),
+          padding: EdgeInsets.symmetric(horizontal: tripPageGutter),
           child: Column(
             children: [
               Text(
                 profile.name,
                 textAlign: TextAlign.center,
-                style: textStyles.headingSmall.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: textStyles.titleLarge.copyWith(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
+                  color: context.brandAccent,
                 ),
               ),
-              SizedBox(height: AppSize.spaceXs),
+              SizedBox(height: AppSize.spaceXxs),
               Text(
                 profile.email,
                 textAlign: TextAlign.center,
@@ -235,32 +277,21 @@ class _ProfileBody extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: AppSize.spaceXl),
-        // Profile details card
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: AppSize.pagePadding.left),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(16.r),
-            boxShadow: [
-              BoxShadow(
-                color: colors.textPrimary.withValues(alpha: 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
+        SizedBox(height: AppSize.spaceSm),
+        _SectionLabel(language.profileAccountSection),
+        _RaisedCard(
           child: Column(
             children: [
-              if (isOwn && editingName) ...[
+              if (isOwn && editingName)
                 Padding(
                   padding: EdgeInsets.all(AppSize.spaceMd),
                   child: Column(
                     children: [
                       TextField(
                         controller: nameController,
+                        autofocus: true,
                         decoration: InputDecoration(
-                          labelText: context.language.profileNameLabel,
+                          labelText: language.profileNameLabel,
                           prefixIcon: const Icon(Icons.person_outline),
                         ),
                         textInputAction: TextInputAction.done,
@@ -272,81 +303,119 @@ class _ProfileBody extends StatelessWidget {
                           Expanded(
                             child: OutlinedButton(
                               onPressed: actionBusy ? null : onCancelEdit,
-                              child: Text(context.language.profileCancel),
+                              child: Text(language.profileCancel),
                             ),
                           ),
                           SizedBox(width: AppSize.spaceSm),
                           Expanded(
                             child: ElevatedButton(
                               onPressed: actionBusy ? null : onSaveName,
-                              child: Text(context.language.profileSave),
+                              child: actionBusy
+                                  ? SizedBox.square(
+                                      dimension: 18.r,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : Text(language.profileSave),
                             ),
                           ),
                         ],
                       ),
                     ],
                   ),
-                ),
-              ] else ...[
-                _ProfileInfoTile(
-                  icon: Icons.person_outline,
-                  label: context.language.profileNameLabel,
+                )
+              else
+                _InfoRow(
+                  icon: Icons.person_outline_rounded,
+                  label: language.profileNameLabel,
                   value: profile.name,
                   trailing: isOwn
-                      ? IconButton(
-                          tooltip: context.language.profileEditName,
+                      ? TextButton(
                           onPressed: actionBusy ? null : onEditName,
-                          icon: Icon(
-                            Icons.edit_outlined,
-                            color: colors.primary,
-                            size: 20.sp,
+                          style: TextButton.styleFrom(
+                            foregroundColor: context.brandAccent,
+                            minimumSize: Size(48.w, 40.h),
+                            textStyle: textStyles.labelLarge.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
+                          child: Text(language.profileEdit),
                         )
                       : null,
                 ),
-              ],
-              Divider(height: 1, indent: 56.sp),
-              _ProfileInfoTile(
-                icon: Icons.email_outlined,
-                label: context.language.profileEmailLabel,
+              divider,
+              _InfoRow(
+                icon: Icons.mail_outline_rounded,
+                label: isOwn
+                    ? language.profileEmailVisibleLabel
+                    : language.profileEmailLabel,
                 value: profile.email,
+                trailing: isOwn
+                    ? Padding(
+                        padding: EdgeInsets.only(right: 12.w),
+                        child: Icon(
+                          Icons.lock_outline_rounded,
+                          size: 18.sp,
+                          color: colors.textTertiary,
+                        ),
+                      )
+                    : null,
               ),
               if (profile.createdAt != null) ...[
-                Divider(height: 1, indent: 56.sp),
-                _ProfileInfoTile(
+                divider,
+                _InfoRow(
                   icon: Icons.calendar_today_outlined,
-                  label: context.language.profileMemberSinceLabel,
-                  value: MaterialLocalizations.of(
-                    context,
-                  ).formatFullDate(profile.createdAt!.toLocal()),
+                  label: language.profileMemberSinceLabel,
+                  value: DateFormat.yMMMd(
+                    locale,
+                  ).format(profile.createdAt!.toLocal()),
                 ),
               ],
             ],
           ),
         ),
-        if (actionBusy) ...[
-          SizedBox(height: AppSize.spaceLg),
-          const Center(child: CircularProgressIndicator()),
+        if (isOwn) ...[
+          SizedBox(height: AppSize.spaceMd),
+          _RaisedCard(
+            child: InkWell(
+              onTap: onLogout,
+              child: Padding(
+                padding: EdgeInsets.all(AppSize.spaceMd),
+                child: Row(
+                  children: [
+                    _IconTile(
+                      icon: Icons.logout_rounded,
+                      fg: colors.error,
+                      bg: colors.error.withValues(
+                        alpha: context.isDarkMode ? 0.2 : 0.1,
+                      ),
+                    ),
+                    SizedBox(width: AppSize.spaceMd),
+                    Text(
+                      language.profileLogOut,
+                      style: textStyles.bodyLarge.copyWith(
+                        color: colors.error,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
-        SizedBox(height: AppSize.spaceMd),
-        Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSize.pagePadding.left + AppSize.spaceSm,
-          ),
-          child: Text(
-            context.language.profileEmailReadOnlyHint,
-            style: textStyles.bodySmall.copyWith(color: colors.textSecondary),
-            textAlign: TextAlign.center,
-          ),
+        // Includes the bottom nav's height on the Profile tab (extendBody).
+        SizedBox(
+          height: MediaQuery.paddingOf(context).bottom + AppSize.spaceLg,
         ),
-        SizedBox(height: AppSize.spaceLg),
       ],
     );
   }
 }
 
-/// Facebook-style header: a cover photo, a sheet that curves up over it,
-/// and a large avatar overlapping both.
+/// Cover block with rounded bottom corners and a large avatar overlapping
+/// its lower edge.
 class _ProfileCoverHeader extends StatelessWidget {
   const _ProfileCoverHeader({
     required this.profile,
@@ -360,101 +429,75 @@ class _ProfileCoverHeader extends StatelessWidget {
   final bool actionBusy;
   final VoidCallback onChangePhoto;
 
-  static const _coverImageUrl =
-      'https://miro.medium.com/v2/1*bZ-wbouQDCxKoLKRkGLcBQ.jpeg';
-
   /// Logical size passed to MemberAvatar (it applies `.sp` itself).
-  static const double _avatarSize = 132;
+  static const double _avatarSize = 100;
+
+  static const _coverImageUrl =
+      'https://static.vecteezy.com/system/resources/thumbnails/022/408/364/small/generative-ai-illustration-of-interdimensional-traveler-admiring-orange-sunset-photo.jpg';
 
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
-    final topPadding = MediaQuery.of(context).padding.top;
-    final coverHeight = 190.h + topPadding;
-    final ring = 5.r;
+    final topPadding = MediaQuery.paddingOf(context).top;
+    final coverHeight = 130.h + topPadding;
+    final ring = 4.r;
     final avatarDiameter = _avatarSize.sp + ring * 2;
-    // Most of the avatar sits on the cover; the bottom ~30% dips into the
-    // sheet, like the Facebook profile header.
-    final avatarTop = coverHeight - avatarDiameter * 0.7;
-    final sheetTop = coverHeight - 24.r;
-    final totalHeight = avatarTop + avatarDiameter;
+    // The avatar's upper half sits on the cover.
+    final avatarTop = coverHeight - avatarDiameter * 0.5;
     final canPop = Navigator.of(context).canPop();
+    // Soft sage cover, as in the design; muted in dark mode.
+    const sage = Color(0xFFCFDACB);
+    final coverColor = context.isDarkMode
+        ? Color.lerp(sage, colors.surfaceContainerHighest, 0.8)!
+        : sage;
 
     return SizedBox(
-      height: totalHeight,
+      height: avatarTop + avatarDiameter,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Cover photo
           Positioned(
             top: 0,
             left: 0,
             right: 0,
             height: coverHeight,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.network(
-                  _coverImageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [colors.primary, colors.primaryContainer],
-                      ),
-                    ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(AppSize.radius),
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ColoredBox(color: coverColor),
+                  Image.network(
+                    _coverImageUrl,
+                    fit: BoxFit.cover,
+                    // Fade in over the sage fallback; keep it on error.
+                    frameBuilder: (context, child, frame, sync) =>
+                        AnimatedOpacity(
+                          opacity: sync || frame != null ? 1 : 0,
+                          duration: const Duration(milliseconds: 250),
+                          child: child,
+                        ),
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
-                ),
-                // Keep the status bar and back button readable.
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0.45),
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.15),
-                      ],
-                      stops: const [0.0, 0.45, 1.0],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // Sheet curving up over the bottom of the cover
-          Positioned(
-            top: sheetTop,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+                  // Black overlay so the status bar and back button read.
+                  ColoredBox(color: Colors.black.withValues(alpha: 0.45)),
+                ],
               ),
             ),
           ),
-
-          // Back button
           if (canPop)
             Positioned(
-              top: topPadding + 8.h,
-              left: 12.w,
-              child: _CircleIconButton(
-                icon: Icons.arrow_back,
+              top: topPadding + AppSize.spaceMd,
+              left: tripPageGutter,
+              child: SquareIconButton(
+                icon: Icons.arrow_back_ios_new_rounded,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onTap: () => Navigator.of(context).maybePop(),
-                background: Colors.black.withValues(alpha: 0.35),
-                foreground: Colors.white,
+                size: 40.r,
+                onPressed: () => Navigator.of(context).maybePop(),
               ),
             ),
-
-          // Avatar with ring and camera badge
           Positioned(
             top: avatarTop,
             left: 0,
@@ -466,13 +509,13 @@ class _ProfileCoverHeader extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(ring),
                     decoration: BoxDecoration(
-                      color: colors.surface,
+                      color: context.pageBackground,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.18),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
+                          color: Colors.black.withValues(alpha: 0.12),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
                         ),
                       ],
                     ),
@@ -484,16 +527,11 @@ class _ProfileCoverHeader extends StatelessWidget {
                   ),
                   if (isOwn)
                     Positioned(
-                      right: 4.r,
-                      bottom: 6.r,
-                      child: _CircleIconButton(
-                        icon: Icons.photo_camera,
-                        tooltip: context.language.profileChangePhoto,
+                      right: 0,
+                      bottom: 2.r,
+                      child: _CameraButton(
+                        busy: actionBusy,
                         onTap: actionBusy ? null : onChangePhoto,
-                        background: colors.surfaceContainerHighest,
-                        foreground: colors.textPrimary,
-                        borderColor: colors.surface,
-                        loading: actionBusy,
                       ),
                     ),
                 ],
@@ -506,63 +544,136 @@ class _ProfileCoverHeader extends StatelessWidget {
   }
 }
 
-class _CircleIconButton extends StatelessWidget {
-  const _CircleIconButton({
-    required this.icon,
-    required this.onTap,
-    required this.background,
-    required this.foreground,
-    this.tooltip,
-    this.borderColor,
-    this.loading = false,
-  });
+class _CameraButton extends StatelessWidget {
+  const _CameraButton({required this.busy, required this.onTap});
 
-  final IconData icon;
+  final bool busy;
   final VoidCallback? onTap;
-  final Color background;
-  final Color foreground;
-  final String? tooltip;
-  final Color? borderColor;
-  final bool loading;
 
   @override
   Widget build(BuildContext context) {
-    final size = 38.r;
-    final button = Material(
-      color: background,
-      shape: CircleBorder(
-        side: borderColor == null
-            ? BorderSide.none
-            : BorderSide(color: borderColor!, width: 3.r),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: Center(
-            child: loading
-                ? SizedBox(
-                    width: 16.r,
-                    height: 16.r,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: foreground,
-                    ),
-                  )
-                : Icon(icon, color: foreground, size: 20.r),
+    final size = 30.r;
+    final fg = context.onBrandAccent;
+
+    return Tooltip(
+      message: context.language.profileChangePhoto,
+      child: Material(
+        color: context.brandAccent,
+        shape: CircleBorder(
+          side: BorderSide(color: context.pageBackground, width: 2.r),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(
+              child: busy
+                  ? SizedBox.square(
+                      dimension: 14.r,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: fg,
+                      ),
+                    )
+                  : Icon(Icons.photo_camera_outlined, color: fg, size: 15.r),
+            ),
           ),
         ),
       ),
     );
-    return tooltip == null ? button : Tooltip(message: tooltip, child: button);
   }
 }
 
-/// A styled info tile for the profile card.
-class _ProfileInfoTile extends StatelessWidget {
-  const _ProfileInfoTile({
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        tripPageGutter,
+        AppSize.spaceSm,
+        tripPageGutter,
+        AppSize.spaceSm,
+      ),
+      child: Text(
+        label.toUpperCase(),
+        style: context.textStyle.labelMedium.copyWith(
+          color: context.color.textSecondary,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.8,
+        ),
+      ),
+    );
+  }
+}
+
+class _RaisedCard extends StatelessWidget {
+  const _RaisedCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(AppSize.radius);
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: tripPageGutter),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: context.color.shadow.withValues(
+                alpha: context.isDarkMode ? 0.3 : 0.05,
+              ),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Material(
+          color: context.raisedSurface,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(
+              color: context.color.outlineVariant.withValues(alpha: 0.4),
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _IconTile extends StatelessWidget {
+  const _IconTile({required this.icon, required this.fg, required this.bg});
+
+  final IconData icon;
+  final Color fg;
+  final Color bg;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 40.r,
+      height: 40.r,
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(AppSize.radius),
+      ),
+      child: Icon(icon, color: fg, size: 20.sp),
+    );
+  }
+}
+
+/// Icon tile, small label above a bold value, optional trailing action.
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
     required this.icon,
     required this.label,
     required this.value,
@@ -578,22 +689,21 @@ class _ProfileInfoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
+    final accent = context.brandAccent;
 
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSize.spaceMd,
-        vertical: AppSize.spaceMd,
+      padding: EdgeInsets.fromLTRB(
+        AppSize.spaceMd,
+        AppSize.spaceMd,
+        AppSize.spaceXs,
+        AppSize.spaceMd,
       ),
       child: Row(
         children: [
-          Container(
-            width: 40.sp,
-            height: 40.sp,
-            decoration: BoxDecoration(
-              color: colors.primaryContainer,
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child: Icon(icon, color: colors.primary, size: 20.sp),
+          _IconTile(
+            icon: icon,
+            fg: accent,
+            bg: accent.withValues(alpha: context.isDarkMode ? 0.16 : 0.08),
           ),
           SizedBox(width: AppSize.spaceMd),
           Expanded(
@@ -602,21 +712,27 @@ class _ProfileInfoTile extends StatelessWidget {
               children: [
                 Text(
                   label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: textStyles.bodySmall.copyWith(
                     color: colors.textSecondary,
                   ),
                 ),
-                SizedBox(height: 2.sp),
+                SizedBox(height: 2.h),
                 Text(
                   value,
-                  style: textStyles.bodyMedium.copyWith(
-                    fontWeight: FontWeight.w500,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyles.bodyLarge.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
+          if (trailing == null) SizedBox(width: 12.w),
         ],
       ),
     );

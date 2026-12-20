@@ -390,6 +390,37 @@ class AppLocalizationsEs extends AppLocalizations {
       'Selecciona al menos un participante.';
 
   @override
+  String get expensesTitleHint => 'p. ej. Desayuno, Hotel, Alquiler de coche';
+
+  @override
+  String get expensesSplitEquallyLabel => 'Dividir a partes iguales entre';
+
+  @override
+  String get expensesSelectAll => 'Seleccionar todos';
+
+  @override
+  String get expensesDeselectAll => 'Deseleccionar todos';
+
+  @override
+  String expensesShareAmount(String amount) {
+    return 'Parte $amount';
+  }
+
+  @override
+  String get expensesTitleRequired => 'Escribe un título para este gasto.';
+
+  @override
+  String get expensesAmountRequired => 'Escribe un importe mayor que 0.';
+
+  @override
+  String get expensesMinParticipants =>
+      'Selecciona al menos 2 personas para dividir este gasto.';
+
+  @override
+  String get expensesNotEnoughMembers =>
+      'Se necesitan al menos 2 miembros activos para añadir un gasto compartido.';
+
+  @override
   String get expensesSharesTitle => 'Cuotas';
 
   @override
@@ -510,6 +541,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get endTripDialogConfirm => 'Terminar viaje';
 
   @override
+  String get cancelTripDialogTitle => '¿Cancelar este viaje?';
+
+  @override
+  String get cancelTripDialogMessage =>
+      'El viaje se cerrará para todos y nadie podrá unirse. Esto no se puede deshacer.';
+
+  @override
+  String get cancelTripDialogConfirm => 'Sí, cancelar viaje';
+
+  @override
+  String get cancelTripDialogKeep => 'Mantener viaje';
+
+  @override
+  String get logoutDialogTitle => '¿Cerrar sesión?';
+
+  @override
+  String get logoutDialogMessage =>
+      'Tendrás que iniciar sesión de nuevo para ver tus viajes y gastos.';
+
+  @override
+  String get logoutDialogConfirm => 'Sí, cerrar sesión';
+
+  @override
+  String get logoutDialogKeep => 'Seguir conectado';
+
+  @override
   String get expensesTotalSpent => 'Total gastado';
 
   @override
@@ -602,4 +659,281 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get expensesDeleteConfirm => 'Eliminar';
+
+  @override
+  String get tripsSearchHint => 'Buscar destino, título u origen';
+
+  @override
+  String get tripsMySearchHint => 'Buscar en tus viajes';
+
+  @override
+  String get tripsSearchClear => 'Borrar búsqueda';
+
+  @override
+  String get tripsDateRangeAny => 'Cualquier fecha';
+
+  @override
+  String get tripsDateRangeHelp => 'Selecciona las fechas del viaje';
+
+  @override
+  String get tripsDateRangeClear => 'Borrar fechas';
+
+  @override
+  String get tripsFiltersClearAll => 'Borrar filtros';
+
+  @override
+  String get tripsFilterNoResultsTitle => 'No se encontraron viajes';
+
+  @override
+  String get tripsFilterNoResultsBody =>
+      'Prueba con otras palabras o un rango de fechas más amplio.';
+
+  @override
+  String get tripsMyFilterNoResultsBody =>
+      'Ninguno de tus viajes coincide con esta búsqueda.';
+
+  @override
+  String tripsResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count viajes encontrados',
+      one: '1 viaje encontrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String discoverGreeting(String name) {
+    return 'Hola $name';
+  }
+
+  @override
+  String get discoverGreetingFallback => 'Hola';
+
+  @override
+  String get discoverHeadline => '¿A dónde vamos?';
+
+  @override
+  String get discoverDatesThisWeekend => 'Este fin de semana';
+
+  @override
+  String get discoverDatesNextWeek => 'La próxima semana';
+
+  @override
+  String get discoverDatesThisMonth => 'Este mes';
+
+  @override
+  String get discoverPickDates => 'Elegir fechas';
+
+  @override
+  String get discoverDepartingSoon => 'Salen pronto';
+
+  @override
+  String get myTripsEyebrow => 'Tus aventuras';
+
+  @override
+  String get bookmarksTitle => 'Viajes guardados';
+
+  @override
+  String get bookmarksEmptyTitle => 'Aún no hay viajes guardados';
+
+  @override
+  String get bookmarksEmptyBody =>
+      'Toca el marcador de cualquier viaje para guardarlo aquí.';
+
+  @override
+  String bookmarksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count viajes guardados',
+      one: '1 viaje guardado',
+      zero: 'Nada guardado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookmarkAdd => 'Guardar viaje';
+
+  @override
+  String get bookmarkRemove => 'Quitar de guardados';
+
+  @override
+  String tripCardDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripCardSeatsLeft(int left, int capacity) {
+    return '$left de $capacity plazas libres';
+  }
+
+  @override
+  String get tripCardJoinRequestSent => 'Solicitud enviada';
+
+  @override
+  String get tripCardFull => 'Viaje completo';
+
+  @override
+  String get tripStatusOpen => 'Abierto';
+
+  @override
+  String get tripStatusStarted => 'En curso';
+
+  @override
+  String get tripStatusSettling => 'Liquidando';
+
+  @override
+  String get tripStatusCompleted => 'Completado';
+
+  @override
+  String get notificationsToday => 'Hoy';
+
+  @override
+  String get notificationsYesterday => 'Ayer';
+
+  @override
+  String get notificationsEarlier => 'Anteriores';
+
+  @override
+  String get profileAccountSection => 'Cuenta';
+
+  @override
+  String get profileEdit => 'Editar';
+
+  @override
+  String get profileEmailVisibleLabel => 'Correo · visible en tu perfil';
+
+  @override
+  String get profileLogOut => 'Cerrar sesión';
+
+  @override
+  String get createTripRoute => 'Ruta';
+
+  @override
+  String get createTripFrom => 'Desde';
+
+  @override
+  String get createTripTo => 'Hasta';
+
+  @override
+  String get createTripOriginHint => 'Origen, p. ej. Dhaka';
+
+  @override
+  String get createTripDestinationHint => 'Destino, p. ej. Sylhet';
+
+  @override
+  String get createTripSwap => 'Intercambiar origen y destino';
+
+  @override
+  String get createTripDates => 'Fechas';
+
+  @override
+  String get createTripStart => 'Inicio';
+
+  @override
+  String get createTripEnd => 'Fin';
+
+  @override
+  String get createTripSeats => 'Plazas';
+
+  @override
+  String get createTripSeatsHint => 'Contándote a ti';
+
+  @override
+  String get createTripSeatsLess => 'Menos plazas';
+
+  @override
+  String get createTripSeatsMore => 'Más plazas';
+
+  @override
+  String get createTripDetails => 'Detalles';
+
+  @override
+  String get createTripTitle => 'Título';
+
+  @override
+  String get createTripTitleHint =>
+      'p. ej. Fin de semana en los jardines de té';
+
+  @override
+  String get createTripDescription => 'Descripción';
+
+  @override
+  String get createTripDescriptionHint => 'Plan, presupuesto, qué llevar…';
+
+  @override
+  String get createTripOriginRequired => 'Indica desde dónde sales';
+
+  @override
+  String get createTripTitleRequired => 'Ponle un título a tu viaje';
+
+  @override
+  String get createTripDescriptionRequired => 'Añade una breve descripción';
+
+  @override
+  String get tripStatusCancelled => 'Cancelado';
+
+  @override
+  String get tripStatMembers => 'Miembros';
+
+  @override
+  String tripStatSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Plazas libres',
+      one: 'Plaza libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripStatDuration => 'Duración';
+
+  @override
+  String get tripAboutTitle => 'Sobre este viaje';
+
+  @override
+  String tripMembersOf(int count, int capacity) {
+    return '$count de $capacity';
+  }
+
+  @override
+  String get tripRoleOrganizer => 'Organizador';
+
+  @override
+  String get tripRoleMember => 'Miembro';
+
+  @override
+  String get tripHostTag => 'Anfitrión';
+
+  @override
+  String get tripJoinTitle => '¿Quieres unirte?';
+
+  @override
+  String get tripJoinHint => 'Saluda al organizador…';
+
+  @override
+  String get expensesAmountLabel => 'Importe';
+
+  @override
+  String get settlementsYouOweLabel => 'Debes';
+
+  @override
+  String get settlementsYouGetBackLabel => 'Te devuelven';
+
+  @override
+  String get tripShare => 'Compartir viaje';
+
+  @override
+  String get tripShareCopied => 'Detalles del viaje copiados';
 }

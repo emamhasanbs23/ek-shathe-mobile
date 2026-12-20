@@ -16,6 +16,9 @@ abstract final class AppPalette {
   /// Accent orange (also usable as secondary emphasis).
   static const accent = Color(0xFFFF7900);
 
+  /// Deep midnight navy for the bottom nav bar (same in light and dark).
+  static const navBar = Color(0xFF131A3D);
+
   /// Tertiary teal (complements navy/orange).
   static const tertiary = Color(0xFF006A6A);
 

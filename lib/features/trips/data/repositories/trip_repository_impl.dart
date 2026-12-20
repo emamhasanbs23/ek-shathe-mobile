@@ -9,8 +9,10 @@ import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/update_trip_status_request.dart';
+import 'package:ek_shathe_mobile/features/trips/domain/entities/trip_filter.dart';
 import 'package:ek_shathe_mobile/features/trips/domain/repositories/trip_repository.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:intl/intl.dart';
 
 class TripRepositoryImpl implements TripRepository {
   TripRepositoryImpl({required TripApi api}) : _api = api;
@@ -64,17 +66,32 @@ class TripRepositoryImpl implements TripRepository {
   }
 
   @override
-  Future<Either<Failure, List<TripDto>>> listMine() {
+  Future<Either<Failure, List<TripDto>>> listMine({String? query}) {
     return _run('TripRepository.listMine', () async {
-      final response = await guardApi('TripRepository.listMine', _api.listMine);
+      final q = query?.trim();
+      final response = await guardApi(
+        'TripRepository.listMine',
+        () => _api.listMine(q: (q == null || q.isEmpty) ? null : q),
+      );
       return response.data;
     });
   }
 
   @override
-  Future<Either<Failure, List<TripDto>>> discover() {
+  Future<Either<Failure, List<TripDto>>> discover({
+    TripFilter filter = TripFilter.empty,
+  }) {
     return _run('TripRepository.discover', () async {
-      final response = await guardApi('TripRepository.discover', _api.discover);
+      final dateFormat = DateFormat('yyyy-MM-dd');
+      final range = filter.range;
+      final response = await guardApi(
+        'TripRepository.discover',
+        () => _api.discover(
+          q: filter.hasQuery ? filter.trimmedQuery : null,
+          from: range == null ? null : dateFormat.format(range.start),
+          to: range == null ? null : dateFormat.format(range.end),
+        ),
+      );
       return response.data;
     });
   }

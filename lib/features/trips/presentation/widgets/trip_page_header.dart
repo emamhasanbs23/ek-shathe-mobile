@@ -1,0 +1,190 @@
+import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
+import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Horizontal inset shared by the soft-canvas trip screens.
+double get tripPageGutter => AppSize.spaceLg;
+
+/// Large left-aligned page header: optional small eyebrow line above a bold
+/// headline, with optional leading/trailing square buttons. Includes the top
+/// safe area.
+class TripPageHeader extends StatelessWidget {
+  const TripPageHeader({
+    super.key,
+    required this.title,
+    this.eyebrow,
+    this.leading,
+    this.trailing = const [],
+  });
+
+  final String title;
+  final String? eyebrow;
+  final Widget? leading;
+  final List<Widget> trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final textStyles = context.textStyle;
+    final topInset = MediaQuery.paddingOf(context).top;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        tripPageGutter,
+        topInset + AppSize.spaceMd,
+        tripPageGutter,
+        0,
+      ),
+      child: Row(
+        children: [
+          if (leading != null) ...[leading!, SizedBox(width: AppSize.spaceMd)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (eyebrow != null)
+                  Text(
+                    eyebrow!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.bodyLarge.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyles.titleLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.3,
+                    color: context.brandAccent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final action in trailing) ...[
+            SizedBox(width: AppSize.spaceSm),
+            action,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Rounded-square icon button used in the page header and beside the search
+/// field. [filled] uses the navy accent; otherwise a raised white tile.
+class SquareIconButton extends StatelessWidget {
+  const SquareIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+    required this.tooltip,
+    this.filled = false,
+    this.badgeCount = 0,
+    this.size,
+  });
+
+  final IconData icon;
+  final VoidCallback onPressed;
+  final String tooltip;
+  final bool filled;
+
+  /// Shows a small count badge on the top-right corner when above zero.
+  final int badgeCount;
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final dimension = size ?? 44.r;
+    final radius = BorderRadius.circular(AppSize.radius);
+    final background = filled ? context.brandAccent : context.raisedSurface;
+    final foreground = filled ? context.onBrandAccent : context.brandAccent;
+
+    final tile = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        border: filled
+            ? null
+            : Border.all(color: colors.outlineVariant.withValues(alpha: 0.4)),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(
+              alpha: context.isDarkMode ? 0.25 : 0.05,
+            ),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: background,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: dimension,
+            child: Icon(icon, color: foreground, size: 20.sp),
+          ),
+        ),
+      ),
+    );
+
+    return Tooltip(
+      message: tooltip,
+      child: badgeCount <= 0
+          ? tile
+          : Stack(
+              clipBehavior: Clip.none,
+              children: [
+                tile,
+                Positioned(
+                  top: -5.r,
+                  right: -5.r,
+                  child: _CountBadge(count: badgeCount),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+class _CountBadge extends StatelessWidget {
+  const _CountBadge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      transitionBuilder: (child, animation) =>
+          ScaleTransition(scale: animation, child: child),
+      child: Container(
+        key: ValueKey(count),
+        constraints: BoxConstraints(minWidth: 18.r, minHeight: 18.r),
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: context.brandAccent,
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(color: context.pageBackground, width: 2),
+        ),
+        child: Text(
+          count > 99 ? '99+' : '$count',
+          style: context.textStyle.labelSmall.copyWith(
+            color: context.onBrandAccent,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+    );
+  }
+}

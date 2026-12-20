@@ -13,6 +13,7 @@ import 'package:ek_shathe_mobile/features/profiles/presentation/profile_page.dar
 import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/splash_screen.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/bookmarks_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/create_trip_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/discover_page.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/my_trips_page.dart';
@@ -218,6 +219,15 @@ GoRouter appRouter(Ref ref) {
         ),
       ),
       GoRoute(
+        path: AppRoutePaths.bookmarks,
+        name: TripRoutes.bookmarks,
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: const BookmarksPage(),
+        ),
+      ),
+      GoRoute(
         path: AppRoutePaths.userProfile,
         name: TripRoutes.userProfile,
         builder: (context, state) {
@@ -330,7 +340,7 @@ GoRouter appRouter(Ref ref) {
       // Keep legacy `/` pointing at discover for old links.
       GoRoute(
         path: AppRoutePaths.home,
-        redirect: (_, __) => AppRoutePaths.discover,
+        redirect: (_, _) => AppRoutePaths.discover,
       ),
     ],
     errorBuilder: (context, state) => UnknownRoutePage(error: state.error),
@@ -372,11 +382,11 @@ class _AuthRefreshNotifier extends ChangeNotifier {
   _AuthRefreshNotifier(this._ref) {
     _authSubscription = _ref.listen<AsyncValue<bool>>(
       isAuthenticatedProvider,
-      (_, __) => notifyListeners(),
+      (_, _) => notifyListeners(),
     );
     _splashSubscription = _ref.listen<SplashState>(
       splashControllerProvider,
-      (_, __) => notifyListeners(),
+      (_, _) => notifyListeners(),
     );
   }
 

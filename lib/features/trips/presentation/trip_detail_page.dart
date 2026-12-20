@@ -1,11 +1,17 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
+import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/member_avatar.dart';
 import 'package:ek_shathe_mobile/core/widgets/shimmer_loading.dart';
+import 'package:ek_shathe_mobile/core/widgets/trip_card.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/expenses/data/models/expense_dto.dart';
+import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense_providers.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/widgets/end_trip_confirm_dialog.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
@@ -13,11 +19,39 @@ import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/user_display_name.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/cancel_trip_confirm_dialog.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/detail_kit.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_page_header.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+
+const _moneyStatuses = {'STARTED', 'SETTLING', 'COMPLETED'};
+
+String _routeLabel(TripDto trip) {
+  final origin = trip.origin?.trim();
+  if (origin == null || origin.isEmpty) return trip.destination;
+  return '$origin → ${trip.destination}';
+}
+
+String _datesLabel(TripDto trip) {
+  final start = trip.startDate;
+  final end = trip.endDate;
+  if (start.year != end.year) {
+    return '${DateFormat.yMMMd().format(start)} – '
+        '${DateFormat.yMMMd().format(end)}';
+  }
+  if (start.month == end.month) {
+    if (start.day == end.day) return DateFormat.yMMMd().format(start);
+    return '${DateFormat.MMMd().format(start)} – '
+        '${DateFormat.d().format(end)}, ${DateFormat.y().format(end)}';
+  }
+  return '${DateFormat.MMMd().format(start)} – '
+      '${DateFormat.MMMd().format(end)}, ${DateFormat.y().format(end)}';
+}
 
 class TripDetailPage extends ConsumerStatefulWidget {
   const TripDetailPage({required this.tripId, super.key});
@@ -62,22 +96,38 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
         ref.watch(tripActionControllerProvider).isLoading ||
         ref.watch(settlementActionControllerProvider).isLoading;
 
-    return Scaffold(
-      body: detailAsync.when(
-        loading: () => const _TripDetailSkeleton(),
-        error: (error, _) => ErrorState(
-          title: context.language.errorTitle,
-          message: error is Failure
-              ? error.toMessage(context)
-              : context.language.errorUnexpected,
-          onRetry: () => ref.invalidate(tripDetailProvider(widget.tripId)),
-        ),
-        data: (detail) => _TripDetailContent(
-          detail: detail,
-          tripId: widget.tripId,
-          actionBusy: actionBusy,
-          joinMessageController: _joinMessageController,
-          onRunAction: _runAction,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: context.isDarkMode
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: context.pageBackground,
+        body: detailAsync.when(
+          loading: () => const _TripDetailSkeleton(),
+          error: (error, _) => Stack(
+            children: [
+              ErrorState(
+                title: context.language.errorTitle,
+                message: error is Failure
+                    ? error.toMessage(context)
+                    : context.language.errorUnexpected,
+                onRetry: () =>
+                    ref.invalidate(tripDetailProvider(widget.tripId)),
+              ),
+              Positioned(
+                top: MediaQuery.paddingOf(context).top + AppSize.spaceMd,
+                left: tripPageGutter,
+                child: const DetailBackButton(),
+              ),
+            ],
+          ),
+          data: (detail) => _TripDetailContent(
+            detail: detail,
+            tripId: widget.tripId,
+            actionBusy: actionBusy,
+            joinMessageController: _joinMessageController,
+            onRunAction: _runAction,
+          ),
         ),
       ),
     );
@@ -102,6 +152,11 @@ class _TripDetailContent extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trip = detail.trip;
+    final isOrganizer = detail.role == TripViewerRole.organizer;
+    final isMember = isOrganizer || detail.role == TripViewerRole.member;
+    final showMoney = isMember && _moneyStatuses.contains(trip.status);
+    final userId = int.tryParse(ref.watch(currentUserProvider).value?.id ?? '');
+
     final settlement = ref.watch(tripSettlementProvider(tripId)).value;
     final allConfirmed =
         settlement != null &&
@@ -109,62 +164,93 @@ class _TripDetailContent extends ConsumerWidget {
             settlement.settlements.every(
               (s) => s.payment?.status == 'CONFIRMED',
             ));
+    // Ledger data is members-only, so only ask for it when it will show.
+    final expenses = showMoney
+        ? ref.watch(tripExpensesProvider(tripId)).value
+        : null;
+    final balances = showMoney
+        ? ref.watch(tripBalancesProvider(tripId)).value
+        : null;
+    final description = trip.description?.trim() ?? '';
+
+    final gap = SizedBox(height: AppSize.spaceMd);
 
     return RefreshIndicator(
-      onRefresh: () async => ref.invalidate(tripDetailProvider(tripId)),
-      child: CustomScrollView(
-        slivers: [
-          // Hero Header
-          _TripHeroHeader(trip: trip),
-
-          // Content
-          SliverPadding(
-            padding: EdgeInsets.all(AppSize.spaceLg),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                // Status Banner (for SETTLING/COMPLETED)
-                if (trip.status == 'SETTLING' || trip.status == 'COMPLETED')
-                  _StatusBanner(trip: trip, allConfirmed: allConfirmed),
-
-                // Quick Info Cards
-                _QuickInfoSection(trip: trip),
-
-                SizedBox(height: AppSize.spaceLg),
-
-                // Description (if available)
-                if (trip.description != null &&
-                    trip.description!.trim().isNotEmpty) ...[
-                  _DescriptionCard(description: trip.description!),
-                  SizedBox(height: AppSize.spaceLg),
+      onRefresh: () async {
+        ref.invalidate(tripDetailProvider(tripId));
+        if (showMoney) {
+          ref
+            ..invalidate(tripExpensesProvider(tripId))
+            ..invalidate(tripBalancesProvider(tripId));
+        }
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.paddingOf(context).bottom + AppSize.space2xl,
+        ),
+        children: [
+          _CoverAndSummary(trip: trip),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              tripPageGutter,
+              AppSize.spaceMd,
+              tripPageGutter,
+              0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (trip.status == 'SETTLING' ||
+                    trip.status == 'COMPLETED') ...[
+                  _LifecycleBanner(trip: trip, allConfirmed: allConfirmed),
+                  gap,
                 ],
-
-                // Action Buttons for members
-                if ((detail.role == TripViewerRole.organizer ||
-                        detail.role == TripViewerRole.member) &&
+                if (description.isNotEmpty) ...[
+                  _AboutCard(description: description),
+                  gap,
+                ],
+                if (showMoney) ...[
+                  _MoneyCards(
+                    tripId: tripId,
+                    expenses: expenses,
+                    myBalance: userId == null
+                        ? null
+                        : balances
+                              ?.where((b) => b.userId == userId)
+                              .firstOrNull,
+                    balancesLoaded: balances != null,
+                  ),
+                  gap,
+                ],
+                if (isOrganizer &&
                     (trip.status == 'STARTED' ||
-                        trip.status == 'SETTLING' ||
-                        trip.status == 'COMPLETED')) ...[
-                  _ActionButtonsSection(tripId: tripId),
-                  SizedBox(height: AppSize.spaceLg),
-                ],
-
-                // Organizer Actions
-                if (detail.role == TripViewerRole.organizer) ...[
-                  _OrganizerActionsSection(
+                        trip.status == 'SETTLING')) ...[
+                  _OrganizerLifecycleAction(
                     trip: trip,
                     tripId: tripId,
                     actionBusy: actionBusy,
                     allConfirmed: allConfirmed,
                     onRunAction: onRunAction,
                   ),
+                  gap,
                 ],
-
-                // Members Section
-                _MembersSection(members: detail.members),
-
-                // Join Request Section (for non-members)
+                if (isOrganizer && trip.status == 'OPEN') ...[
+                  _PendingRequestsSection(
+                    requests: detail.pendingRequests,
+                    tripId: tripId,
+                    actionBusy: actionBusy,
+                    onRunAction: onRunAction,
+                  ),
+                  gap,
+                ],
+                _MembersCard(
+                  members: detail.members,
+                  capacity: trip.capacity,
+                  userId: userId,
+                ),
                 if (detail.role == TripViewerRole.nonMember) ...[
-                  SizedBox(height: AppSize.spaceLg),
+                  gap,
                   _JoinRequestSection(
                     trip: trip,
                     tripId: tripId,
@@ -174,22 +260,16 @@ class _TripDetailContent extends ConsumerWidget {
                     onRunAction: onRunAction,
                   ),
                 ],
-
-                // Pending Requests (for organizer)
-                if (detail.role == TripViewerRole.organizer &&
-                    trip.status == 'OPEN') ...[
+                if (isOrganizer && trip.status == 'OPEN') ...[
                   SizedBox(height: AppSize.spaceLg),
-                  _PendingRequestsSection(
-                    requests: detail.pendingRequests,
+                  _OrganizerOpenTripActions(
+                    memberCount: trip.memberCount,
                     tripId: tripId,
                     actionBusy: actionBusy,
                     onRunAction: onRunAction,
                   ),
                 ],
-
-                // Bottom padding
-                SizedBox(height: AppSize.space3xl),
-              ]),
+              ],
             ),
           ),
         ],
@@ -199,272 +279,196 @@ class _TripDetailContent extends ConsumerWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Hero Header
+// Cover + summary card
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _TripHeroHeader extends StatelessWidget {
-  const _TripHeroHeader({required this.trip});
+class _CoverAndSummary extends StatelessWidget {
+  const _CoverAndSummary({required this.trip});
 
   final TripDto trip;
 
-  static const _backgroundImageUrl =
-      'https://miro.medium.com/v2/1*bZ-wbouQDCxKoLKRkGLcBQ.jpeg';
-
-  String get _title => (trip.title?.trim().isNotEmpty ?? false)
-      ? trip.title!.trim()
-      : trip.destination;
-
-  String get _route {
-    final origin = trip.origin?.trim();
-    if (origin == null || origin.isEmpty) return trip.destination;
-    return '$origin  →  ${trip.destination}';
-  }
-
-  String get _dates {
-    final start = trip.startDate;
-    final end = trip.endDate;
-    if (start.year == end.year) {
-      return '${DateFormat.MMMd().format(start)} – '
-          '${DateFormat.yMMMd().format(end)}';
-    }
-    return '${DateFormat.yMMMd().format(start)} – '
-        '${DateFormat.yMMMd().format(end)}';
+  Future<void> _share(BuildContext context, String title) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final copied = context.language.tripShareCopied;
+    await Clipboard.setData(
+      ClipboardData(text: '$title\n${_routeLabel(trip)}\n${_datesLabel(trip)}'),
+    );
+    messenger.showSnackBar(SnackBar(content: Text(copied)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.color;
-    final textStyles = context.textStyle;
-    final expandedHeight = 220.h;
-    final canPop = context.canPop();
+    final top = MediaQuery.paddingOf(context).top;
+    final coverHeight = top + 150.h;
+    final overlap = 44.h;
+    final title = tripDisplayName(trip) ?? trip.destination;
+    final ink = context.isDarkMode
+        ? Colors.white.withValues(alpha: 0.12)
+        : Colors.black.withValues(alpha: 0.08);
 
-    return SliverAppBar(
-      expandedHeight: expandedHeight,
-      pinned: true,
-      stretch: true,
-      backgroundColor: colors.primary,
-      foregroundColor: Colors.white,
-      iconTheme: const IconThemeData(color: Colors.white),
-      // The global IconButtonTheme tints icons grey; force white here.
-      leading: canPop
-          ? IconButton(
-              onPressed: () => context.pop(),
-              icon: const Icon(Icons.arrow_back),
-              color: Colors.white,
-              style: IconButton.styleFrom(foregroundColor: Colors.white),
-              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            )
-          : null,
-      automaticallyImplyLeading: false,
-      flexibleSpace: LayoutBuilder(
-        builder: (context, constraints) {
-          final topPadding = MediaQuery.of(context).padding.top;
-          final collapsedHeight = kToolbarHeight + topPadding;
-          final t =
-              ((constraints.maxHeight - collapsedHeight) /
-                      (expandedHeight - collapsedHeight))
-                  .clamp(0.0, 1.0);
-          // t: 1 = fully expanded, 0 = collapsed.
-          final collapsedTitleOpacity = ((0.35 - t) / 0.35).clamp(0.0, 1.0);
-          final expandedContentOpacity = ((t - 0.35) / 0.65).clamp(0.0, 1.0);
-
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.network(
-                _backgroundImageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => DecoratedBox(
+    return Stack(
+      children: [
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: coverHeight,
+          child: ColoredBox(
+            color: tripCoverColor(context, trip),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  oddTripImageUrl,
+                  fit: BoxFit.cover,
+                  frameBuilder: (context, child, frame, wasSyncLoaded) =>
+                      wasSyncLoaded || frame != null
+                      ? child
+                      : _CoverIcon(ink: ink),
+                  errorBuilder: (context, error, stackTrace) =>
+                      _CoverIcon(ink: ink),
+                ),
+                // Darkens the top edge so the back and share buttons read.
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [colors.primary, colors.primaryContainer],
+                      begin: Alignment.topCenter,
+                      end: Alignment.center,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.3),
+                        Colors.transparent,
+                      ],
                     ),
                   ),
                 ),
-              ),
-              // Darken top (for status bar/back button) and bottom (for text).
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withValues(alpha: 0.45),
-                      Colors.black.withValues(alpha: 0.10),
-                      Colors.black.withValues(alpha: 0.75),
-                    ],
-                    stops: const [0.0, 0.4, 1.0],
-                  ),
-                ),
-              ),
-              // Solid bar colour fades in as the header collapses.
-              IgnorePointer(
-                child: ColoredBox(
-                  color: colors.primary.withValues(alpha: 1 - t),
-                ),
-              ),
-              // Expanded content: status, title, route, dates.
-              Positioned(
-                left: AppSize.spaceLg,
-                right: AppSize.spaceLg,
-                bottom: AppSize.spaceLg,
-                child: Opacity(
-                  opacity: expandedContentOpacity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _HeroStatusPill(status: trip.status),
-                      SizedBox(height: AppSize.spaceSm),
-                      Text(
-                        _title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: textStyles.headlineSmall.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          shadows: const [
-                            Shadow(color: Colors.black54, blurRadius: 6),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: AppSize.spaceSm),
-                      _HeroInfoRow(icon: Icons.place_outlined, text: _route),
-                      SizedBox(height: 4.h),
-                      _HeroInfoRow(
-                        icon: Icons.calendar_today_outlined,
-                        text: _dates,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // Collapsed title, aligned with the toolbar.
-              Positioned(
-                top: topPadding,
-                left: canPop ? 56.w : AppSize.spaceLg,
-                right: AppSize.spaceLg,
-                height: kToolbarHeight,
-                child: IgnorePointer(
-                  child: Opacity(
-                    opacity: collapsedTitleOpacity,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        _title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textStyles.titleMedium.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _HeroInfoRow extends StatelessWidget {
-  const _HeroInfoRow({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, size: 16.sp, color: Colors.white.withValues(alpha: 0.9)),
-        SizedBox(width: 6.w),
-        Expanded(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.textStyle.bodyMedium.copyWith(
-              color: Colors.white.withValues(alpha: 0.92),
-              fontWeight: FontWeight.w500,
-              shadows: const [Shadow(color: Colors.black45, blurRadius: 4)],
+              ],
             ),
           ),
+        ),
+        Positioned(
+          top: top + AppSize.spaceMd,
+          left: tripPageGutter,
+          child: const DetailBackButton(),
+        ),
+        Positioned(
+          top: top + AppSize.spaceMd,
+          right: tripPageGutter,
+          child: SquareIconButton(
+            icon: Icons.ios_share_rounded,
+            tooltip: context.language.tripShare,
+            size: 40.r,
+            onPressed: () => _share(context, title),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            tripPageGutter,
+            coverHeight - overlap,
+            tripPageGutter,
+            0,
+          ),
+          child: _SummaryCard(trip: trip, title: title),
         ),
       ],
     );
   }
 }
 
-/// Compact translucent pill with a coloured dot, readable on top of a photo.
-class _HeroStatusPill extends StatelessWidget {
-  const _HeroStatusPill({required this.status});
+/// Landscape icon on the pastel cover, while the photo loads or if it fails.
+class _CoverIcon extends StatelessWidget {
+  const _CoverIcon({required this.ink});
 
-  final String status;
-
-  (String, Color) get _style {
-    switch (status.toUpperCase()) {
-      case 'OPEN':
-        return ('Open', const Color(0xFF4ADE80));
-      case 'STARTED':
-        return ('Ongoing', const Color(0xFF60A5FA));
-      case 'SETTLING':
-        return ('Settling', const Color(0xFFFBBF24));
-      case 'COMPLETED':
-        return ('Completed', const Color(0xFFD1D5DB));
-      case 'CANCELLED':
-        return ('Cancelled', const Color(0xFFF87171));
-      default:
-        final s = status.toLowerCase();
-        return (
-          s.isEmpty ? status : '${s[0].toUpperCase()}${s.substring(1)}',
-          const Color(0xFFD1D5DB),
-        );
-    }
-  }
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
-    final (label, dotColor) = _style;
+    return Align(
+      alignment: const Alignment(0.75, 0.1),
+      child: Icon(Icons.landscape_rounded, size: 96.sp, color: ink),
+    );
+  }
+}
+
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.trip, required this.title});
+
+  final TripDto trip;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final textStyles = context.textStyle;
+    final language = context.language;
+    final days = trip.endDate.difference(trip.startDate).inDays + 1;
+
+    Widget info(IconData icon, String text) => Row(
+      children: [
+        Icon(icon, size: 15.sp, color: colors.textSecondary),
+        SizedBox(width: AppSize.spaceXs),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: textStyles.bodyMedium.copyWith(color: colors.textSecondary),
+          ),
+        ),
+      ],
+    );
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+      padding: EdgeInsets.all(AppSize.spaceLg),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+        color: context.raisedSurface,
+        borderRadius: BorderRadius.circular(AppSize.radius),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.4)),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 8.r,
-            height: 8.r,
-            decoration: BoxDecoration(
-              color: dotColor,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: dotColor.withValues(alpha: 0.6),
-                  blurRadius: 6,
-                ),
-              ],
+          _StatusPill(status: trip.status),
+          SizedBox(height: AppSize.spaceSm),
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: textStyles.titleLarge.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.3,
+              color: context.brandAccent,
             ),
           ),
-          SizedBox(width: 6.w),
-          Text(
-            label,
-            style: context.textStyle.labelMedium.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
-            ),
+          SizedBox(height: AppSize.spaceSm),
+          info(Icons.place_outlined, _routeLabel(trip)),
+          SizedBox(height: AppSize.spaceXs),
+          info(Icons.calendar_today_outlined, _datesLabel(trip)),
+          SizedBox(height: AppSize.spaceLg),
+          Row(
+            children: [
+              _StatTile(
+                value: '${trip.memberCount}/${trip.capacity}',
+                label: language.tripStatMembers,
+              ),
+              SizedBox(width: AppSize.spaceSm),
+              _StatTile(
+                value: '${trip.seatsLeft}',
+                label: language.tripStatSeatsLeft(trip.seatsLeft),
+                valueColor: trip.seatsLeft > 0 ? null : colors.error,
+              ),
+              SizedBox(width: AppSize.spaceSm),
+              _StatTile(
+                value: language.tripCardDays(days),
+                label: language.tripStatDuration,
+              ),
+            ],
           ),
         ],
       ),
@@ -472,12 +476,81 @@ class _HeroStatusPill extends StatelessWidget {
   }
 }
 
+class _StatusPill extends StatelessWidget {
+  const _StatusPill({required this.status});
+
+  final String status;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final language = context.language;
+    final (label, color) = switch (status.toUpperCase()) {
+      'OPEN' => (language.tripStatusOpen, colors.info),
+      'STARTED' => (language.tripStatusStarted, colors.success),
+      'SETTLING' => (language.tripStatusSettling, colors.warning),
+      'COMPLETED' => (language.tripStatusCompleted, colors.textSecondary),
+      'CANCELLED' => (language.tripStatusCancelled, colors.error),
+      _ => (status, colors.textSecondary),
+    };
+    return DetailPill(label: label, color: color, dot: true);
+  }
+}
+
+class _StatTile extends StatelessWidget {
+  const _StatTile({required this.value, required this.label, this.valueColor});
+
+  final String value;
+  final String label;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSize.spaceSm,
+          vertical: AppSize.spaceMd,
+        ),
+        decoration: BoxDecoration(
+          color: context.pageBackground,
+          borderRadius: BorderRadius.circular(AppSize.radius),
+        ),
+        child: Column(
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: context.textStyle.titleMedium.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: valueColor ?? context.brandAccent,
+                ),
+              ),
+            ),
+            SizedBox(height: AppSize.spaceXxs),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textStyle.labelSmall.copyWith(
+                color: context.color.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
-// Status Banner
+// Lifecycle banner, about
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _StatusBanner extends StatelessWidget {
-  const _StatusBanner({required this.trip, required this.allConfirmed});
+class _LifecycleBanner extends StatelessWidget {
+  const _LifecycleBanner({required this.trip, required this.allConfirmed});
 
   final TripDto trip;
   final bool allConfirmed;
@@ -485,45 +558,135 @@ class _StatusBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
-    final textStyles = context.textStyle;
     final language = context.language;
 
-    final isCompleted = trip.status == 'COMPLETED';
-    final bannerColor = isCompleted
-        ? colors.surfaceContainerHigh
-        : (allConfirmed ? colors.successContainer : colors.warningContainer);
-    final textColor = isCompleted
-        ? colors.textSecondary
-        : (allConfirmed
-              ? colors.onSuccessContainer
-              : colors.onWarningContainer);
-    final icon = isCompleted
-        ? Icons.check_circle_outline
-        : (allConfirmed ? Icons.verified_outlined : Icons.payments_outlined);
-    final message = isCompleted
-        ? language.tripsCompletedBanner
-        : (allConfirmed
-              ? language.tripsAllSettledBanner
-              : language.tripsSettlingBanner);
+    if (trip.status == 'COMPLETED') {
+      return DetailBanner(
+        icon: Icons.check_circle_outline_rounded,
+        message: language.tripsCompletedBanner,
+        color: colors.textSecondary,
+      );
+    }
+    return DetailBanner(
+      icon: allConfirmed ? Icons.verified_outlined : Icons.payments_outlined,
+      message: allConfirmed
+          ? language.tripsAllSettledBanner
+          : language.tripsSettlingBanner,
+      color: allConfirmed ? colors.success : colors.warning,
+    );
+  }
+}
 
-    return Container(
-      margin: EdgeInsets.only(bottom: AppSize.spaceLg),
-      padding: EdgeInsets.all(AppSize.spaceMd),
-      decoration: BoxDecoration(
-        color: bannerColor,
-        borderRadius: BorderRadius.circular(12.r),
+class _AboutCard extends StatelessWidget {
+  const _AboutCard({required this.description});
+
+  final String description;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    return GroupCard(
+      padding: EdgeInsets.all(AppSize.spaceLg),
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.language.tripAboutTitle,
+              style: context.textStyle.titleSmall.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.textPrimary,
+              ),
+            ),
+            SizedBox(height: AppSize.spaceXs),
+            Text(
+              description,
+              style: context.textStyle.bodyMedium.copyWith(
+                color: colors.textSecondary,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Expenses / settlements shortcuts
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _MoneyCards extends StatelessWidget {
+  const _MoneyCards({
+    required this.tripId,
+    required this.expenses,
+    required this.myBalance,
+    required this.balancesLoaded,
+  });
+
+  final int tripId;
+  final List<ExpenseDto>? expenses;
+  final BalanceDto? myBalance;
+  final bool balancesLoaded;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final language = context.language;
+    final list = expenses;
+
+    final total = list?.fold<BigInt>(
+      BigInt.zero,
+      (sum, e) => sum + (BigInt.tryParse(e.amount) ?? BigInt.zero),
+    );
+
+    final net = BigInt.tryParse(myBalance?.net ?? '');
+    // Amount on top, who-owes-whom under it, like the expenses card.
+    final (String amount, String? position, Color? amountColor) = switch (net) {
+      _ when !balancesLoaded => ('—', null, null),
+      null => (bdtCompact('0'), language.settlementsAllSquare, null),
+      final n when n < BigInt.zero => (
+        bdtCompact((-n).toString()),
+        language.settlementsYouOweLabel,
+        colors.error,
       ),
+      final n when n > BigInt.zero => (
+        bdtCompact(n.toString()),
+        language.settlementsYouGetBackLabel,
+        colors.success,
+      ),
+      _ => (bdtCompact('0'), language.settlementsAllSquare, colors.success),
+    };
+
+    return IntrinsicHeight(
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(icon, color: textColor, size: 24.sp),
+          Expanded(
+            child: _ShortcutCard(
+              navy: true,
+              icon: Icons.receipt_long_rounded,
+              iconColor: Colors.white,
+              label: language.expensesTitle,
+              value: total == null ? '—' : bdtCompact(total.toString()),
+              caption: list == null
+                  ? null
+                  : language.expensesCount(list.length),
+              onTap: () => context.push(AppRoutePaths.tripExpensesPath(tripId)),
+            ),
+          ),
           SizedBox(width: AppSize.spaceMd),
           Expanded(
-            child: Text(
-              message,
-              style: textStyles.bodyMedium.copyWith(
-                color: textColor,
-                fontWeight: FontWeight.w500,
-              ),
+            child: _ShortcutCard(
+              navy: false,
+              icon: Icons.swap_horiz_rounded,
+              iconColor: AppPalette.accent,
+              label: language.settlementsTitle,
+              value: amount,
+              valueColor: amountColor,
+              caption: position,
+              onTap: () => context.push(AppRoutePaths.tripBalancesPath(tripId)),
             ),
           ),
         ],
@@ -532,150 +695,95 @@ class _StatusBanner extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Quick Info Section
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _QuickInfoSection extends StatelessWidget {
-  const _QuickInfoSection({required this.trip});
-
-  final TripDto trip;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.color;
-
-    return Row(
-      children: [
-        Expanded(
-          child: _InfoCard(
-            icon: Icons.groups_outlined,
-            label: 'Members',
-            value: '${trip.memberCount}/${trip.capacity}',
-            color: colors.primary,
-          ),
-        ),
-        SizedBox(width: AppSize.spaceMd),
-        Expanded(
-          child: _InfoCard(
-            icon: Icons.event_seat_outlined,
-            label: 'Seats Left',
-            value: '${trip.seatsLeft}',
-            color: trip.seatsLeft > 0 ? colors.success : colors.error,
-          ),
-        ),
-        SizedBox(width: AppSize.spaceMd),
-        Expanded(
-          child: _InfoCard(
-            icon: Icons.timelapse_outlined,
-            label: 'Duration',
-            value: _calculateDuration(trip.startDate, trip.endDate),
-            color: colors.tertiary,
-          ),
-        ),
-      ],
-    );
-  }
-
-  String _calculateDuration(DateTime start, DateTime end) {
-    final days = end.difference(start).inDays + 1;
-    return days == 1 ? '1 day' : '$days days';
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
+class _ShortcutCard extends StatelessWidget {
+  const _ShortcutCard({
+    required this.navy,
     required this.icon,
+    required this.iconColor,
     required this.label,
     required this.value,
-    required this.color,
+    required this.onTap,
+    this.caption,
+    this.valueColor,
   });
 
+  final bool navy;
   final IconData icon;
+  final Color iconColor;
   final String label;
   final String value;
-  final Color color;
+  final String? caption;
+  final Color? valueColor;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
+    final radius = BorderRadius.circular(AppSize.radius);
+    final fg = navy ? Colors.white : colors.textPrimary;
+    final muted = navy
+        ? Colors.white.withValues(alpha: 0.7)
+        : colors.textSecondary;
 
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceMd),
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.all(8.sp),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 20.sp),
-            ),
-            SizedBox(height: AppSize.spaceSm),
-            Text(
-              value,
-              style: textStyles.titleMedium.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 2.h),
-            Text(
-              label,
-              style: textStyles.labelSmall.copyWith(color: colors.textTertiary),
-            ),
-          ],
-        ),
+    return Material(
+      color: navy ? NavyCard.background(context) : context.raisedSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: navy
+            ? BorderSide.none
+            : BorderSide(color: colors.outlineVariant.withValues(alpha: 0.4)),
       ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Description Card
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _DescriptionCard extends StatelessWidget {
-  const _DescriptionCard({required this.description});
-
-  final String description;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.color;
-    final textStyles = context.textStyle;
-
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.info_outline, color: colors.icon, size: 20.sp),
-                SizedBox(width: AppSize.spaceSm),
-                Text(
-                  'About this trip',
-                  style: textStyles.titleSmall.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.all(AppSize.spaceMd),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  TintedIcon(
+                    icon: icon,
+                    color: iconColor,
+                    size: 36.r,
+                    background: navy
+                        ? Colors.white.withValues(alpha: 0.14)
+                        : null,
+                  ),
+                  const Spacer(),
+                  Icon(Icons.chevron_right_rounded, size: 20.sp, color: muted),
+                ],
+              ),
+              SizedBox(height: AppSize.spaceMd),
+              Text(
+                label,
+                style: textStyles.bodySmall.copyWith(
+                  color: muted,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              SizedBox(height: AppSize.spaceXxs),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  style: textStyles.titleLarge.copyWith(
+                    color: valueColor ?? fg,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-              ],
-            ),
-            SizedBox(height: AppSize.spaceMd),
-            Text(
-              description,
-              style: textStyles.bodyMedium.copyWith(
-                color: colors.textSecondary,
-                height: 1.5,
               ),
-            ),
-          ],
+              if (caption != null)
+                Text(
+                  caption!,
+                  style: textStyles.labelSmall.copyWith(color: muted),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -683,48 +791,11 @@ class _DescriptionCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Action Buttons Section
+// Organizer actions
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _ActionButtonsSection extends StatelessWidget {
-  const _ActionButtonsSection({required this.tripId});
-
-  final int tripId;
-
-  @override
-  Widget build(BuildContext context) {
-    final language = context.language;
-
-    return Row(
-      children: [
-        Expanded(
-          child: FilledButton.icon(
-            onPressed: () =>
-                context.push(AppRoutePaths.tripExpensesPath(tripId)),
-            icon: const Icon(Icons.receipt_long_outlined),
-            label: Text(language.tripsExpensesAction),
-          ),
-        ),
-        SizedBox(width: AppSize.spaceMd),
-        Expanded(
-          child: OutlinedButton.icon(
-            onPressed: () =>
-                context.push(AppRoutePaths.tripBalancesPath(tripId)),
-            icon: const Icon(Icons.account_balance_wallet_outlined),
-            label: Text(language.tripsBalancesAction),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Organizer Actions Section
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _OrganizerActionsSection extends ConsumerWidget {
-  const _OrganizerActionsSection({
+class _OrganizerLifecycleAction extends ConsumerWidget {
+  const _OrganizerLifecycleAction({
     required this.trip,
     required this.tripId,
     required this.actionBusy,
@@ -738,208 +809,252 @@ class _OrganizerActionsSection extends ConsumerWidget {
   final bool allConfirmed;
   final Future<void> Function(Future<bool> Function()) onRunAction;
 
+  Future<void> _endAndSettle(BuildContext context, WidgetRef ref) async {
+    final language = context.language;
+    final confirmed = await showEndTripConfirmDialog(context);
+    if (!confirmed || !context.mounted) return;
+    final result = await ref
+        .read(settlementActionControllerProvider.notifier)
+        .generate(tripId);
+    if (!context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    if (result == null) {
+      final err = ref.read(settlementActionControllerProvider).error;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            err is Failure ? err.toMessage(context) : language.errorUnexpected,
+          ),
+        ),
+      );
+    } else {
+      messenger.showSnackBar(
+        SnackBar(content: Text(language.settlementsGenerated)),
+      );
+      ref.invalidate(tripDetailProvider(tripId));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.color;
     final language = context.language;
 
     if (trip.status == 'STARTED') {
-      return Padding(
-        padding: EdgeInsets.only(bottom: AppSize.spaceLg),
-        child: FilledButton.icon(
-          onPressed: actionBusy
-              ? null
-              : () async {
-                  final confirmed = await showEndTripConfirmDialog(context);
-                  if (!confirmed || !context.mounted) return;
-                  final result = await ref
-                      .read(settlementActionControllerProvider.notifier)
-                      .generate(tripId);
-                  if (!context.mounted) return;
-                  final messenger = ScaffoldMessenger.of(context);
-                  if (result == null) {
-                    final err = ref
-                        .read(settlementActionControllerProvider)
-                        .error;
-                    messenger.showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          err is Failure
-                              ? err.toMessage(context)
-                              : language.errorUnexpected,
-                        ),
-                      ),
-                    );
-                  } else {
-                    messenger.showSnackBar(
-                      SnackBar(content: Text(language.settlementsGenerated)),
-                    );
-                    ref.invalidate(tripDetailProvider(tripId));
-                  }
-                },
-          icon: const Icon(Icons.payments_outlined),
-          label: Text(language.tripsEndAndSettle),
-          style: FilledButton.styleFrom(
-            backgroundColor: colors.tertiary,
-            foregroundColor: colors.onTertiary,
-          ),
-        ),
+      return DetailButton(
+        icon: Icons.flag_rounded,
+        label: language.tripsEndAndSettle,
+        busy: actionBusy,
+        onPressed: actionBusy ? null : () => _endAndSettle(context, ref),
       );
     }
-
-    if (trip.status == 'SETTLING') {
-      return Padding(
-        padding: EdgeInsets.only(bottom: AppSize.spaceLg),
-        child: FilledButton.icon(
-          onPressed: actionBusy || !allConfirmed
-              ? null
-              : () => onRunAction(
-                  () => ref
-                      .read(tripActionControllerProvider.notifier)
-                      .completeTrip(tripId: tripId),
-                ),
-          icon: const Icon(Icons.check_circle_outline),
-          label: Text(language.tripsCompleteTrip),
-          style: FilledButton.styleFrom(
-            backgroundColor: colors.success,
-            foregroundColor: Colors.white,
-          ),
-        ),
-      );
-    }
-
-    return const SizedBox.shrink();
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Members Section
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _MembersSection extends StatelessWidget {
-  const _MembersSection({required this.members});
-
-  final List<TripMemberDto> members;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.color;
-    final textStyles = context.textStyle;
-    final language = context.language;
-
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.groups_outlined, color: colors.icon, size: 20.sp),
-                SizedBox(width: AppSize.spaceSm),
-                Text(
-                  language.tripsMembersTitle,
-                  style: textStyles.titleSmall.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const Spacer(),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: colors.primaryContainer,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Text(
-                    '${members.length}',
-                    style: textStyles.labelMedium.copyWith(
-                      color: colors.onPrimaryContainer,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+    return DetailButton(
+      icon: Icons.check_circle_outline_rounded,
+      label: language.tripsCompleteTrip,
+      color: context.color.success,
+      busy: actionBusy,
+      onPressed: actionBusy || !allConfirmed
+          ? null
+          : () => onRunAction(
+              () => ref
+                  .read(tripActionControllerProvider.notifier)
+                  .completeTrip(tripId: tripId),
             ),
-            SizedBox(height: AppSize.spaceMd),
-            ...members.map((member) => _MemberTile(member: member)),
-          ],
-        ),
-      ),
     );
   }
 }
 
-class _MemberTile extends StatelessWidget {
-  const _MemberTile({required this.member});
+class _OrganizerOpenTripActions extends ConsumerWidget {
+  const _OrganizerOpenTripActions({
+    required this.tripId,
+    required this.memberCount,
+    required this.actionBusy,
+    required this.onRunAction,
+  });
 
-  final TripMemberDto member;
+  final int tripId;
+  final int memberCount;
+  final bool actionBusy;
+  final Future<void> Function(Future<bool> Function()) onRunAction;
+
+  Future<void> _cancelTrip(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showCancelTripConfirmDialog(context);
+    if (!confirmed || !context.mounted) return;
+    await onRunAction(
+      () => ref
+          .read(tripActionControllerProvider.notifier)
+          .updateStatus(tripId: tripId, status: 'CANCELLED'),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.color;
+    final language = context.language;
+    final canStart = memberCount >= 2;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DetailButton(
+          icon: Icons.play_arrow_rounded,
+          label: language.tripsStartTrip,
+          onPressed: actionBusy || !canStart
+              ? null
+              : () => onRunAction(
+                  () => ref
+                      .read(tripActionControllerProvider.notifier)
+                      .updateStatus(tripId: tripId, status: 'STARTED'),
+                ),
+        ),
+        if (!canStart) ...[
+          SizedBox(height: AppSize.spaceXs),
+          Text(
+            language.tripsStartNeedsMembers,
+            textAlign: TextAlign.center,
+            style: context.textStyle.bodySmall.copyWith(
+              color: colors.textSecondary,
+            ),
+          ),
+        ],
+        SizedBox(height: AppSize.spaceSm),
+        DetailButton(
+          icon: Icons.close_rounded,
+          label: language.tripsCancelTrip,
+          color: colors.error,
+          outlined: true,
+          onPressed: actionBusy ? null : () => _cancelTrip(context, ref),
+        ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Members
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _MembersCard extends StatelessWidget {
+  const _MembersCard({
+    required this.members,
+    required this.capacity,
+    required this.userId,
+  });
+
+  final List<TripMemberDto> members;
+  final int capacity;
+  final int? userId;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
+    final language = context.language;
+    // Host first, then everyone else in join order.
+    final sorted = [
+      ...members.where((m) => m.role == 'ORGANIZER'),
+      ...members.where((m) => m.role != 'ORGANIZER'),
+    ];
+
+    return GroupCard(
+      dividerIndent: AppSize.spaceLg,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSize.spaceLg,
+            vertical: AppSize.spaceMd,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  language.tripsMembersTitle,
+                  style: textStyles.titleSmall.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colors.textPrimary,
+                  ),
+                ),
+              ),
+              Text(
+                language.tripMembersOf(members.length, capacity),
+                style: textStyles.labelMedium.copyWith(
+                  color: colors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        for (final member in sorted)
+          _MemberRow(member: member, isMe: member.userId == userId),
+      ],
+    );
+  }
+}
+
+class _MemberRow extends StatelessWidget {
+  const _MemberRow({required this.member, required this.isMe});
+
+  final TripMemberDto member;
+  final bool isMe;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.color;
+    final textStyles = context.textStyle;
+    final language = context.language;
     final isOrganizer = member.role == 'ORGANIZER';
+    final name = userDisplayName(member.userId, userName: member.userName);
 
     return InkWell(
       onTap: () => context.push(AppRoutePaths.userProfilePath(member.userId)),
-      borderRadius: BorderRadius.circular(12.r),
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSize.spaceLg,
+          vertical: AppSize.spaceMd,
+        ),
         child: Row(
           children: [
-            MemberAvatar(
-              name: userDisplayName(member.userId, userName: member.userName),
-              imageUrl: member.avatarUrl,
-              size: 40.sp,
-            ),
+            MemberAvatar(name: name, imageUrl: member.avatarUrl, size: 36),
             SizedBox(width: AppSize.spaceMd),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    userDisplayName(member.userId, userName: member.userName),
-                    style: textStyles.bodyMedium.copyWith(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.titleSmall.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: colors.textPrimary,
-                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   Text(
-                    member.role.toLowerCase(),
-                    style: textStyles.labelSmall.copyWith(
-                      color: colors.textTertiary,
+                    isOrganizer
+                        ? language.tripRoleOrganizer
+                        : language.tripRoleMember,
+                    style: textStyles.bodySmall.copyWith(
+                      color: colors.textSecondary,
                     ),
                   ),
                 ],
               ),
             ),
-            if (isOrganizer)
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: colors.secondaryContainer,
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.star,
-                      color: colors.onSecondaryContainer,
-                      size: 14.sp,
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      'Host',
-                      style: textStyles.labelSmall.copyWith(
-                        color: colors.onSecondaryContainer,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
+            if (isOrganizer) ...[
+              SizedBox(width: AppSize.spaceXs),
+              DetailPill(
+                label: language.tripHostTag,
+                icon: Icons.star_rounded,
+                color: AppPalette.accent,
               ),
+            ],
+            if (isMe) ...[
+              SizedBox(width: AppSize.spaceXs),
+              DetailPill(
+                label: language.settlementsYouTag,
+                color: context.brandAccent,
+              ),
+            ],
           ],
         ),
       ),
@@ -948,7 +1063,7 @@ class _MemberTile extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Join Request Section
+// Join request (non-members)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _JoinRequestSection extends ConsumerWidget {
@@ -975,90 +1090,82 @@ class _JoinRequestSection extends ConsumerWidget {
     final language = context.language;
 
     if (myRequest?.status == 'PENDING') {
-      return _JoinRequestStatusCard(
+      return _NoticeCard(
         icon: Icons.hourglass_top_rounded,
         title: language.tripsJoinRequestPendingTitle,
         body: language.tripsJoinRequestPendingBody,
-        message: myRequest!.message,
-        background: colors.infoContainer,
-        foreground: colors.onInfoContainer,
+        note: myRequest!.message,
+        color: colors.info,
       );
     }
 
     if (trip.status != 'OPEN' || trip.seatsLeft <= 0) {
-      return Card(
-        color: colors.surfaceContainerHigh,
-        child: Padding(
-          padding: EdgeInsets.all(AppSize.spaceLg),
-          child: Row(
-            children: [
-              Icon(
-                Icons.info_outline,
-                color: colors.textSecondary,
-                size: 24.sp,
-              ),
-              SizedBox(width: AppSize.spaceMd),
-              Expanded(
-                child: Text(
-                  trip.status != 'OPEN'
-                      ? language.tripsJoinNotOpen
-                      : language.tripsJoinFull,
-                  style: textStyles.bodyMedium.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+      return DetailBanner(
+        icon: Icons.info_outline_rounded,
+        message: trip.status != 'OPEN'
+            ? language.tripsJoinNotOpen
+            : language.tripsJoinFull,
+        color: colors.textSecondary,
       );
     }
 
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final fieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppSize.radius),
+      borderSide: BorderSide.none,
+    );
+
+    return GroupCard(
+      padding: EdgeInsets.all(AppSize.spaceLg),
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.waving_hand_outlined,
-                  color: colors.primary,
-                  size: 24.sp,
+                TintedIcon(
+                  icon: Icons.waving_hand_rounded,
+                  color: AppPalette.accent,
+                  size: 36.r,
                 ),
-                SizedBox(width: AppSize.spaceSm),
+                SizedBox(width: AppSize.spaceMd),
                 Text(
-                  'Want to join?',
+                  language.tripJoinTitle,
                   style: textStyles.titleSmall.copyWith(
+                    fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
             ),
             if (myRequest?.status == 'REJECTED') ...[
               SizedBox(height: AppSize.spaceMd),
-              _JoinRequestStatusCard(
-                icon: Icons.info_outline,
+              _NoticeCard(
+                icon: Icons.info_outline_rounded,
                 title: language.tripsJoinRequestRejectedTitle,
                 body: language.tripsJoinRequestRejectedBody,
-                background: colors.warningContainer,
-                foreground: colors.onWarningContainer,
-                dense: true,
+                color: colors.warning,
               ),
             ],
             SizedBox(height: AppSize.spaceMd),
             TextField(
               controller: controller,
+              minLines: 2,
+              maxLines: 3,
+              style: textStyles.bodyMedium.copyWith(color: colors.textPrimary),
               decoration: InputDecoration(
+                hintText: language.tripJoinHint,
                 labelText: language.tripsJoinMessageLabel,
-                hintText: 'Say hello to the organizer...',
+                filled: true,
+                fillColor: context.pageBackground,
+                border: fieldBorder,
+                enabledBorder: fieldBorder,
               ),
-              maxLines: 2,
             ),
             SizedBox(height: AppSize.spaceMd),
-            FilledButton.icon(
+            DetailButton(
+              icon: Icons.person_add_alt_1_rounded,
+              label: language.tripsRequestJoin,
+              busy: actionBusy,
               onPressed: actionBusy
                   ? null
                   : () => onRunAction(
@@ -1071,52 +1178,45 @@ class _JoinRequestSection extends ConsumerWidget {
                                 : controller.text.trim(),
                           ),
                     ),
-              icon: const Icon(Icons.person_add_outlined),
-              label: Text(language.tripsRequestJoin),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }
 
-class _JoinRequestStatusCard extends StatelessWidget {
-  const _JoinRequestStatusCard({
+class _NoticeCard extends StatelessWidget {
+  const _NoticeCard({
     required this.icon,
     required this.title,
     required this.body,
-    required this.background,
-    required this.foreground,
-    this.message,
-    this.dense = false,
+    required this.color,
+    this.note,
   });
 
   final IconData icon;
   final String title;
   final String body;
-  final String? message;
-  final Color background;
-  final Color foreground;
-  final bool dense;
+  final String? note;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     final textStyles = context.textStyle;
-    final note = message?.trim();
+    final trimmed = note?.trim();
 
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(dense ? AppSize.spaceMd : AppSize.spaceLg),
+      padding: EdgeInsets.all(AppSize.spaceMd),
       decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(12.r),
+        color: color.withValues(alpha: context.isDarkMode ? 0.2 : 0.1),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: foreground, size: dense ? 20.sp : 24.sp),
-          SizedBox(width: AppSize.spaceMd),
+          Icon(icon, color: color, size: 20.sp),
+          SizedBox(width: AppSize.spaceSm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1124,21 +1224,23 @@ class _JoinRequestStatusCard extends StatelessWidget {
                 Text(
                   title,
                   style: textStyles.titleSmall.copyWith(
-                    color: foreground,
-                    fontWeight: FontWeight.w600,
+                    color: color,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.spaceXxs),
                 Text(
                   body,
-                  style: textStyles.bodySmall.copyWith(color: foreground),
+                  style: textStyles.bodySmall.copyWith(
+                    color: context.color.textPrimary,
+                  ),
                 ),
-                if (note != null && note.isNotEmpty) ...[
+                if (trimmed != null && trimmed.isNotEmpty) ...[
                   SizedBox(height: AppSize.spaceSm),
                   Text(
-                    '“$note”',
+                    '“$trimmed”',
                     style: textStyles.bodySmall.copyWith(
-                      color: foreground.withValues(alpha: 0.85),
+                      color: context.color.textSecondary,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -1153,10 +1255,10 @@ class _JoinRequestStatusCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Pending Requests Section
+// Pending requests (organizer, open trip)
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _PendingRequestsSection extends ConsumerWidget {
+class _PendingRequestsSection extends StatelessWidget {
   const _PendingRequestsSection({
     required this.requests,
     required this.tripId,
@@ -1170,93 +1272,63 @@ class _PendingRequestsSection extends ConsumerWidget {
   final Future<void> Function(Future<bool> Function()) onRunAction;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = context.color;
     final textStyles = context.textStyle;
     final language = context.language;
 
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(AppSize.spaceLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.pending_actions_outlined,
-                  color: colors.icon,
-                  size: 20.sp,
-                ),
-                SizedBox(width: AppSize.spaceSm),
-                Text(
+    return GroupCard(
+      dividerIndent: AppSize.spaceLg,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSize.spaceLg,
+            vertical: AppSize.spaceMd,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
                   language.tripsPendingRequestsTitle,
                   style: textStyles.titleSmall.copyWith(
+                    fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
                   ),
-                ),
-                const Spacer(),
-                if (requests.isNotEmpty)
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.warningContainer,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Text(
-                      '${requests.length}',
-                      style: textStyles.labelMedium.copyWith(
-                        color: colors.onWarningContainer,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            SizedBox(height: AppSize.spaceMd),
-            if (requests.isEmpty)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
-                child: Text(
-                  language.tripsNoPendingRequests,
-                  style: textStyles.bodyMedium.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-              )
-            else
-              ...requests.map(
-                (request) => _PendingRequestTile(
-                  request: request,
-                  tripId: tripId,
-                  actionBusy: actionBusy,
-                  onRunAction: onRunAction,
                 ),
               ),
-            SizedBox(height: AppSize.spaceLg),
-            Divider(color: colors.outlineVariant),
-            SizedBox(height: AppSize.spaceLg),
-
-            // Organizer actions for OPEN trips
-            _OrganizerOpenTripActions(
+              if (requests.isNotEmpty)
+                DetailPill(
+                  label: '${requests.length}',
+                  color: AppPalette.accent,
+                ),
+            ],
+          ),
+        ),
+        if (requests.isEmpty)
+          Padding(
+            padding: EdgeInsets.all(AppSize.spaceLg),
+            child: Text(
+              language.tripsNoPendingRequests,
+              style: textStyles.bodyMedium.copyWith(
+                color: colors.textSecondary,
+              ),
+            ),
+          )
+        else
+          for (final request in requests)
+            _PendingRequestRow(
+              request: request,
               tripId: tripId,
-              memberCount: 0, // Will be overridden by parent
               actionBusy: actionBusy,
               onRunAction: onRunAction,
             ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }
 
-class _PendingRequestTile extends ConsumerWidget {
-  const _PendingRequestTile({
+class _PendingRequestRow extends ConsumerWidget {
+  const _PendingRequestRow({
     required this.request,
     required this.tripId,
     required this.actionBusy,
@@ -1273,83 +1345,55 @@ class _PendingRequestTile extends ConsumerWidget {
     final colors = context.color;
     final textStyles = context.textStyle;
     final language = context.language;
+    final name = userDisplayName(request.userId, userName: request.userName);
+    final message = request.message?.trim() ?? '';
 
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: AppSize.spaceSm),
-      padding: EdgeInsets.all(AppSize.spaceMd),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(12.r),
-      ),
+    return Padding(
+      padding: EdgeInsets.all(AppSize.spaceLg),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           InkWell(
             onTap: () =>
                 context.push(AppRoutePaths.userProfilePath(request.userId)),
-            borderRadius: BorderRadius.circular(12.r),
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 2.h),
-              child: Row(
-                children: [
-                  MemberAvatar(
-                    name: userDisplayName(
-                      request.userId,
-                      userName: request.userName,
-                    ),
-                    imageUrl: request.avatarUrl,
-                    size: 36.sp,
-                  ),
-                  SizedBox(width: AppSize.spaceMd),
-                  Expanded(
-                    child: Text(
-                      userDisplayName(
-                        request.userId,
-                        userName: request.userName,
-                      ),
-                      style: textStyles.bodyMedium.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w500,
-                      ),
+            borderRadius: BorderRadius.circular(AppSize.radius),
+            child: Row(
+              children: [
+                MemberAvatar(name: name, imageUrl: request.avatarUrl, size: 36),
+                SizedBox(width: AppSize.spaceMd),
+                Expanded(
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.titleSmall.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: colors.textPrimary,
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    color: colors.textTertiary,
-                    size: 20.sp,
-                  ),
-                ],
-              ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20.sp,
+                  color: colors.textTertiary,
+                ),
+              ],
             ),
           ),
-          if (request.message != null &&
-              request.message!.trim().isNotEmpty) ...[
+          if (message.isNotEmpty) ...[
             SizedBox(height: AppSize.spaceSm),
             Container(
               padding: EdgeInsets.all(AppSize.spaceSm),
               decoration: BoxDecoration(
-                color: colors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(8.r),
+                color: context.pageBackground,
+                borderRadius: BorderRadius.circular(AppSize.radius),
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.format_quote,
-                    color: colors.textTertiary,
-                    size: 16.sp,
-                  ),
-                  SizedBox(width: AppSize.spaceXs),
-                  Expanded(
-                    child: Text(
-                      request.message!,
-                      style: textStyles.bodySmall.copyWith(
-                        color: colors.textSecondary,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ),
-                ],
+              child: Text(
+                '“$message”',
+                style: textStyles.bodySmall.copyWith(
+                  color: colors.textSecondary,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
             ),
           ],
@@ -1357,7 +1401,9 @@ class _PendingRequestTile extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: FilledButton(
+                child: DetailButton(
+                  label: language.tripsAccept,
+                  color: colors.success,
                   onPressed: actionBusy
                       ? null
                       : () => onRunAction(
@@ -1365,16 +1411,14 @@ class _PendingRequestTile extends ConsumerWidget {
                               .read(tripActionControllerProvider.notifier)
                               .accept(tripId: tripId, requestId: request.id),
                         ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.success,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: Text(language.tripsAccept),
                 ),
               ),
               SizedBox(width: AppSize.spaceSm),
               Expanded(
-                child: OutlinedButton(
+                child: DetailButton(
+                  label: language.tripsReject,
+                  color: colors.textSecondary,
+                  outlined: true,
                   onPressed: actionBusy
                       ? null
                       : () => onRunAction(
@@ -1382,7 +1426,6 @@ class _PendingRequestTile extends ConsumerWidget {
                               .read(tripActionControllerProvider.notifier)
                               .reject(tripId: tripId, requestId: request.id),
                         ),
-                  child: Text(language.tripsReject),
                 ),
               ),
             ],
@@ -1393,76 +1436,8 @@ class _PendingRequestTile extends ConsumerWidget {
   }
 }
 
-class _OrganizerOpenTripActions extends ConsumerWidget {
-  const _OrganizerOpenTripActions({
-    required this.tripId,
-    required this.memberCount,
-    required this.actionBusy,
-    required this.onRunAction,
-  });
-
-  final int tripId;
-  final int memberCount;
-  final bool actionBusy;
-  final Future<void> Function(Future<bool> Function()) onRunAction;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.color;
-    final textStyles = context.textStyle;
-    final language = context.language;
-
-    // Get actual member count from trip detail
-    final detail = ref.watch(tripDetailProvider(tripId)).value;
-    final actualMemberCount = detail?.trip.memberCount ?? 0;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FilledButton.icon(
-          onPressed: actionBusy || actualMemberCount < 2
-              ? null
-              : () => onRunAction(
-                  () => ref
-                      .read(tripActionControllerProvider.notifier)
-                      .updateStatus(tripId: tripId, status: 'STARTED'),
-                ),
-          icon: const Icon(Icons.play_arrow_outlined),
-          label: Text(language.tripsStartTrip),
-        ),
-        if (actualMemberCount < 2) ...[
-          SizedBox(height: AppSize.spaceXs),
-          Text(
-            language.tripsStartNeedsMembers,
-            style: textStyles.bodySmall.copyWith(color: colors.textSecondary),
-            textAlign: TextAlign.center,
-          ),
-        ],
-        SizedBox(height: AppSize.spaceSm),
-        OutlinedButton.icon(
-          onPressed: actionBusy
-              ? null
-              : () => onRunAction(
-                  () => ref
-                      .read(tripActionControllerProvider.notifier)
-                      .updateStatus(tripId: tripId, status: 'CANCELLED'),
-                ),
-          icon: Icon(Icons.cancel_outlined, color: colors.error),
-          label: Text(
-            language.tripsCancelTrip,
-            style: TextStyle(color: colors.error),
-          ),
-          style: OutlinedButton.styleFrom(
-            side: BorderSide(color: colors.error),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
-// Skeleton Loading
+// Skeleton
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _TripDetailSkeleton extends StatelessWidget {
@@ -1470,39 +1445,47 @@ class _TripDetailSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.color;
-
-    return CustomScrollView(
-      slivers: [
-        SliverAppBar(
-          expandedHeight: 200.h,
-          pinned: true,
-          backgroundColor: colors.surfaceContainerHigh,
-          flexibleSpace: FlexibleSpaceBar(
-            background: ShimmerLoading(
-              child: Container(color: colors.surfaceContainerHigh),
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: EdgeInsets.all(AppSize.spaceLg),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              // Info cards skeleton
-              Row(
-                children: [
-                  Expanded(child: ShimmerCard(height: 100.h)),
-                  SizedBox(width: AppSize.spaceMd),
-                  Expanded(child: ShimmerCard(height: 100.h)),
-                  SizedBox(width: AppSize.spaceMd),
-                  Expanded(child: ShimmerCard(height: 100.h)),
-                ],
+    final top = MediaQuery.paddingOf(context).top;
+    final coverHeight = top + 150.h;
+    return ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      children: [
+        Stack(
+          children: [
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: coverHeight,
+              child: ShimmerLoading(
+                child: ColoredBox(color: context.color.surfaceContainerHigh),
               ),
-              SizedBox(height: AppSize.spaceLg),
-              ShimmerCard(height: 120.h),
-              SizedBox(height: AppSize.spaceLg),
-              ShimmerCard(height: 200.h),
-            ]),
+            ),
+            Positioned(
+              top: top + AppSize.spaceMd,
+              left: tripPageGutter,
+              child: const DetailBackButton(),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                tripPageGutter,
+                coverHeight - 44.h,
+                tripPageGutter,
+                0,
+              ),
+              child: ShimmerCard(height: 210.h),
+            ),
+          ],
+        ),
+        Padding(
+          padding: EdgeInsets.all(tripPageGutter),
+          child: Column(
+            children: [
+              ShimmerCard(height: 96.h),
+              SizedBox(height: AppSize.spaceMd),
+              ShimmerCard(height: 180.h),
+            ],
           ),
         ),
       ],

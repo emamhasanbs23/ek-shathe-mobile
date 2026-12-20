@@ -53,9 +53,12 @@ class _TripApi implements TripApi {
   }
 
   @override
-  Future<TripListResponse> listMine({CancelToken? cancelToken}) async {
+  Future<TripListResponse> listMine({
+    String? q,
+    CancelToken? cancelToken,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'q': q};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
@@ -81,9 +84,18 @@ class _TripApi implements TripApi {
   }
 
   @override
-  Future<TripListResponse> discover({CancelToken? cancelToken}) async {
+  Future<TripListResponse> discover({
+    String? q,
+    String? from,
+    String? to,
+    CancelToken? cancelToken,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'q': q,
+      r'from': from,
+      r'to': to,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;

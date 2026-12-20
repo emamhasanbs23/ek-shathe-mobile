@@ -1,17 +1,24 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The nav's highlight color. The brand navy disappears on dark surfaces,
-/// so dark mode uses the light on-container tint of it instead.
-Color _navAccent(BuildContext context) => context.isDarkMode
-    ? context.color.onPrimaryContainer
-    : context.color.primary;
+/// Nav colors: a deep navy bar in both themes, white for the selected
+/// item, muted white for the rest, and a white center action.
+abstract final class _NavColors {
+  static const Color bar = AppPalette.navBar;
+  static const Color selected = Colors.white;
+  static final Color unselected = Colors.white.withValues(alpha: 0.6);
+  static final Color selectedPill = Colors.white.withValues(alpha: 0.12);
+  static const Color action = AppPalette.accent;
+  static const Color onAction = Colors.white;
+  static const Color actionDisc = AppPalette.accent;
+}
 
 /// One side destination in [AppBottomNavBar].
 class AppNavItem {
@@ -49,9 +56,19 @@ class AppBottomNavBar extends StatelessWidget {
     required this.centerTooltip,
   });
 
-  static const double _barHeight = 68;
-  static const double _buttonSize = 62;
-  static const double _notchGap = 8;
+  /// Space above the icons, inside the bar.
+  static const double _itemsTop = 12;
+
+  /// Height of the icon + label row.
+  static const double _itemsHeight = 60;
+
+  /// Least space below the labels. On phones with a home indicator the
+  /// safe-area inset is used instead, trimmed so the gap above the
+  /// indicator roughly matches the gap above the icons.
+  static const double _itemsBottomMin = 12;
+  static const double _homeIndicatorTrim = 8;
+  static const double _buttonSize = 70;
+  static const double _notchGap = 12;
 
   /// How far the button's center sits above the bar's top edge; negative
   /// sinks it below the edge, deeper into the notch.
@@ -70,6 +87,10 @@ class AppBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.color;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final bottomPad = math.max(
+      bottomInset - _homeIndicatorTrim,
+      _itemsBottomMin,
+    );
     final half = items.length ~/ 2;
     const notchRadius = _buttonSize / 2 + _notchGap;
 
@@ -84,7 +105,7 @@ class AppBottomNavBar extends StatelessWidget {
     }
 
     return SizedBox(
-      height: _lift + _barHeight + bottomInset,
+      height: _lift + _itemsTop + _itemsHeight + bottomPad,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final cx = constraints.maxWidth / 2;
@@ -97,23 +118,23 @@ class AppBottomNavBar extends StatelessWidget {
                     barTop: _lift,
                     notchCenter: const Offset(0, _lift - _buttonRise),
                     notchRadius: notchRadius,
-                    fill: colors.surface,
-                    // Shadows barely read on dark surfaces, so the edge
-                    // gets a faint hairline there instead.
+                    fill: _NavColors.bar,
+                    // The navy bar nearly matches a dark page, so the edge
+                    // gets a faint light hairline there.
                     border: context.isDarkMode
-                        ? colors.outlineVariant.withValues(alpha: 0.6)
+                        ? Colors.white.withValues(alpha: 0.08)
                         : null,
                     shadow: colors.shadow.withValues(
-                      alpha: context.isDarkMode ? 0.30 : 0.09,
+                      alpha: context.isDarkMode ? 0.40 : 0.22,
                     ),
                   ),
                 ),
               ),
               Positioned(
-                top: _lift,
+                top: _lift + _itemsTop,
                 left: AppSize.spaceXs,
                 right: AppSize.spaceXs,
-                height: _barHeight,
+                height: _itemsHeight,
                 child: Row(
                   children: [
                     for (var i = 0; i < half; i++) item(i),
@@ -168,9 +189,6 @@ class _CenterButtonState extends State<_CenterButton> {
   Widget build(BuildContext context) {
     final colors = context.color;
     final isDark = context.isDarkMode;
-    final navy = colors.primary;
-    // A touch lighter at the top-left gives the dark disc some depth.
-    final highlight = Color.lerp(navy, Colors.white, 0.14)!;
 
     return Tooltip(
       message: widget.tooltip,
@@ -190,41 +208,44 @@ class _CenterButtonState extends State<_CenterButton> {
             scale: _pressed ? 0.92 : 1,
             duration: const Duration(milliseconds: 140),
             curve: Curves.easeOut,
-            // A dark brand disc with a white icon.
+            // A white disc with a soft shadow and the navy icon.
             child: Container(
               width: widget.size,
               height: widget.size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [highlight, navy],
-                ),
-                // Navy barely separates from a dark bar, so add a faint rim.
-                border: isDark
-                    ? Border.all(
-                        color: colors.onPrimaryContainer.withValues(
-                          alpha: 0.18,
-                        ),
-                      )
-                    : null,
+                color: _NavColors.actionDisc,
                 boxShadow: [
                   // Kept tight and centered so the gap to the notch reads
                   // the same width all the way around.
                   BoxShadow(
-                    color: colors.shadow.withValues(alpha: isDark ? 0.5 : 0.18),
-                    blurRadius: 6,
-                    offset: const Offset(0, 1),
+                    color: colors.shadow.withValues(alpha: isDark ? 0.5 : 0.22),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
                   ),
                   BoxShadow(
-                    color: navy.withValues(alpha: 0.22),
-                    blurRadius: 10,
-                    spreadRadius: -3,
+                    color: colors.shadow.withValues(alpha: isDark ? 0.3 : 0.1),
+                    blurRadius: 16,
+                    spreadRadius: -2,
+                    offset: const Offset(0, 4),
                   ),
                 ],
               ),
-              child: Icon(widget.icon, color: colors.onPrimary, size: 30),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Orange behind the icon so the cut-out plus stays orange.
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: const BoxDecoration(
+                      color: _NavColors.action,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Icon(widget.icon, color: _NavColors.onAction, size: 34),
+                ],
+              ),
             ),
           ),
         ),
@@ -248,11 +269,9 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.color;
     final textStyles = context.textStyle;
-    final accent = _navAccent(context);
-    final fg = selected ? accent : colors.textTertiary;
-    final pill = accent.withValues(alpha: context.isDarkMode ? 0.16 : 0.10);
+    final fg = selected ? _NavColors.selected : _NavColors.unselected;
+    final pill = _NavColors.selectedPill;
     final count = item.badgeCount;
 
     return Semantics(
@@ -263,7 +282,7 @@ class _NavItem extends StatelessWidget {
       child: InkResponse(
         onTap: onTap,
         radius: 36,
-        splashColor: colors.primary.withValues(alpha: 0.08),
+        splashColor: Colors.white.withValues(alpha: 0.10),
         highlightColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -281,6 +300,8 @@ class _NavItem extends StatelessWidget {
               ),
               child: Badge(
                 isLabelVisible: count > 0,
+                backgroundColor: _NavColors.action,
+                textColor: Colors.white,
                 label: Text(count > 99 ? '99+' : '$count'),
                 child: AnimatedSwitcher(
                   duration: _duration,

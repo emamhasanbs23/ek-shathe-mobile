@@ -115,7 +115,7 @@ class SectionHeaderWithCount extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
             decoration: BoxDecoration(
               color: colors.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.circular(AppSize.radius),
             ),
             child: Text(
               count.toString(),

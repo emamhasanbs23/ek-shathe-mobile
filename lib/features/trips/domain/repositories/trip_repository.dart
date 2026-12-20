@@ -3,6 +3,7 @@ import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dar
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
+import 'package:ek_shathe_mobile/features/trips/domain/entities/trip_filter.dart';
 import 'package:fpdart/fpdart.dart';
 
 abstract class TripRepository {
@@ -16,9 +17,13 @@ abstract class TripRepository {
     String? origin,
   });
 
-  Future<Either<Failure, List<TripDto>>> listMine();
+  /// Trips the user is an active member of, optionally narrowed by [query].
+  Future<Either<Failure, List<TripDto>>> listMine({String? query});
 
-  Future<Either<Failure, List<TripDto>>> discover();
+  /// Open trips with free seats, optionally narrowed by [filter].
+  Future<Either<Failure, List<TripDto>>> discover({
+    TripFilter filter = TripFilter.empty,
+  });
 
   Future<Either<Failure, TripDto>> getTrip(int tripId);
 

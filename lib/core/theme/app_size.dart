@@ -15,10 +15,9 @@ class AppSize {
   static double get space3xl => 32.sp;
   static double get space4xl => 48.sp;
 
-  static double get radiusSm => 4.r;
-  static double get radiusMd => 8.r;
-  static double get radiusLg => 12.r;
-  static double get radiusXl => 20.r;
+  /// The one corner radius used across the app: cards, buttons, fields,
+  /// chips, dialogs and sheets. Pills and circles stay fully round.
+  static double get radius => 12.r;
 
   static EdgeInsets get pagePadding =>
       EdgeInsets.symmetric(horizontal: spaceLg, vertical: spaceMd);

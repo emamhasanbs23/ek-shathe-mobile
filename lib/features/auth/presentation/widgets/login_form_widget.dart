@@ -58,7 +58,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                   colors.primaryContainer.withValues(alpha: 0.5),
                 ],
               ),
-              borderRadius: BorderRadius.circular(AppSize.radiusXl),
+              borderRadius: BorderRadius.circular(AppSize.radius),
             ),
             child: Image.asset(
               AppAssets.appLogo,

@@ -9,4 +9,7 @@ abstract final class StorageKeys {
   static const rememberMe = 'remember_me';
   static const rememberedEmail = 'remembered_email';
   static const rememberedPassword = 'remembered_password';
+
+  /// Followed by the user id: one bookmark list per account on the device.
+  static const bookmarkedTripsPrefix = 'bookmarked_trips_';
 }

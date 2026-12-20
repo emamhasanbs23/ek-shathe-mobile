@@ -6,6 +6,7 @@ import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dar
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/repositories/trip_repository_impl.dart';
+import 'package:ek_shathe_mobile/features/trips/domain/entities/trip_filter.dart';
 import 'package:ek_shathe_mobile/features/trips/domain/repositories/trip_repository.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -40,9 +41,35 @@ TripRepository tripRepository(Ref ref) {
   return TripRepositoryImpl(api: ref.watch(tripApiProvider));
 }
 
+/// Current Discover search criteria. [discoverTripsProvider] reacts to it.
+@riverpod
+class DiscoverFilter extends _$DiscoverFilter {
+  @override
+  TripFilter build() => TripFilter.empty;
+
+  void setQuery(String query) => state = state.copyWith(query: query);
+
+  void setRange(({DateTime start, DateTime end})? range) =>
+      state = state.withRange(range);
+
+  void clear() => state = TripFilter.empty;
+}
+
+/// Current My Trips keyword. [myTripsProvider] reacts to it.
+@riverpod
+class MyTripsQuery extends _$MyTripsQuery {
+  @override
+  String build() => '';
+
+  void set(String query) => state = query;
+}
+
 @riverpod
 Future<List<TripDto>> discoverTrips(Ref ref) async {
-  final result = await ref.watch(tripRepositoryProvider).discover();
+  final filter = ref.watch(discoverFilterProvider);
+  final result = await ref
+      .watch(tripRepositoryProvider)
+      .discover(filter: filter);
   return switch (result) {
     Left(:final value) => throw value,
     Right(:final value) => value,
@@ -51,7 +78,8 @@ Future<List<TripDto>> discoverTrips(Ref ref) async {
 
 @riverpod
 Future<List<TripDto>> myTrips(Ref ref) async {
-  final result = await ref.watch(tripRepositoryProvider).listMine();
+  final query = ref.watch(myTripsQueryProvider);
+  final result = await ref.watch(tripRepositoryProvider).listMine(query: query);
   return switch (result) {
     Left(:final value) => throw value,
     Right(:final value) => value,

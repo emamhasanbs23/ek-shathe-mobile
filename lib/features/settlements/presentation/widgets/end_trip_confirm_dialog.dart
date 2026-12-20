@@ -28,7 +28,7 @@ class _EndTripConfirmDialog extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.symmetric(horizontal: AppSize.space2xl),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSize.radiusXl),
+        borderRadius: BorderRadius.circular(AppSize.radius),
       ),
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -81,7 +81,7 @@ class _EndTripConfirmDialog extends StatelessWidget {
                   backgroundColor: colors.primary,
                   foregroundColor: colors.onPrimary,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSize.radiusLg),
+                    borderRadius: BorderRadius.circular(AppSize.radius),
                   ),
                 ),
                 child: Text(
@@ -90,16 +90,23 @@ class _EndTripConfirmDialog extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: AppSize.spaceXs),
+            SizedBox(height: AppSize.spaceSm),
             SizedBox(
               width: double.infinity,
               height: AppSize.buttonHeight,
-              child: TextButton(
+              child: OutlinedButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                style: TextButton.styleFrom(
-                  foregroundColor: colors.textSecondary,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.textPrimary,
+                  side: BorderSide(color: colors.outlineVariant),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSize.radius),
+                  ),
                 ),
-                child: Text(language.commonCancel),
+                child: Text(
+                  language.commonCancel,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
             ),
           ],

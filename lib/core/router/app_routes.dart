@@ -8,6 +8,7 @@ abstract final class AppRoutePaths {
   static const myProfile = '/profile';
   static const userProfile = '/profiles/:userId';
   static const createTrip = '/trips/create';
+  static const bookmarks = '/bookmarks';
   static const tripDetail = '/trips/:tripId';
   static const tripExpenses = '/trips/:tripId/expenses';
   static const tripExpenseCreate = '/trips/:tripId/expenses/create';
@@ -45,6 +46,7 @@ class TripRoutes {
   static const myProfile = 'myProfile';
   static const userProfile = 'userProfile';
   static const createTrip = 'createTrip';
+  static const bookmarks = 'bookmarks';
   static const tripDetail = 'tripDetail';
   static const tripExpenses = 'tripExpenses';
   static const tripExpenseCreate = 'tripExpenseCreate';

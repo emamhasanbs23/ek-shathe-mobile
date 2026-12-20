@@ -20,6 +20,9 @@ abstract class TripDto with _$TripDto {
     required int seatsLeft,
     DateTime? createdAt,
     DateTime? updatedAt,
+
+    /// Only set on Discover: `PENDING` when the viewer already asked to join.
+    String? joinRequestStatus,
   }) = _TripDto;
 
   factory TripDto.fromJson(Map<String, dynamic> json) =>

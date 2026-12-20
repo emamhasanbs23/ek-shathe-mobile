@@ -56,7 +56,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
                   colors.secondaryContainer.withValues(alpha: 0.5),
                 ],
               ),
-              borderRadius: BorderRadius.circular(AppSize.radiusXl),
+              borderRadius: BorderRadius.circular(AppSize.radius),
             ),
             child: Image.asset(
               AppAssets.appLogo,
