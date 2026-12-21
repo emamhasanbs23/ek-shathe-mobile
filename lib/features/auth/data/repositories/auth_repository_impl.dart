@@ -6,10 +6,14 @@ import 'package:ek_shathe_mobile/core/network/network_guard.dart';
 import 'package:ek_shathe_mobile/core/storage/secure_storage_service.dart';
 import 'package:ek_shathe_mobile/core/storage/storage_keys.dart';
 import 'package:ek_shathe_mobile/features/auth/data/models/auth_user_dto.dart';
+import 'package:ek_shathe_mobile/features/auth/data/models/forgot_password_request.dart';
 import 'package:ek_shathe_mobile/features/auth/data/models/login_request.dart';
 import 'package:ek_shathe_mobile/features/auth/data/models/logout_request.dart';
 import 'package:ek_shathe_mobile/features/auth/data/models/refresh_token_request.dart';
 import 'package:ek_shathe_mobile/features/auth/data/models/register_request.dart';
+import 'package:ek_shathe_mobile/features/auth/data/models/resend_verification_request.dart';
+import 'package:ek_shathe_mobile/features/auth/data/models/reset_password_request.dart';
+import 'package:ek_shathe_mobile/features/auth/data/models/verify_email_request.dart';
 import 'package:ek_shathe_mobile/features/auth/domain/entities/auth_user.dart';
 import 'package:ek_shathe_mobile/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fpdart/fpdart.dart';
@@ -123,6 +127,131 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       return const Left(UnexpectedFailure());
     }
+  }
+
+  @override
+  Future<Either<Failure, AuthUser>> verifyEmail({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      final response = await guardApi(
+        'AuthRepository.verifyEmail',
+        () => _api.verifyEmail(VerifyEmailRequest(email: email, code: code)),
+      );
+
+      final data = response.data;
+      if (data == null ||
+          data.accessToken.isEmpty ||
+          data.refreshToken.isEmpty) {
+        return const Left(LoginFailedFailure());
+      }
+
+      await _persistTokens(
+        accessToken: data.accessToken,
+        refreshToken: data.refreshToken,
+      );
+      final user = _toDomain(data.user);
+      await _persistUser(user);
+      AppLogger.i('AuthRepository.verifyEmail succeeded for ${user.email}');
+      return Right(user);
+    } on Failure catch (failure) {
+      AppLogger.w('AuthRepository.verifyEmail rejected: ${failure.message}');
+      return Left(failure);
+    } on Object catch (error, stackTrace) {
+      AppLogger.e(
+        'AuthRepository.verifyEmail failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return const Left(UnexpectedFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> resendVerification({
+    required String email,
+  }) async {
+    try {
+      await guardApi(
+        'AuthRepository.resendVerification',
+        () => _api.resendVerification(ResendVerificationRequest(email: email)),
+      );
+      return const Right(null);
+    } on Failure catch (failure) {
+      AppLogger.w(
+        'AuthRepository.resendVerification rejected: ${failure.message}',
+      );
+      return Left(failure);
+    } on Object catch (error, stackTrace) {
+      AppLogger.e(
+        'AuthRepository.resendVerification failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return const Left(UnexpectedFailure());
+    }
+  }
+
+  /// Runs [call]; maps thrown failures / errors to [Left] with logging.
+  Future<Either<Failure, T>> _run<T>(
+    String tag,
+    Future<T> Function() call,
+  ) async {
+    try {
+      return Right(await call());
+    } on Failure catch (failure) {
+      AppLogger.w('$tag rejected: ${failure.message}');
+      return Left(failure);
+    } on Object catch (error, stackTrace) {
+      AppLogger.e('$tag failed', error: error, stackTrace: stackTrace);
+      return const Left(UnexpectedFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> requestPasswordReset({required String email}) {
+    const tag = 'AuthRepository.requestPasswordReset';
+    return _run(tag, () async {
+      await guardApi(
+        tag,
+        () => _api.forgotPassword(ForgotPasswordRequest(email: email)),
+      );
+    });
+  }
+
+  @override
+  Future<Either<Failure, String>> verifyResetCode({
+    required String email,
+    required String code,
+  }) {
+    const tag = 'AuthRepository.verifyResetCode';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () =>
+            _api.verifyResetCode(VerifyEmailRequest(email: email, code: code)),
+      );
+      final token = response.data?.resetToken;
+      if (token == null || token.isEmpty) throw const UnexpectedFailure();
+      return token;
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> resetPassword({
+    required String resetToken,
+    required String password,
+  }) {
+    const tag = 'AuthRepository.resetPassword';
+    return _run(tag, () async {
+      await guardApi(
+        tag,
+        () => _api.resetPassword(
+          ResetPasswordRequest(resetToken: resetToken, password: password),
+        ),
+      );
+    });
   }
 
   @override

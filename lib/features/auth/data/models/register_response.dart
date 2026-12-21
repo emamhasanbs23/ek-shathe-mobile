@@ -19,7 +19,14 @@ abstract class RegisterResponse with _$RegisterResponse implements ApiResponse {
 
 @freezed
 abstract class RegisterData with _$RegisterData {
-  const factory RegisterData({required AuthUserDto user}) = _RegisterData;
+  const factory RegisterData({
+    required AuthUserDto user,
+    @Default(true) bool verificationRequired,
+
+    /// False when the backend couldn't queue the email; the verify screen
+    /// offers resend.
+    @Default(true) bool emailSent,
+  }) = _RegisterData;
 
   factory RegisterData.fromJson(Map<String, dynamic> json) =>
       _$RegisterDataFromJson(json);

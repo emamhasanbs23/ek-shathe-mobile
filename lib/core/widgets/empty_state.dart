@@ -86,14 +86,14 @@ class EmptyState extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ],
-            if (actionLabel != null && onAction != null) ...[
-              SizedBox(height: compact ? AppSize.spaceLg : AppSize.space2xl),
-              AppButton(
-                label: actionLabel!,
-                expand: false,
-                onPressed: onAction,
-              ),
-            ],
+            // if (actionLabel != null && onAction != null) ...[
+            //   SizedBox(height: compact ? AppSize.spaceLg : AppSize.space2xl),
+            //   AppButton(
+            //     label: actionLabel!,
+            //     expand: false,
+            //     onPressed: onAction,
+            //   ),
+            // ],
           ],
         ),
       ),

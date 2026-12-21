@@ -526,6 +526,8 @@ class _ProfileCoverHeader extends StatelessWidget {
                       name: profile.name,
                       imageUrl: profile.avatarUrl,
                       size: _avatarSize,
+                      backgroundColor: context.brandAccent,
+                      foregroundColor: context.onBrandAccent,
                     ),
                   ),
                   if (isOwn)

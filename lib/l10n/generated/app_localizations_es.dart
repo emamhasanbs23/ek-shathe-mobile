@@ -194,7 +194,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerHaveAccount => 'Inicia sesión';
 
   @override
-  String get registerSuccess => 'Cuenta creada. Inicia sesión.';
+  String get registerSuccess =>
+      'Cuenta creada. Revisa tu correo para ver el código.';
 
   @override
   String get authEmailHint => 'tu@ejemplo.com';
@@ -948,4 +949,91 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tripShareCopied => 'Detalles del viaje copiados';
+
+  @override
+  String get errorEmailNotVerified =>
+      'Primero verifica tu correo. Te enviamos un código nuevo.';
+
+  @override
+  String get verifyEmailTitle => 'Verifica tu correo';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return 'Ingresa el código de 6 dígitos que enviamos a $email';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => 'Código de verificación';
+
+  @override
+  String get verifyEmailCodeHint => '123456';
+
+  @override
+  String get verifyEmailCodeInvalid => 'Ingresa el código de 6 dígitos';
+
+  @override
+  String get verifyEmailSubmit => 'Verificar';
+
+  @override
+  String get verifyEmailResend => '¿No lo recibiste? Reenviar código';
+
+  @override
+  String verifyEmailResendIn(int seconds) {
+    return 'Reenviar código en ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailResent => 'Te enviamos un código nuevo';
+
+  @override
+  String get verifyEmailSuccess => 'Correo verificado. ¡Bienvenido!';
+
+  @override
+  String get verifyEmailWrongEmail => '¿Correo incorrecto?';
+
+  @override
+  String get loginForgotPassword => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get forgotPasswordTitle => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Ingresa el correo de tu cuenta y te enviaremos un código para restablecerla';
+
+  @override
+  String get forgotPasswordSubmit => 'Enviar código';
+
+  @override
+  String get forgotPasswordRemembered => '¿La recordaste?';
+
+  @override
+  String get resetCodeTitle => 'Ingresa el código';
+
+  @override
+  String get resetPasswordTitle => 'Crea una nueva contraseña';
+
+  @override
+  String get resetPasswordSubtitle =>
+      'Elige una contraseña que no hayas usado aquí antes';
+
+  @override
+  String get resetPasswordNewLabel => 'Nueva contraseña';
+
+  @override
+  String get resetPasswordConfirmLabel => 'Confirmar contraseña';
+
+  @override
+  String get resetPasswordConfirmHint =>
+      'Vuelve a ingresar la nueva contraseña';
+
+  @override
+  String get resetPasswordMismatch => 'Las contraseñas no coinciden';
+
+  @override
+  String get resetPasswordSubmit => 'Restablecer contraseña';
+
+  @override
+  String get resetPasswordSuccess =>
+      'Contraseña actualizada. Inicia sesión con tu nueva contraseña.';
 }

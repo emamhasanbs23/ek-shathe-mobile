@@ -195,7 +195,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerHaveAccount => 'Sign in';
 
   @override
-  String get registerSuccess => 'Account created. Please sign in.';
+  String get registerSuccess =>
+      'Account created. Check your email for the code.';
 
   @override
   String get authEmailHint => 'you@example.com';
@@ -940,4 +941,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripShareCopied => 'Trip details copied';
+
+  @override
+  String get errorEmailNotVerified =>
+      'Please verify your email first. We sent you a new code.';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return 'Enter the 6-digit code we sent to $email';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => 'Verification code';
+
+  @override
+  String get verifyEmailCodeHint => '123456';
+
+  @override
+  String get verifyEmailCodeInvalid => 'Enter the 6-digit code';
+
+  @override
+  String get verifyEmailSubmit => 'Verify';
+
+  @override
+  String get verifyEmailResend => 'Didn\'t get it? Resend code';
+
+  @override
+  String verifyEmailResendIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailResent => 'A new code is on its way';
+
+  @override
+  String get verifyEmailSuccess => 'Email verified. Welcome!';
+
+  @override
+  String get verifyEmailWrongEmail => 'Incorrect email?';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot password?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your account email and we\'ll send you a code to reset it';
+
+  @override
+  String get forgotPasswordSubmit => 'Send code';
+
+  @override
+  String get forgotPasswordRemembered => 'Remembered it?';
+
+  @override
+  String get resetCodeTitle => 'Enter reset code';
+
+  @override
+  String get resetPasswordTitle => 'Set a new password';
+
+  @override
+  String get resetPasswordSubtitle =>
+      'Choose a password you haven\'t used here before';
+
+  @override
+  String get resetPasswordNewLabel => 'New password';
+
+  @override
+  String get resetPasswordConfirmLabel => 'Confirm password';
+
+  @override
+  String get resetPasswordConfirmHint => 'Re-enter the new password';
+
+  @override
+  String get resetPasswordMismatch => 'Passwords don\'t match';
+
+  @override
+  String get resetPasswordSubmit => 'Reset password';
+
+  @override
+  String get resetPasswordSuccess =>
+      'Password updated. Sign in with your new password.';
 }

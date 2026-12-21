@@ -12,12 +12,15 @@ abstract interface class ApiResponse {
 /// Cholo-Mile wire envelope shared by success and error responses.
 ///
 /// Success: `{ success: true, data: { ... }, message? }`
-/// Error:   `{ success: false, message, errors? }`
+/// Error:   `{ success: false, message, code?, errors? }`
 @freezed
 abstract class ApiEnvelope with _$ApiEnvelope implements ApiResponse {
   const factory ApiEnvelope({
     bool? success,
     String? message,
+
+    /// Machine-readable error code, e.g. `EMAIL_NOT_VERIFIED`.
+    String? code,
     @Default([]) List<dynamic> errors,
   }) = _ApiEnvelope;
 

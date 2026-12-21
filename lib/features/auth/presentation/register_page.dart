@@ -32,11 +32,12 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     if (!_formKey.currentState!.validate()) return;
 
     final messenger = ScaffoldMessenger.of(context);
+    final email = _emailController.text.trim();
     final success = await ref
         .read(registerControllerProvider.notifier)
         .submit(
           name: _nameController.text.trim(),
-          email: _emailController.text.trim(),
+          email: email,
           password: _passwordController.text,
         );
 
@@ -56,7 +57,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(context.language.registerSuccess)));
-    context.go(AppRoutePaths.login);
+    // Replace the sign-up form so back returns to sign in, not the form.
+    context.pushReplacement(AppRoutePaths.verifyEmailPath(email));
   }
 
   @override

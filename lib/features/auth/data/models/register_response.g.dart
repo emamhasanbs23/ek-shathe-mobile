@@ -25,7 +25,13 @@ Map<String, dynamic> _$RegisterResponseToJson(_RegisterResponse instance) =>
 _RegisterData _$RegisterDataFromJson(Map<String, dynamic> json) =>
     _RegisterData(
       user: AuthUserDto.fromJson(json['user'] as Map<String, dynamic>),
+      verificationRequired: json['verificationRequired'] as bool? ?? true,
+      emailSent: json['emailSent'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$RegisterDataToJson(_RegisterData instance) =>
-    <String, dynamic>{'user': instance.user};
+    <String, dynamic>{
+      'user': instance.user,
+      'verificationRequired': instance.verificationRequired,
+      'emailSent': instance.emailSent,
+    };

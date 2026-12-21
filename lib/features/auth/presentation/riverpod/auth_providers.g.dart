@@ -174,6 +174,247 @@ final class RegisterUseCaseProvider
 
 String _$registerUseCaseHash() => r'6701190a7912dee5f1d2da08527815d3303f1804';
 
+@ProviderFor(verifyEmailUseCase)
+final verifyEmailUseCaseProvider = VerifyEmailUseCaseProvider._();
+
+final class VerifyEmailUseCaseProvider
+    extends
+        $FunctionalProvider<
+          VerifyEmailUseCase,
+          VerifyEmailUseCase,
+          VerifyEmailUseCase
+        >
+    with $Provider<VerifyEmailUseCase> {
+  VerifyEmailUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'verifyEmailUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$verifyEmailUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<VerifyEmailUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  VerifyEmailUseCase create(Ref ref) {
+    return verifyEmailUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(VerifyEmailUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<VerifyEmailUseCase>(value),
+    );
+  }
+}
+
+String _$verifyEmailUseCaseHash() =>
+    r'3f751cf4ff55dabf95fae87de3a328c8030a8925';
+
+@ProviderFor(resendVerificationUseCase)
+final resendVerificationUseCaseProvider = ResendVerificationUseCaseProvider._();
+
+final class ResendVerificationUseCaseProvider
+    extends
+        $FunctionalProvider<
+          ResendVerificationUseCase,
+          ResendVerificationUseCase,
+          ResendVerificationUseCase
+        >
+    with $Provider<ResendVerificationUseCase> {
+  ResendVerificationUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'resendVerificationUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$resendVerificationUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<ResendVerificationUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ResendVerificationUseCase create(Ref ref) {
+    return resendVerificationUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ResendVerificationUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ResendVerificationUseCase>(value),
+    );
+  }
+}
+
+String _$resendVerificationUseCaseHash() =>
+    r'be45a62fda3a50012345b3f39007366086a536f1';
+
+@ProviderFor(requestPasswordResetUseCase)
+final requestPasswordResetUseCaseProvider =
+    RequestPasswordResetUseCaseProvider._();
+
+final class RequestPasswordResetUseCaseProvider
+    extends
+        $FunctionalProvider<
+          RequestPasswordResetUseCase,
+          RequestPasswordResetUseCase,
+          RequestPasswordResetUseCase
+        >
+    with $Provider<RequestPasswordResetUseCase> {
+  RequestPasswordResetUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'requestPasswordResetUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$requestPasswordResetUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<RequestPasswordResetUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  RequestPasswordResetUseCase create(Ref ref) {
+    return requestPasswordResetUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RequestPasswordResetUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RequestPasswordResetUseCase>(value),
+    );
+  }
+}
+
+String _$requestPasswordResetUseCaseHash() =>
+    r'0f129742abec7ac449618d41e74e8ecfcfa59eb4';
+
+@ProviderFor(verifyResetCodeUseCase)
+final verifyResetCodeUseCaseProvider = VerifyResetCodeUseCaseProvider._();
+
+final class VerifyResetCodeUseCaseProvider
+    extends
+        $FunctionalProvider<
+          VerifyResetCodeUseCase,
+          VerifyResetCodeUseCase,
+          VerifyResetCodeUseCase
+        >
+    with $Provider<VerifyResetCodeUseCase> {
+  VerifyResetCodeUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'verifyResetCodeUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$verifyResetCodeUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<VerifyResetCodeUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  VerifyResetCodeUseCase create(Ref ref) {
+    return verifyResetCodeUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(VerifyResetCodeUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<VerifyResetCodeUseCase>(value),
+    );
+  }
+}
+
+String _$verifyResetCodeUseCaseHash() =>
+    r'b28fd91888760d222bb2fafaa9717c89faa04d56';
+
+@ProviderFor(resetPasswordUseCase)
+final resetPasswordUseCaseProvider = ResetPasswordUseCaseProvider._();
+
+final class ResetPasswordUseCaseProvider
+    extends
+        $FunctionalProvider<
+          ResetPasswordUseCase,
+          ResetPasswordUseCase,
+          ResetPasswordUseCase
+        >
+    with $Provider<ResetPasswordUseCase> {
+  ResetPasswordUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'resetPasswordUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$resetPasswordUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<ResetPasswordUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ResetPasswordUseCase create(Ref ref) {
+    return resetPasswordUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ResetPasswordUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ResetPasswordUseCase>(value),
+    );
+  }
+}
+
+String _$resetPasswordUseCaseHash() =>
+    r'fb6a2857c931b6f075774ee2d6c68174c98e1d10';
+
 @ProviderFor(getCurrentUserUseCase)
 final getCurrentUserUseCaseProvider = GetCurrentUserUseCaseProvider._();
 

@@ -1,4 +1,5 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
+import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
@@ -18,6 +19,7 @@ class LoginFormWidget extends StatefulWidget {
     required this.onRememberMeChanged,
     required this.isSubmitting,
     required this.onSubmit,
+    required this.onForgotPassword,
     super.key,
   });
 
@@ -28,6 +30,7 @@ class LoginFormWidget extends StatefulWidget {
   final ValueChanged<bool> onRememberMeChanged;
   final bool isSubmitting;
   final VoidCallback onSubmit;
+  final VoidCallback onForgotPassword;
 
   @override
   State<LoginFormWidget> createState() => _LoginFormWidgetState();
@@ -82,53 +85,72 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                   : null,
             ),
             SizedBox(height: AppSize.spaceMd),
-            // Remember me
-            Align(
-              alignment: Alignment.centerLeft,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(AppSize.radius),
-                onTap: busy
-                    ? null
-                    : () => widget.onRememberMeChanged(!widget.rememberMe),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSize.spaceXs),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox.square(
-                        dimension: 24.r,
-                        child: Checkbox(
-                          value: widget.rememberMe,
-                          onChanged: busy
-                              ? null
-                              : (value) =>
-                                    widget.onRememberMeChanged(value ?? false),
-                          activeColor: context.brandAccent,
-                          checkColor: context.onBrandAccent,
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                          visualDensity: VisualDensity.compact,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4.r),
-                          ),
-                          side: BorderSide(
-                            color: colors.outlineVariant,
-                            width: 1.5,
+            // Remember me (left) and forgot password (right)
+            Row(
+              children: [
+                InkWell(
+                  borderRadius: BorderRadius.circular(AppSize.radius),
+                  onTap: busy
+                      ? null
+                      : () => widget.onRememberMeChanged(!widget.rememberMe),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: AppSize.spaceXs),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox.square(
+                          dimension: 24.r,
+                          child: Checkbox(
+                            value: widget.rememberMe,
+                            onChanged: busy
+                                ? null
+                                : (value) => widget.onRememberMeChanged(
+                                    value ?? false,
+                                  ),
+                            activeColor: context.brandAccent,
+                            checkColor: context.onBrandAccent,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            side: BorderSide(
+                              color: colors.outlineVariant,
+                              width: 1.5,
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(width: AppSize.spaceSm),
-                      Text(
-                        language.loginRememberMe,
-                        style: context.textStyle.bodyMedium.copyWith(
-                          color: colors.textPrimary,
-                          fontWeight: FontWeight.w500,
+                        SizedBox(width: AppSize.spaceSm),
+                        Text(
+                          language.loginRememberMe,
+                          style: context.textStyle.bodyMedium.copyWith(
+                            color: colors.textPrimary,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
+                const Spacer(),
+                TextButton(
+                  onPressed: busy ? null : widget.onForgotPassword,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppPalette.accent,
+                    padding: EdgeInsets.symmetric(horizontal: AppSize.spaceXs),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    language.loginForgotPassword,
+                    style: context.textStyle.bodyMedium.copyWith(
+                      color: AppPalette.accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
             ),
             SizedBox(height: AppSize.spaceLg),
             AppButton(

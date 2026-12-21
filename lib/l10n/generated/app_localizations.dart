@@ -455,7 +455,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Account created. Please sign in.'**
+  /// **'Account created. Check your email for the code.'**
   String get registerSuccess;
 
   /// No description provided for @authEmailHint.
@@ -1777,6 +1777,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip details copied'**
   String get tripShareCopied;
+
+  /// No description provided for @errorEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your email first. We sent you a new code.'**
+  String get errorEmailNotVerified;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to {email}'**
+  String verifyEmailSubtitle(String email);
+
+  /// No description provided for @verifyEmailCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get verifyEmailCodeLabel;
+
+  /// No description provided for @verifyEmailCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'123456'**
+  String get verifyEmailCodeHint;
+
+  /// No description provided for @verifyEmailCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get verifyEmailCodeInvalid;
+
+  /// No description provided for @verifyEmailSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyEmailSubmit;
+
+  /// No description provided for @verifyEmailResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t get it? Resend code'**
+  String get verifyEmailResend;
+
+  /// No description provided for @verifyEmailResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String verifyEmailResendIn(int seconds);
+
+  /// No description provided for @verifyEmailResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code is on its way'**
+  String get verifyEmailResent;
+
+  /// No description provided for @verifyEmailSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified. Welcome!'**
+  String get verifyEmailSuccess;
+
+  /// No description provided for @verifyEmailWrongEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email?'**
+  String get verifyEmailWrongEmail;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email and we\'ll send you a code to reset it'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @forgotPasswordSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get forgotPasswordSubmit;
+
+  /// No description provided for @forgotPasswordRemembered.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered it?'**
+  String get forgotPasswordRemembered;
+
+  /// No description provided for @resetCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reset code'**
+  String get resetCodeTitle;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password you haven\'t used here before'**
+  String get resetPasswordSubtitle;
+
+  /// No description provided for @resetPasswordNewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetPasswordNewLabel;
+
+  /// No description provided for @resetPasswordConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get resetPasswordConfirmLabel;
+
+  /// No description provided for @resetPasswordConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter the new password'**
+  String get resetPasswordConfirmHint;
+
+  /// No description provided for @resetPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get resetPasswordMismatch;
+
+  /// No description provided for @resetPasswordSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordSubmit;
+
+  /// No description provided for @resetPasswordSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in with your new password.'**
+  String get resetPasswordSuccess;
 }
 
 class _AppLocalizationsDelegate

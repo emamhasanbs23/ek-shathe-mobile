@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ApiEnvelope {
 
- bool? get success; String? get message; List<dynamic> get errors;
+ bool? get success; String? get message;/// Machine-readable error code, e.g. `EMAIL_NOT_VERIFIED`.
+ String? get code; List<dynamic> get errors;
 /// Create a copy of ApiEnvelope
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $ApiEnvelopeCopyWith<ApiEnvelope> get copyWith => _$ApiEnvelopeCopyWithImpl<ApiE
 @override
 bool operator ==(Object other) {
   final _this = this as ApiEnvelope;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApiEnvelope&&(identical(other.success, _this.success) || other.success == _this.success)&&(identical(other.message, _this.message) || other.message == _this.message)&&const DeepCollectionEquality().equals(other.errors, _this.errors));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApiEnvelope&&(identical(other.success, _this.success) || other.success == _this.success)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.code, _this.code) || other.code == _this.code)&&const DeepCollectionEquality().equals(other.errors, _this.errors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ApiEnvelope;
-  return Object.hash(runtimeType,_this.success,_this.message,const DeepCollectionEquality().hash(_this.errors));
+  return Object.hash(runtimeType,_this.success,_this.message,_this.code,const DeepCollectionEquality().hash(_this.errors));
 }
 
 @override
 String toString() {
   final _this = this as ApiEnvelope;
-  return 'ApiEnvelope(success: ${_this.success}, message: ${_this.message}, errors: ${_this.errors})';
+  return 'ApiEnvelope(success: ${_this.success}, message: ${_this.message}, code: ${_this.code}, errors: ${_this.errors})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $ApiEnvelopeCopyWith<$Res>  {
   factory $ApiEnvelopeCopyWith(ApiEnvelope value, $Res Function(ApiEnvelope) _then) = _$ApiEnvelopeCopyWithImpl;
 @useResult
 $Res call({
- bool? success, String? message, List<dynamic> errors
+ bool? success, String? message, String? code, List<dynamic> errors
 });
 
 
@@ -71,10 +72,11 @@ class _$ApiEnvelopeCopyWithImpl<$Res>
 
 /// Create a copy of ApiEnvelope
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? success = freezed,Object? message = freezed,Object? errors = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? success = freezed,Object? message = freezed,Object? code = freezed,Object? errors = null,}) {
   return _then(ApiEnvelope(
 success: freezed == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
 as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String?,errors: null == errors ? _self.errors : errors // ignore: cast_nullable_to_non_nullable
 as List<dynamic>,
   ));
@@ -161,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool? success,  String? message,  List<dynamic> errors)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool? success,  String? message,  String? code,  List<dynamic> errors)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ApiEnvelope() when $default != null:
-return $default(_that.success,_that.message,_that.errors);case _:
+return $default(_that.success,_that.message,_that.code,_that.errors);case _:
   return orElse();
 
 }
@@ -182,10 +184,10 @@ return $default(_that.success,_that.message,_that.errors);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool? success,  String? message,  List<dynamic> errors)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool? success,  String? message,  String? code,  List<dynamic> errors)  $default,) {final _that = this;
 switch (_that) {
 case _ApiEnvelope():
-return $default(_that.success,_that.message,_that.errors);case _:
+return $default(_that.success,_that.message,_that.code,_that.errors);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +204,10 @@ return $default(_that.success,_that.message,_that.errors);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool? success,  String? message,  List<dynamic> errors)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool? success,  String? message,  String? code,  List<dynamic> errors)?  $default,) {final _that = this;
 switch (_that) {
 case _ApiEnvelope() when $default != null:
-return $default(_that.success,_that.message,_that.errors);case _:
+return $default(_that.success,_that.message,_that.code,_that.errors);case _:
   return null;
 
 }
@@ -217,11 +219,13 @@ return $default(_that.success,_that.message,_that.errors);case _:
 @JsonSerializable()
 
 class _ApiEnvelope implements ApiEnvelope {
-  const _ApiEnvelope({this.success, this.message,  List<dynamic> errors = const []}): _errors = errors;
+  const _ApiEnvelope({this.success, this.message, this.code,  List<dynamic> errors = const []}): _errors = errors;
   factory _ApiEnvelope.fromJson(Map<String, dynamic> json) => _$ApiEnvelopeFromJson(json);
 
 @override final  bool? success;
 @override final  String? message;
+/// Machine-readable error code, e.g. `EMAIL_NOT_VERIFIED`.
+@override final  String? code;
  final  List<dynamic> _errors;
 @override@JsonKey() List<dynamic> get errors {
   if (_errors is EqualUnmodifiableListView) return _errors;
@@ -243,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApiEnvelope&&(identical(other.success, success) || other.success == success)&&(identical(other.message, message) || other.message == message)&&const DeepCollectionEquality().equals(other.errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApiEnvelope&&(identical(other.success, success) || other.success == success)&&(identical(other.message, message) || other.message == message)&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,success,message,const DeepCollectionEquality().hash(_errors));
+    return Object.hash(runtimeType,success,message,code,const DeepCollectionEquality().hash(_errors));
 }
 
 @override
 String toString() {
-    return 'ApiEnvelope(success: $success, message: $message, errors: $errors)';
+    return 'ApiEnvelope(success: $success, message: $message, code: $code, errors: $errors)';
 }
 
 
@@ -265,7 +269,7 @@ abstract mixin class _$ApiEnvelopeCopyWith<$Res> implements $ApiEnvelopeCopyWith
   factory _$ApiEnvelopeCopyWith(_ApiEnvelope value, $Res Function(_ApiEnvelope) _then) = __$ApiEnvelopeCopyWithImpl;
 @override @useResult
 $Res call({
- bool? success, String? message, List<dynamic> errors
+ bool? success, String? message, String? code, List<dynamic> errors
 });
 
 
@@ -282,10 +286,11 @@ class __$ApiEnvelopeCopyWithImpl<$Res>
 
 /// Create a copy of ApiEnvelope
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? success = freezed,Object? message = freezed,Object? errors = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? success = freezed,Object? message = freezed,Object? code = freezed,Object? errors = null,}) {
   return _then(_ApiEnvelope(
 success: freezed == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
 as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String?,errors: null == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
 as List<dynamic>,
   ));

@@ -15,9 +15,13 @@ abstract final class _NavColors {
   static const Color selected = Colors.white;
   static final Color unselected = Colors.white.withValues(alpha: 0.6);
   static final Color selectedPill = Colors.white.withValues(alpha: 0.12);
+
+  /// Orange for the unread badges.
   static const Color action = AppPalette.accent;
-  static const Color onAction = Colors.white;
-  static const Color actionDisc = AppPalette.accent;
+
+  /// Center create button: white disc with a navy plus.
+  static const Color onAction = AppPalette.brand;
+  static const Color actionDisc = Colors.white;
 }
 
 /// One side destination in [AppBottomNavBar].
@@ -68,7 +72,7 @@ class AppBottomNavBar extends StatelessWidget {
   static const double _itemsBottomMin = 12;
   static const double _homeIndicatorTrim = 8;
   static const double _buttonSize = 70;
-  static const double _notchGap = 12;
+  static const double _notchGap = 8;
 
   /// How far the button's center sits above the bar's top edge; negative
   /// sinks it below the edge, deeper into the notch.
@@ -231,21 +235,7 @@ class _CenterButtonState extends State<_CenterButton> {
                   ),
                 ],
               ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Orange behind the icon so the cut-out plus stays orange.
-                  Container(
-                    width: 16,
-                    height: 16,
-                    decoration: const BoxDecoration(
-                      color: _NavColors.action,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  Icon(widget.icon, color: _NavColors.onAction, size: 34),
-                ],
-              ),
+              child: Icon(widget.icon, color: _NavColors.onAction, size: 40),
             ),
           ),
         ),

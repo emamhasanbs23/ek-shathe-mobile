@@ -316,7 +316,9 @@ $RegisterDataCopyWith<$Res>? get data {
 /// @nodoc
 mixin _$RegisterData {
 
- AuthUserDto get user;
+ AuthUserDto get user; bool get verificationRequired;/// False when the backend couldn't queue the email; the verify screen
+/// offers resend.
+ bool get emailSent;
 /// Create a copy of RegisterData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -330,20 +332,20 @@ $RegisterDataCopyWith<RegisterData> get copyWith => _$RegisterDataCopyWithImpl<R
 @override
 bool operator ==(Object other) {
   final _this = this as RegisterData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegisterData&&(identical(other.user, _this.user) || other.user == _this.user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegisterData&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.verificationRequired, _this.verificationRequired) || other.verificationRequired == _this.verificationRequired)&&(identical(other.emailSent, _this.emailSent) || other.emailSent == _this.emailSent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RegisterData;
-  return Object.hash(runtimeType,_this.user);
+  return Object.hash(runtimeType,_this.user,_this.verificationRequired,_this.emailSent);
 }
 
 @override
 String toString() {
   final _this = this as RegisterData;
-  return 'RegisterData(user: ${_this.user})';
+  return 'RegisterData(user: ${_this.user}, verificationRequired: ${_this.verificationRequired}, emailSent: ${_this.emailSent})';
 }
 
 
@@ -354,7 +356,7 @@ abstract mixin class $RegisterDataCopyWith<$Res>  {
   factory $RegisterDataCopyWith(RegisterData value, $Res Function(RegisterData) _then) = _$RegisterDataCopyWithImpl;
 @useResult
 $Res call({
- AuthUserDto user
+ AuthUserDto user, bool verificationRequired, bool emailSent
 });
 
 
@@ -371,10 +373,12 @@ class _$RegisterDataCopyWithImpl<$Res>
 
 /// Create a copy of RegisterData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user = null,Object? verificationRequired = null,Object? emailSent = null,}) {
   return _then(RegisterData(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as AuthUserDto,
+as AuthUserDto,verificationRequired: null == verificationRequired ? _self.verificationRequired : verificationRequired // ignore: cast_nullable_to_non_nullable
+as bool,emailSent: null == emailSent ? _self.emailSent : emailSent // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of RegisterData
@@ -468,10 +472,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthUserDto user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthUserDto user,  bool verificationRequired,  bool emailSent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RegisterData() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.verificationRequired,_that.emailSent);case _:
   return orElse();
 
 }
@@ -489,10 +493,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthUserDto user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthUserDto user,  bool verificationRequired,  bool emailSent)  $default,) {final _that = this;
 switch (_that) {
 case _RegisterData():
-return $default(_that.user);case _:
+return $default(_that.user,_that.verificationRequired,_that.emailSent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -509,10 +513,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthUserDto user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthUserDto user,  bool verificationRequired,  bool emailSent)?  $default,) {final _that = this;
 switch (_that) {
 case _RegisterData() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.verificationRequired,_that.emailSent);case _:
   return null;
 
 }
@@ -524,10 +528,14 @@ return $default(_that.user);case _:
 @JsonSerializable()
 
 class _RegisterData implements RegisterData {
-  const _RegisterData({required this.user});
+  const _RegisterData({required this.user, this.verificationRequired = true, this.emailSent = true});
   factory _RegisterData.fromJson(Map<String, dynamic> json) => _$RegisterDataFromJson(json);
 
 @override final  AuthUserDto user;
+@override@JsonKey() final  bool verificationRequired;
+/// False when the backend couldn't queue the email; the verify screen
+/// offers resend.
+@override@JsonKey() final  bool emailSent;
 
 /// Create a copy of RegisterData
 /// with the given fields replaced by the non-null parameter values.
@@ -542,18 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegisterData&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegisterData&&(identical(other.user, user) || other.user == user)&&(identical(other.verificationRequired, verificationRequired) || other.verificationRequired == verificationRequired)&&(identical(other.emailSent, emailSent) || other.emailSent == emailSent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,user);
+    return Object.hash(runtimeType,user,verificationRequired,emailSent);
 }
 
 @override
 String toString() {
-    return 'RegisterData(user: $user)';
+    return 'RegisterData(user: $user, verificationRequired: $verificationRequired, emailSent: $emailSent)';
 }
 
 
@@ -564,7 +572,7 @@ abstract mixin class _$RegisterDataCopyWith<$Res> implements $RegisterDataCopyWi
   factory _$RegisterDataCopyWith(_RegisterData value, $Res Function(_RegisterData) _then) = __$RegisterDataCopyWithImpl;
 @override @useResult
 $Res call({
- AuthUserDto user
+ AuthUserDto user, bool verificationRequired, bool emailSent
 });
 
 
@@ -581,10 +589,12 @@ class __$RegisterDataCopyWithImpl<$Res>
 
 /// Create a copy of RegisterData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user = null,Object? verificationRequired = null,Object? emailSent = null,}) {
   return _then(_RegisterData(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as AuthUserDto,
+as AuthUserDto,verificationRequired: null == verificationRequired ? _self.verificationRequired : verificationRequired // ignore: cast_nullable_to_non_nullable
+as bool,emailSent: null == emailSent ? _self.emailSent : emailSent // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

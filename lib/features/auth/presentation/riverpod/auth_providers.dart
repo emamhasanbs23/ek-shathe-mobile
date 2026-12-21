@@ -8,7 +8,10 @@ import 'package:ek_shathe_mobile/features/auth/domain/repositories/auth_reposito
 import 'package:ek_shathe_mobile/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:ek_shathe_mobile/features/auth/domain/usecases/login_use_case.dart';
 import 'package:ek_shathe_mobile/features/auth/domain/usecases/logout_use_case.dart';
+import 'package:ek_shathe_mobile/features/auth/domain/usecases/password_reset_use_cases.dart';
 import 'package:ek_shathe_mobile/features/auth/domain/usecases/register_use_case.dart';
+import 'package:ek_shathe_mobile/features/auth/domain/usecases/resend_verification_use_case.dart';
+import 'package:ek_shathe_mobile/features/auth/domain/usecases/verify_email_use_case.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/login_state.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/register_state.dart';
 import 'package:fpdart/fpdart.dart';
@@ -40,6 +43,31 @@ LoginUseCase loginUseCase(Ref ref) {
 @Riverpod(keepAlive: true)
 RegisterUseCase registerUseCase(Ref ref) {
   return RegisterUseCase(ref.watch(authRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+VerifyEmailUseCase verifyEmailUseCase(Ref ref) {
+  return VerifyEmailUseCase(ref.watch(authRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+ResendVerificationUseCase resendVerificationUseCase(Ref ref) {
+  return ResendVerificationUseCase(ref.watch(authRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+RequestPasswordResetUseCase requestPasswordResetUseCase(Ref ref) {
+  return RequestPasswordResetUseCase(ref.watch(authRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+VerifyResetCodeUseCase verifyResetCodeUseCase(Ref ref) {
+  return VerifyResetCodeUseCase(ref.watch(authRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+ResetPasswordUseCase resetPasswordUseCase(Ref ref) {
+  return ResetPasswordUseCase(ref.watch(authRepositoryProvider));
 }
 
 @Riverpod(keepAlive: true)

@@ -3,6 +3,11 @@ abstract final class AuthEndpoints {
   static const login = '/api/v1/auth/login';
   static const refresh = '/api/v1/auth/refresh';
   static const logout = '/api/v1/auth/logout';
+  static const verifyEmail = '/api/v1/auth/verify-email';
+  static const resendVerification = '/api/v1/auth/resend-verification';
+  static const forgotPassword = '/api/v1/auth/forgot-password';
+  static const verifyResetCode = '/api/v1/auth/verify-reset-code';
+  static const resetPassword = '/api/v1/auth/reset-password';
 }
 
 abstract final class TripEndpoints {

@@ -155,10 +155,8 @@ class _ProfileAvatarButton extends StatelessWidget {
             name: name,
             imageUrl: imageUrl,
             size: _size,
-            backgroundColor: accent.withValues(
-              alpha: context.isDarkMode ? 0.2 : 0.1,
-            ),
-            foregroundColor: accent,
+            backgroundColor: accent,
+            foregroundColor: context.onBrandAccent,
           ),
         ),
       ),

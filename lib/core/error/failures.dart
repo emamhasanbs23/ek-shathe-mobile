@@ -40,6 +40,7 @@ sealed class Failure implements Exception {
       TokenRefreshFailedFailure() => context.language.errorTokenRefreshFailed,
       LoadUserFailedFailure() => context.language.errorLoadUserFailed,
       LoginMissingUserFailure() => context.language.errorLoginMissingUser,
+      EmailNotVerifiedFailure() => context.language.errorEmailNotVerified,
     };
   }
 }
@@ -102,9 +103,13 @@ final class InvalidCredentialsFailure extends Failure {
 /// locale). When empty, [toMessage] falls back to the localized
 /// `errorRequestFailed` string.
 final class ApiFailure extends Failure {
-  const ApiFailure({String? message, this.code}) : super(message ?? '');
+  const ApiFailure({String? message, this.code, this.errorCode})
+    : super(message ?? '');
 
   final int? code;
+
+  /// Backend machine-readable code (e.g. `OTP_COOLDOWN`), when sent.
+  final String? errorCode;
 }
 
 final class UnexpectedFailure extends Failure {
@@ -125,4 +130,11 @@ final class LoadUserFailedFailure extends Failure {
 
 final class LoginMissingUserFailure extends Failure {
   const LoginMissingUserFailure() : super('LoginMissingUserFailure');
+}
+
+/// Login rejected because the signup email hasn't been verified yet
+/// (backend `403`, `code: EMAIL_NOT_VERIFIED`). The UI sends the user to the
+/// verify-email screen.
+final class EmailNotVerifiedFailure extends Failure {
+  const EmailNotVerifiedFailure([super.message = 'EmailNotVerifiedFailure']);
 }

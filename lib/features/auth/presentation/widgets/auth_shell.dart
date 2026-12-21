@@ -234,6 +234,7 @@ class AuthField extends StatelessWidget {
     this.onFieldSubmitted,
     this.textCapitalization = TextCapitalization.none,
     this.enabled = true,
+    this.inputFormatters,
   });
 
   final String label;
@@ -249,6 +250,7 @@ class AuthField extends StatelessWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final TextCapitalization textCapitalization;
   final bool enabled;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -277,6 +279,7 @@ class AuthField extends StatelessWidget {
           obscureText: obscureText,
           onFieldSubmitted: onFieldSubmitted,
           textCapitalization: textCapitalization,
+          inputFormatters: inputFormatters,
           style: textStyles.bodyLarge.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.w500,

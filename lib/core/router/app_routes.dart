@@ -16,6 +16,41 @@ abstract final class AppRoutePaths {
   static const tripBalances = '/trips/:tripId/balances';
   static const login = '/login';
   static const register = '/register';
+  static const verifyEmail = '/verify-email';
+  static const forgotPassword = '/forgot-password';
+  static const resetCode = '/forgot-password/verify';
+  static const resetPassword = '/reset-password';
+
+  /// Screens reachable while signed out.
+  static const Set<String> publicPaths = {
+    login,
+    register,
+    verifyEmail,
+    forgotPassword,
+    resetCode,
+    resetPassword,
+  };
+
+  /// [email] pre-fills the sign-in form (after a password reset).
+  static String loginPath({String? email}) => Uri(
+    path: login,
+    queryParameters: email == null ? null : {'email': email},
+  ).toString();
+
+  static String forgotPasswordPath([String? email]) => Uri(
+    path: forgotPassword,
+    queryParameters: email == null || email.isEmpty ? null : {'email': email},
+  ).toString();
+
+  static String resetCodePath(String email) =>
+      Uri(path: resetCode, queryParameters: {'email': email}).toString();
+
+  /// [resend] asks the screen to email a fresh code when it opens (used when
+  /// login finds an unverified account, whose old code may have expired).
+  static String verifyEmailPath(String email, {bool resend = false}) => Uri(
+    path: verifyEmail,
+    queryParameters: {'email': email, if (resend) 'resend': '1'},
+  ).toString();
 
   static String tripDetailPath(int tripId) => '/trips/$tripId';
   static String userProfilePath(int userId) => '/profiles/$userId';
@@ -34,6 +69,19 @@ class AuthRoutes {
   static const splash = 'splash';
   static const login = 'login';
   static const register = 'register';
+  static const verifyEmail = 'verifyEmail';
+  static const forgotPassword = 'forgotPassword';
+  static const resetCode = 'resetCode';
+  static const resetPassword = 'resetPassword';
+}
+
+/// Passed to the reset-password route via `extra` so the token never sits
+/// in the URL.
+class ResetPasswordArgs {
+  const ResetPasswordArgs({required this.email, required this.resetToken});
+
+  final String email;
+  final String resetToken;
 }
 
 /// GoRouter name constants for the trips shell.

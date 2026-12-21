@@ -11,13 +11,28 @@ ApiEnvelope? parseApiEnvelope(Object? data) {
   return ApiEnvelope.fromJson(map);
 }
 
+/// Backend error codes the app reacts to.
+abstract final class ApiErrorCodes {
+  static const emailNotVerified = 'EMAIL_NOT_VERIFIED';
+  static const otpCooldown = 'OTP_COOLDOWN';
+  static const invalidResetToken = 'INVALID_RESET_TOKEN';
+}
+
 /// Returns an [ApiFailure] when the envelope reports `success: false`.
-Failure? failureFromSuccessFlag({required bool? success, String? message}) {
+Failure? failureFromSuccessFlag({
+  required bool? success,
+  String? message,
+  String? code,
+}) {
   if (success != false) return null;
 
   final trimmed = message?.trim();
+  if (code == ApiErrorCodes.emailNotVerified) {
+    return EmailNotVerifiedFailure(trimmed ?? '');
+  }
   return ApiFailure(
     message: trimmed != null && trimmed.isNotEmpty ? trimmed : null,
+    errorCode: code,
   );
 }
 
@@ -27,5 +42,6 @@ Failure? failureFromParsedEnvelope(ApiEnvelope? envelope) {
   return failureFromSuccessFlag(
     success: envelope.success,
     message: envelope.message,
+    code: envelope.code,
   );
 }

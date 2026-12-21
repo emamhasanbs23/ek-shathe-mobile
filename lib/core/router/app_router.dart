@@ -3,9 +3,13 @@ import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/forgot_password_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/login_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/register_page.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/reset_code_page.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/reset_password_page.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/verify_email_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
@@ -137,7 +141,7 @@ GoRouter appRouter(Ref ref) {
         pageBuilder: (context, state) => buildPageWithTransition(
           context: context,
           state: state,
-          child: const LoginPage(),
+          child: LoginPage(prefillEmail: state.uri.queryParameters['email']),
         ),
       ),
       GoRoute(
@@ -147,6 +151,60 @@ GoRouter appRouter(Ref ref) {
           context: context,
           state: state,
           child: const RegisterPage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.verifyEmail,
+        name: AuthRoutes.verifyEmail,
+        pageBuilder: (context, state) {
+          final email = state.uri.queryParameters['email'] ?? '';
+          return buildPageWithTransition(
+            context: context,
+            state: state,
+            child: email.isEmpty
+                ? const UnknownRoutePage(error: 'Missing email')
+                : VerifyEmailPage(
+                    email: email,
+                    resendOnOpen: state.uri.queryParameters['resend'] == '1',
+                  ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.forgotPassword,
+        name: AuthRoutes.forgotPassword,
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: ForgotPasswordPage(
+            initialEmail: state.uri.queryParameters['email'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.resetCode,
+        name: AuthRoutes.resetCode,
+        redirect: (_, state) =>
+            (state.uri.queryParameters['email'] ?? '').isEmpty
+            ? AppRoutePaths.forgotPassword
+            : null,
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: ResetCodePage(email: state.uri.queryParameters['email']!),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.resetPassword,
+        name: AuthRoutes.resetPassword,
+        // The token only travels in `extra`; without it, start over.
+        redirect: (_, state) => state.extra is ResetPasswordArgs
+            ? null
+            : AppRoutePaths.forgotPassword,
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: ResetPasswordPage(args: state.extra! as ResetPasswordArgs),
         ),
       ),
       StatefulShellRoute.indexedStack(
@@ -362,18 +420,17 @@ String? authRedirect(
   final isLoggedIn = authAsync.isLoading
       ? splashState.isLoggedIn
       : (authAsync.value ?? splashState.isLoggedIn);
-  final goingToLogin = matchedLocation == AppRoutePaths.login;
-  final goingToRegister = matchedLocation == AppRoutePaths.register;
+  final goingToPublic = AppRoutePaths.publicPaths.contains(matchedLocation);
   final onSplash = matchedLocation == AppRoutePaths.splash;
 
   if (onSplash) {
     return isLoggedIn ? AppRoutePaths.discover : AppRoutePaths.login;
   }
 
-  if (!isLoggedIn && !goingToLogin && !goingToRegister) {
+  if (!isLoggedIn && !goingToPublic) {
     return AppRoutePaths.login;
   }
-  if (isLoggedIn && (goingToLogin || goingToRegister)) {
+  if (isLoggedIn && goingToPublic) {
     return AppRoutePaths.discover;
   }
   return null;
