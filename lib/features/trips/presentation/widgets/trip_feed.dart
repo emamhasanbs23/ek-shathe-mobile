@@ -168,7 +168,7 @@ List<Widget> tripFeedSlivers({
   ];
 }
 
-/// [TripCard] wired to the local bookmarks and to trip details.
+/// [TripCard] wired to the bookmarks API and to trip details.
 class BookmarkableTripCard extends ConsumerWidget {
   const BookmarkableTripCard({super.key, required this.trip, this.position});
 
@@ -181,7 +181,7 @@ class BookmarkableTripCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isBookmarked = ref.watch(
       bookmarkedTripsProvider.select(
-        (list) => list.any((t) => t.id == trip.id),
+        (async) => async.value?.any((t) => t.id == trip.id) ?? false,
       ),
     );
 
@@ -189,8 +189,15 @@ class BookmarkableTripCard extends ConsumerWidget {
       trip: trip,
       position: position,
       isBookmarked: isBookmarked,
-      onBookmarkPressed: () =>
-          ref.read(bookmarkedTripsProvider.notifier).toggle(trip),
+      onBookmarkPressed: () async {
+        final failure = await ref
+            .read(bookmarkedTripsProvider.notifier)
+            .toggle(trip);
+        if (failure == null || !context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(failure.toMessage(context))));
+      },
       onTap: () => context.push(AppRoutePaths.tripDetailPath(trip.id)),
     );
   }
@@ -203,7 +210,7 @@ class BookmarksHeaderButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(
-      bookmarkedTripsProvider.select((list) => list.length),
+      bookmarkedTripsProvider.select((async) => async.value?.length ?? 0),
     );
 
     return SquareIconButton(

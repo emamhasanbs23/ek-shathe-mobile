@@ -27,6 +27,15 @@ abstract class TripRepository {
 
   Future<Either<Failure, TripDto>> getTrip(int tripId);
 
+  /// The user's saved trips, newest bookmark first (server-side, per user).
+  Future<Either<Failure, List<TripDto>>> listBookmarks();
+
+  /// Saves ([bookmarked] true) or removes a bookmark. Idempotent.
+  Future<Either<Failure, void>> setBookmarked({
+    required int tripId,
+    required bool bookmarked,
+  });
+
   Future<Either<Failure, JoinRequestDto>> createJoinRequest({
     required int tripId,
     String? message,

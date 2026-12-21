@@ -10,6 +10,7 @@ abstract final class StorageKeys {
   static const rememberedEmail = 'remembered_email';
   static const rememberedPassword = 'remembered_password';
 
-  /// Followed by the user id: one bookmark list per account on the device.
+  /// Followed by the user id. Legacy device-only bookmarks: read once and
+  /// uploaded to the bookmarks API, then deleted.
   static const bookmarkedTripsPrefix = 'bookmarked_trips_';
 }

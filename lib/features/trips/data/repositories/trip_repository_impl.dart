@@ -78,6 +78,30 @@ class TripRepositoryImpl implements TripRepository {
   }
 
   @override
+  Future<Either<Failure, List<TripDto>>> listBookmarks() {
+    const tag = 'TripRepository.listBookmarks';
+    return _run(tag, () async {
+      final response = await guardApi(tag, _api.listBookmarks);
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> setBookmarked({
+    required int tripId,
+    required bool bookmarked,
+  }) {
+    const tag = 'TripRepository.setBookmarked';
+    return _run(tag, () async {
+      await guardApi(
+        tag,
+        () =>
+            bookmarked ? _api.addBookmark(tripId) : _api.removeBookmark(tripId),
+      );
+    });
+  }
+
+  @override
   Future<Either<Failure, List<TripDto>>> discover({
     TripFilter filter = TripFilter.empty,
   }) {

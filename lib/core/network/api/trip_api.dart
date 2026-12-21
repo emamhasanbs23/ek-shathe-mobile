@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:ek_shathe_mobile/core/network/api/api_endpoints.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/bookmark_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/create_trip_request.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_body.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
@@ -29,6 +30,24 @@ abstract class TripApi {
     @Query('q') String? q,
     @Query('from') String? from,
     @Query('to') String? to,
+    CancelToken? cancelToken,
+  });
+
+  /// The user's saved trips, newest bookmark first.
+  @GET(BookmarkEndpoints.bookmarks)
+  Future<TripListResponse> listBookmarks({CancelToken? cancelToken});
+
+  /// Idempotent save.
+  @PUT('/api/v1/trips/{tripId}/bookmark')
+  Future<BookmarkStatusResponse> addBookmark(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
+
+  /// Idempotent remove.
+  @DELETE('/api/v1/trips/{tripId}/bookmark')
+  Future<BookmarkStatusResponse> removeBookmark(
+    @Path('tripId') int tripId, {
     CancelToken? cancelToken,
   });
 

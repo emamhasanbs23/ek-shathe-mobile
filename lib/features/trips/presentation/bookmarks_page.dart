@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
@@ -12,15 +14,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Trips bookmarked on this device, newest first. Same navy curved bar and
-/// spacing as the trip detail screens (expenses, settlements).
-class BookmarksPage extends ConsumerWidget {
+/// The user's saved trips from the bookmarks API, newest first. Same navy
+/// curved bar and spacing as the trip detail screens (expenses,
+/// settlements).
+class BookmarksPage extends ConsumerStatefulWidget {
   const BookmarksPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BookmarksPage> createState() => _BookmarksPageState();
+}
+
+class _BookmarksPageState extends ConsumerState<BookmarksPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Reload on open so status and seats are current; the cached list stays
+    // on screen meanwhile (thin progress bar).
+    unawaited(
+      Future.microtask(() {
+        if (mounted) ref.invalidate(bookmarkedTripsProvider);
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final language = context.language;
-    final trips = ref.watch(bookmarkedTripsProvider);
+    final tripsAsync = ref.watch(bookmarkedTripsProvider);
+    final count = tripsAsync.value?.length ?? 0;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // Light status icons over the navy bar.
@@ -41,52 +62,55 @@ class BookmarksPage extends ConsumerWidget {
               },
             ),
             Expanded(
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  // Count line, like the trip name line on Expenses.
-                  if (trips.isNotEmpty)
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        tripPageGutter,
-                        AppSize.spaceLg,
-                        tripPageGutter,
-                        AppSize.spaceXs,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: Text(
-                          language.bookmarksCount(trips.length),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textStyle.labelMedium.copyWith(
-                            color: context.color.textSecondary,
-                            fontWeight: FontWeight.w600,
+              child: RefreshIndicator(
+                onRefresh: () => ref.refresh(bookmarkedTripsProvider.future),
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    // Count line, like the trip name line on Expenses.
+                    if (count > 0)
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                          tripPageGutter,
+                          AppSize.spaceLg,
+                          tripPageGutter,
+                          AppSize.spaceXs,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Text(
+                            language.bookmarksCount(count),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.textStyle.labelMedium.copyWith(
+                              color: context.color.textSecondary,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
+                      )
+                    else
+                      SliverToBoxAdapter(
+                        child: SizedBox(height: AppSize.spaceLg),
                       ),
-                    )
-                  else
+                    ...tripFeedSlivers(
+                      context: context,
+                      trips: tripsAsync,
+                      onRetry: () => ref.invalidate(bookmarkedTripsProvider),
+                      emptyBuilder: () => EmptyState(
+                        icon: Icons.bookmark_border_rounded,
+                        title: language.bookmarksEmptyTitle,
+                        subtitle: language.bookmarksEmptyBody,
+                      ),
+                    ),
                     SliverToBoxAdapter(
-                      child: SizedBox(height: AppSize.spaceLg),
+                      child: SizedBox(
+                        height:
+                            MediaQuery.paddingOf(context).bottom +
+                            AppSize.spaceLg,
+                      ),
                     ),
-                  ...tripFeedSlivers(
-                    context: context,
-                    trips: AsyncData(trips),
-                    onRetry: () {},
-                    emptyBuilder: () => EmptyState(
-                      icon: Icons.bookmark_border_rounded,
-                      title: language.bookmarksEmptyTitle,
-                      subtitle: language.bookmarksEmptyBody,
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height:
-                          MediaQuery.paddingOf(context).bottom +
-                          AppSize.spaceLg,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

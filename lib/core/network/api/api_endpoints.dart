@@ -26,6 +26,10 @@ abstract final class TripEndpoints {
   static String complete(int tripId) => '/api/v1/trips/$tripId/complete';
 }
 
+abstract final class BookmarkEndpoints {
+  static const bookmarks = '/api/v1/trips/bookmarks';
+}
+
 abstract final class ExpenseEndpoints {
   static String expenses(int tripId) => '/api/v1/trips/$tripId/expenses';
   static String expense(int tripId, int expenseId) =>
