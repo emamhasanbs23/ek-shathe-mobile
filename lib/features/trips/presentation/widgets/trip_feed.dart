@@ -6,6 +6,7 @@ import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/shimmer_loading.dart';
+import 'package:ek_shathe_mobile/core/widgets/sliver_fill_center.dart';
 import 'package:ek_shathe_mobile/core/widgets/trip_card.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/bookmark_providers.dart';
@@ -140,8 +141,7 @@ List<Widget> tripFeedSlivers({
         ),
       ],
       error: (error, _) => [
-        SliverFillRemaining(
-          hasScrollBody: false,
+        SliverFillCenter(
           child: ErrorState(
             title: context.language.errorTitle,
             message: error is Failure
@@ -152,7 +152,7 @@ List<Widget> tripFeedSlivers({
         ),
       ],
       data: (list) => list.isEmpty
-          ? [SliverFillRemaining(hasScrollBody: false, child: emptyBuilder())]
+          ? [SliverFillCenter(child: emptyBuilder())]
           : [
               SliverPadding(
                 padding: padding,

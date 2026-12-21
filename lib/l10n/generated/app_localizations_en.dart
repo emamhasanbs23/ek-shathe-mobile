@@ -816,7 +816,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileEdit => 'Edit';
 
   @override
-  String get profileEmailVisibleLabel => 'Email · visible on your profile';
+  String get profileEmailVisibleLabel => 'Email';
 
   @override
   String get profileLogOut => 'Log out';

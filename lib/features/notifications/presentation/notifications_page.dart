@@ -10,6 +10,7 @@ import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
 import 'package:ek_shathe_mobile/core/widgets/empty_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/error_state.dart';
 import 'package:ek_shathe_mobile/core/widgets/shimmer_loading.dart';
+import 'package:ek_shathe_mobile/core/widgets/sliver_fill_center.dart';
 import 'package:ek_shathe_mobile/features/notifications/data/models/notification_dto.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/riverpod/notification_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_feed.dart';
@@ -108,8 +109,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
       if (feedAsync.hasError) {
         final error = feedAsync.error;
         return [
-          SliverFillRemaining(
-            hasScrollBody: false,
+          SliverFillCenter(
             child: ErrorState(
               title: language.errorTitle,
               message: error is Failure
@@ -131,8 +131,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
 
     if (items.isEmpty) {
       return [
-        SliverFillRemaining(
-          hasScrollBody: false,
+        SliverFillCenter(
           child: filter == NotificationFilter.unread
               ? EmptyState(
                   icon: Icons.notifications_none_outlined,

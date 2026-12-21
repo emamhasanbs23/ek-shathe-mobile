@@ -1547,7 +1547,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileEmailVisibleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Email · visible on your profile'**
+  /// **'Email'**
   String get profileEmailVisibleLabel;
 
   /// No description provided for @profileLogOut.
