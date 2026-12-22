@@ -3,6 +3,7 @@ import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/validation/email_validator.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,9 +61,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? language.loginEmailRequired
-                  : null,
+              validator: emailValidator(context),
             ),
             SizedBox(height: AppSize.spaceMd),
             AuthField(
@@ -121,12 +120,12 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                             ),
                           ),
                         ),
-                        SizedBox(width: AppSize.spaceSm),
+                        SizedBox(width: AppSize.spaceXs),
                         Text(
                           language.loginRememberMe,
                           style: context.textStyle.bodyMedium.copyWith(
-                            color: colors.textPrimary,
-                            fontWeight: FontWeight.w500,
+                            color: AppPalette.primaryContainerDark,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
@@ -145,7 +144,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                   child: Text(
                     language.loginForgotPassword,
                     style: context.textStyle.bodyMedium.copyWith(
-                      color: AppPalette.accent,
+                      color: AppPalette.primaryContainerDark,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

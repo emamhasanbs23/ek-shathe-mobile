@@ -730,6 +730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoverDatesThisMonth => 'This month';
 
   @override
+  String get discoverDatesNextMonth => 'Next month';
+
+  @override
   String get discoverPickDates => 'Pick dates';
 
   @override
@@ -1027,4 +1030,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetPasswordSuccess =>
       'Password updated. Sign in with your new password.';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String onboardingNextStep(int step, int total) {
+    return 'Next, step $step of $total';
+  }
+
+  @override
+  String get onboardingDiscoverTitle => 'Find trips worth';
+
+  @override
+  String get onboardingDiscoverTitleAccent => 'joining';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Browse group trips to the hills, tea gardens and beaches, and grab a seat in one tap.';
+
+  @override
+  String get onboardingPlanTitle => 'Plan it';
+
+  @override
+  String get onboardingPlanTitleAccent => 'together';
+
+  @override
+  String get onboardingPlanBody =>
+      'Create a trip, pick the dates and seats, and let friends join. Everyone sees the same plan.';
+
+  @override
+  String get onboardingSplitTitle => 'Split costs,';
+
+  @override
+  String get onboardingSplitTitleAccent => 'stay friends';
+
+  @override
+  String onboardingSplitBody(String appName) {
+    return 'Add expenses as you go. $appName works out who owes whom, so settling up takes seconds.';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Travel together,';
+
+  @override
+  String get onboardingWelcomeTitleAccent => 'the easy way';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Plan trips, share costs and settle up with your group, all in one place.';
+
+  @override
+  String get onboardingCreateAccount => 'Create account';
+
+  @override
+  String get onboardingHaveAccount => 'I already have an account';
 }

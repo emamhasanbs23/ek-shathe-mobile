@@ -3,6 +3,7 @@ import 'package:ek_shathe_mobile/core/theme/app_palette.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/decorative_rings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,7 +109,7 @@ class _Backdrop extends StatelessWidget {
         Positioned(
           top: topInset - 80.r,
           right: -100.r,
-          child: _Ring(
+          child: DecorativeRing(
             size: 260.r,
             color: AppPalette.brand.withValues(alpha: 0.04),
           ),
@@ -116,7 +117,7 @@ class _Backdrop extends StatelessWidget {
         Positioned(
           top: navyTop - 170.r,
           right: -70.r,
-          child: _Ring(
+          child: DecorativeRing(
             size: 220.r,
             color: AppPalette.accent.withValues(alpha: 0.07),
           ),
@@ -124,7 +125,7 @@ class _Backdrop extends StatelessWidget {
         Positioned(
           top: navyTop - 140.r,
           left: -90.r,
-          child: _Ring(
+          child: DecorativeRing(
             size: 200.r,
             color: AppPalette.brand.withValues(alpha: 0.03),
           ),
@@ -142,25 +143,6 @@ class _Backdrop extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _Ring extends StatelessWidget {
-  const _Ring({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: color, width: 28.r),
-      ),
     );
   }
 }

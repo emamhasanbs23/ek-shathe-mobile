@@ -3,6 +3,7 @@ import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/network/api/api_response_utils.dart';
 import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/validation/email_validator.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
@@ -80,9 +81,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.email],
               onFieldSubmitted: (_) => _submit(),
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? language.loginEmailRequired
-                  : null,
+              validator: emailValidator(context),
             ),
             SizedBox(height: AppSize.spaceLg),
             AppButton(

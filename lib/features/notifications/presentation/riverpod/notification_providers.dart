@@ -1,5 +1,6 @@
 import 'package:ek_shathe_mobile/core/network/api/notification_api.dart';
 import 'package:ek_shathe_mobile/core/network/dio_client.dart';
+import 'package:ek_shathe_mobile/features/auth/presentation/riverpod/auth_providers.dart';
 import 'package:ek_shathe_mobile/features/notifications/data/models/notification_dto.dart';
 import 'package:ek_shathe_mobile/features/notifications/data/repositories/notification_repository_impl.dart';
 import 'package:ek_shathe_mobile/features/notifications/domain/repositories/notification_repository.dart';
@@ -17,10 +18,17 @@ NotificationRepository notificationRepository(Ref ref) {
   return NotificationRepositoryImpl(api: ref.watch(notificationApiProvider));
 }
 
+/// Id of the signed-in user, or null when signed out. Notification providers
+/// watch it so their keepAlive cache is dropped and refetched whenever the
+/// account changes (logout, login as someone else), instead of showing the
+/// previous user's feed and badge.
+String? _watchUserId(Ref ref) => ref.watch(currentUserProvider).value?.id;
+
 @Riverpod(keepAlive: true)
 class NotificationsFeed extends _$NotificationsFeed {
   @override
   Future<List<NotificationDto>> build() async {
+    if (_watchUserId(ref) == null) return const [];
     final result = await ref
         .read(notificationRepositoryProvider)
         .listNotifications();
@@ -56,6 +64,7 @@ class NotificationsFeed extends _$NotificationsFeed {
 class NotificationsUnreadCount extends _$NotificationsUnreadCount {
   @override
   Future<int> build() async {
+    if (_watchUserId(ref) == null) return 0;
     final result = await ref.read(notificationRepositoryProvider).unreadCount();
     return switch (result) {
       Left(:final value) => throw value,

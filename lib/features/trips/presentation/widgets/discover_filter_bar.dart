@@ -19,7 +19,8 @@ typedef DateRange = ({DateTime start, DateTime end});
 enum DatePreset {
   thisWeekend,
   nextWeek,
-  thisMonth;
+  thisMonth,
+  nextMonth;
 
   /// The preset's inclusive range, computed from [today] (date only).
   DateRange rangeFrom(DateTime today) {
@@ -36,6 +37,12 @@ enum DatePreset {
         return (start: day(toMonday), end: day(toMonday + 6));
       case DatePreset.thisMonth:
         return (start: today, end: DateTime(today.year, today.month + 1, 0));
+      case DatePreset.nextMonth:
+        // DateTime normalises month 13 to January of the next year.
+        return (
+          start: DateTime(today.year, today.month + 1),
+          end: DateTime(today.year, today.month + 2, 0),
+        );
     }
   }
 }
@@ -102,6 +109,7 @@ class DiscoverFilterBar extends StatelessWidget {
       DatePreset.thisWeekend => language.discoverDatesThisWeekend,
       DatePreset.nextWeek => language.discoverDatesNextWeek,
       DatePreset.thisMonth => language.discoverDatesThisMonth,
+      DatePreset.nextMonth => language.discoverDatesNextMonth,
     };
 
     return Column(

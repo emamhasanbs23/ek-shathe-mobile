@@ -95,7 +95,11 @@ Future<AuthUser?> currentUser(Ref ref) async {
 Future<bool> isAuthenticated(Ref ref) {
   ref.listen<bool>(sessionExpiredProvider, (previous, isExpired) {
     if (isExpired) {
-      ref.invalidateSelf();
+      ref
+        ..invalidateSelf()
+        // Drop the cached user too, so per-user caches (notifications,
+        // bookmarks) that watch it are cleared before the next sign-in.
+        ..invalidate(currentUserProvider);
     }
   });
   return ref.watch(authRepositoryProvider).isAuthenticated();

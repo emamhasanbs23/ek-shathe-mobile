@@ -1412,6 +1412,12 @@ abstract class AppLocalizations {
   /// **'This month'**
   String get discoverDatesThisMonth;
 
+  /// No description provided for @discoverDatesNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get discoverDatesNextMonth;
+
   /// No description provided for @discoverPickDates.
   ///
   /// In en, this message translates to:
@@ -1933,6 +1939,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password updated. Sign in with your new password.'**
   String get resetPasswordSuccess;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get authEmailInvalid;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, step {step} of {total}'**
+  String onboardingNextStep(int step, int total);
+
+  /// No description provided for @onboardingDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find trips worth'**
+  String get onboardingDiscoverTitle;
+
+  /// No description provided for @onboardingDiscoverTitleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'joining'**
+  String get onboardingDiscoverTitleAccent;
+
+  /// No description provided for @onboardingDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse group trips to the hills, tea gardens and beaches, and grab a seat in one tap.'**
+  String get onboardingDiscoverBody;
+
+  /// No description provided for @onboardingPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan it'**
+  String get onboardingPlanTitle;
+
+  /// No description provided for @onboardingPlanTitleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'together'**
+  String get onboardingPlanTitleAccent;
+
+  /// No description provided for @onboardingPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a trip, pick the dates and seats, and let friends join. Everyone sees the same plan.'**
+  String get onboardingPlanBody;
+
+  /// No description provided for @onboardingSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split costs,'**
+  String get onboardingSplitTitle;
+
+  /// No description provided for @onboardingSplitTitleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'stay friends'**
+  String get onboardingSplitTitleAccent;
+
+  /// No description provided for @onboardingSplitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expenses as you go. {appName} works out who owes whom, so settling up takes seconds.'**
+  String onboardingSplitBody(String appName);
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel together,'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeTitleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'the easy way'**
+  String get onboardingWelcomeTitleAccent;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips, share costs and settle up with your group, all in one place.'**
+  String get onboardingWelcomeBody;
+
+  /// No description provided for @onboardingCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get onboardingCreateAccount;
+
+  /// No description provided for @onboardingHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get onboardingHaveAccount;
 }
 
 class _AppLocalizationsDelegate

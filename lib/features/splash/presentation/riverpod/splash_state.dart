@@ -33,8 +33,11 @@ final class SplashOptionalUpdate extends SplashState {
 }
 
 final class SplashReady extends SplashState {
-  const SplashReady({required this.isLoggedIn});
+  const SplashReady({required this.isLoggedIn, this.showOnboarding = false});
   final bool isLoggedIn;
+
+  /// Signed out and this device has not been through onboarding yet.
+  final bool showOnboarding;
 }
 
 extension SplashStateX on SplashState {
@@ -42,6 +45,11 @@ extension SplashStateX on SplashState {
 
   bool get isLoggedIn => switch (this) {
     SplashReady(:final isLoggedIn) => isLoggedIn,
+    _ => false,
+  };
+
+  bool get showOnboarding => switch (this) {
+    SplashReady(:final showOnboarding) => showOnboarding,
     _ => false,
   };
 }

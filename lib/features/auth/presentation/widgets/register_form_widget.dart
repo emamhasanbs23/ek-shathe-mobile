@@ -1,5 +1,6 @@
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
+import 'package:ek_shathe_mobile/core/validation/email_validator.dart';
 import 'package:ek_shathe_mobile/core/widgets/app_button.dart';
 import 'package:ek_shathe_mobile/features/auth/presentation/widgets/auth_shell.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,9 +66,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? language.loginEmailRequired
-                  : null,
+              validator: emailValidator(context),
             ),
             SizedBox(height: AppSize.spaceMd),
             AuthField(

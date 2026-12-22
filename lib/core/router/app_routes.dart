@@ -1,6 +1,7 @@
 /// Central route path strings for GoRouter.
 abstract final class AppRoutePaths {
   static const splash = '/splash';
+  static const onboarding = '/onboarding';
   static const home = '/';
   static const discover = '/discover';
   static const myTrips = '/my-trips';
@@ -23,6 +24,7 @@ abstract final class AppRoutePaths {
 
   /// Screens reachable while signed out.
   static const Set<String> publicPaths = {
+    onboarding,
     login,
     register,
     verifyEmail,
@@ -67,6 +69,7 @@ class AuthRoutes {
   AuthRoutes._();
 
   static const splash = 'splash';
+  static const onboarding = 'onboarding';
   static const login = 'login';
   static const register = 'register';
   static const verifyEmail = 'verifyEmail';

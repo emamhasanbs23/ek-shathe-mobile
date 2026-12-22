@@ -14,6 +14,7 @@ import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_p
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/notifications_page.dart';
+import 'package:ek_shathe_mobile/features/onboarding/presentation/onboarding_page.dart';
 import 'package:ek_shathe_mobile/features/profiles/presentation/profile_page.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/balances_settlement_page.dart';
 import 'package:ek_shathe_mobile/features/splash/presentation/riverpod/splash_providers.dart';
@@ -133,6 +134,15 @@ GoRouter appRouter(Ref ref) {
           context: context,
           state: state,
           child: const SplashScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.onboarding,
+        name: AuthRoutes.onboarding,
+        pageBuilder: (context, state) => buildFadePageTransition(
+          context: context,
+          state: state,
+          child: const OnboardingPage(),
         ),
       ),
       GoRoute(
@@ -424,7 +434,10 @@ String? authRedirect(
   final onSplash = matchedLocation == AppRoutePaths.splash;
 
   if (onSplash) {
-    return isLoggedIn ? AppRoutePaths.discover : AppRoutePaths.login;
+    if (isLoggedIn) return AppRoutePaths.discover;
+    return splashState.showOnboarding
+        ? AppRoutePaths.onboarding
+        : AppRoutePaths.login;
   }
 
   if (!isLoggedIn && !goingToPublic) {

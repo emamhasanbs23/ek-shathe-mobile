@@ -11,4 +11,10 @@ abstract interface class SplashRepository {
   Future<bool> shouldShowOptionalUpdateDialog();
 
   Future<void> markOptionalUpdateDialogShown();
+
+  /// Whether this device has already been through the first-launch
+  /// onboarding.
+  Future<bool> hasSeenOnboarding();
+
+  Future<void> markOnboardingSeen();
 }

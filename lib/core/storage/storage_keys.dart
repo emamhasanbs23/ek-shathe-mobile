@@ -10,6 +10,9 @@ abstract final class StorageKeys {
   static const rememberedEmail = 'remembered_email';
   static const rememberedPassword = 'remembered_password';
 
+  /// Set once the first-launch onboarding has been seen (any value).
+  static const onboardingSeen = 'onboarding_seen';
+
   /// Followed by the user id. Legacy device-only bookmarks: read once and
   /// uploaded to the bookmarks API, then deleted.
   static const bookmarkedTripsPrefix = 'bookmarked_trips_';

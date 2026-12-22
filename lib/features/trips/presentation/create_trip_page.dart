@@ -264,7 +264,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                                   (value == null || value.trim().isEmpty)
                                   ? language.createTripDescriptionRequired
                                   : null,
-                              minLines: 3,
+                              minLines: 2,
                               maxLines: 6,
                               capitalization: TextCapitalization.sentences,
                             ),

@@ -737,6 +737,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get discoverDatesThisMonth => 'Este mes';
 
   @override
+  String get discoverDatesNextMonth => 'Próximo mes';
+
+  @override
   String get discoverPickDates => 'Elegir fechas';
 
   @override
@@ -1036,4 +1039,62 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get resetPasswordSuccess =>
       'Contraseña actualizada. Inicia sesión con tu nueva contraseña.';
+
+  @override
+  String get authEmailInvalid => 'Ingresa un correo electrónico válido';
+
+  @override
+  String get onboardingSkip => 'Omitir';
+
+  @override
+  String onboardingNextStep(int step, int total) {
+    return 'Siguiente, paso $step de $total';
+  }
+
+  @override
+  String get onboardingDiscoverTitle => 'Encuentra viajes que valen';
+
+  @override
+  String get onboardingDiscoverTitleAccent => 'la pena';
+
+  @override
+  String get onboardingDiscoverBody =>
+      'Explora viajes en grupo a las montañas, los jardines de té y las playas, y reserva tu lugar con un toque.';
+
+  @override
+  String get onboardingPlanTitle => 'Planéalo';
+
+  @override
+  String get onboardingPlanTitleAccent => 'juntos';
+
+  @override
+  String get onboardingPlanBody =>
+      'Crea un viaje, elige las fechas y los lugares, y deja que tus amigos se unan. Todos ven el mismo plan.';
+
+  @override
+  String get onboardingSplitTitle => 'Divide gastos,';
+
+  @override
+  String get onboardingSplitTitleAccent => 'conserva amigos';
+
+  @override
+  String onboardingSplitBody(String appName) {
+    return 'Añade gastos sobre la marcha. $appName calcula quién le debe a quién, así saldar cuentas toma segundos.';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Viajen juntos,';
+
+  @override
+  String get onboardingWelcomeTitleAccent => 'de la forma fácil';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Planifica viajes, comparte gastos y salda cuentas con tu grupo, todo en un solo lugar.';
+
+  @override
+  String get onboardingCreateAccount => 'Crear cuenta';
+
+  @override
+  String get onboardingHaveAccount => 'Ya tengo una cuenta';
 }

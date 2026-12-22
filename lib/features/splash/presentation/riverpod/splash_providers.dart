@@ -70,7 +70,10 @@ class SplashController extends _$SplashController {
         .isAuthenticated();
 
     if (!isAuthenticated) {
-      state = const SplashReady(isLoggedIn: false);
+      final seenOnboarding = await ref
+          .read(splashRepositoryProvider)
+          .hasSeenOnboarding();
+      state = SplashReady(isLoggedIn: false, showOnboarding: !seenOnboarding);
       ref.invalidate(isAuthenticatedProvider);
       return;
     }

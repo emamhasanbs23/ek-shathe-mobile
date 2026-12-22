@@ -62,4 +62,35 @@ class SplashRepositoryImpl implements SplashRepository {
       DateTime.now().toIso8601String(),
     );
   }
+
+  @override
+  Future<bool> hasSeenOnboarding() async {
+    try {
+      return await _storage.read(StorageKeys.onboardingSeen) != null;
+    } on Object catch (error, stackTrace) {
+      // Unreadable storage: skip onboarding rather than block sign-in.
+      AppLogger.e(
+        'SplashRepository.hasSeenOnboarding failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return true;
+    }
+  }
+
+  @override
+  Future<void> markOnboardingSeen() async {
+    try {
+      await _storage.write(
+        StorageKeys.onboardingSeen,
+        DateTime.now().toIso8601String(),
+      );
+    } on Object catch (error, stackTrace) {
+      AppLogger.e(
+        'SplashRepository.markOnboardingSeen failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

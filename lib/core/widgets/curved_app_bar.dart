@@ -1,9 +1,11 @@
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/decorative_rings.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Modern curved app bar with gradient background.
+/// Modern curved app bar with gradient background and faint decorative
+/// rings.
 ///
 /// Usage:
 /// ```dart
@@ -45,6 +47,8 @@ class CurvedAppBar extends StatelessWidget {
 
     return Container(
       height: appBarHeight + statusBarHeight,
+      // Keeps the rings inside the rounded bar (the shadow still shows).
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -52,8 +56,8 @@ class CurvedAppBar extends StatelessWidget {
           colors: [colors.primary, colors.primary.withValues(alpha: 0.85)],
         ),
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(AppSize.radius),
-          bottomRight: Radius.circular(AppSize.radius),
+          bottomLeft: Radius.circular(16.r),
+          bottomRight: Radius.circular(16.r),
         ),
         boxShadow: [
           BoxShadow(
@@ -63,59 +67,65 @@ class CurvedAppBar extends StatelessWidget {
           ),
         ],
       ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSize.spaceMd),
-          child: Row(
-            children: [
-              // Leading widget or back button
-              if (showBackButton)
-                _AppBarIconButton(
-                  icon: Icons.arrow_back_ios_new,
-                  onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
-                )
-              else if (leading != null)
-                leading!
-              else
-                SizedBox(width: 40.w),
+      child: Stack(
+        children: [
+          const Positioned.fill(child: HeaderRings(onDark: true)),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppSize.spaceMd),
+              child: Row(
+                children: [
+                  // Leading widget or back button
+                  if (showBackButton)
+                    _AppBarIconButton(
+                      icon: Icons.arrow_back_ios_new,
+                      onPressed:
+                          onBackPressed ?? () => Navigator.of(context).pop(),
+                    )
+                  else if (leading != null)
+                    leading!
+                  else
+                    SizedBox(width: 40.w),
 
-              // Title
-              Expanded(
-                child: centerTitle
-                    ? Center(
-                        child: Text(
-                          title,
-                          style: textStyles.titleLarge.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                  // Title
+                  Expanded(
+                    child: centerTitle
+                        ? Center(
+                            child: Text(
+                              title,
+                              style: textStyles.titleLarge.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          )
+                        : Padding(
+                            padding: EdgeInsets.only(left: AppSize.spaceMd),
+                            child: Text(
+                              title,
+                              style: textStyles.titleLarge.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      )
-                    : Padding(
-                        padding: EdgeInsets.only(left: AppSize.spaceMd),
-                        child: Text(
-                          title,
-                          style: textStyles.titleLarge.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
+                  ),
+
+                  // Actions
+                  if (actions != null && actions!.isNotEmpty)
+                    Row(mainAxisSize: MainAxisSize.min, children: actions!)
+                  else
+                    SizedBox(width: 40.w),
+                ],
               ),
-
-              // Actions
-              if (actions != null && actions!.isNotEmpty)
-                Row(mainAxisSize: MainAxisSize.min, children: actions!)
-              else
-                SizedBox(width: 40.w),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

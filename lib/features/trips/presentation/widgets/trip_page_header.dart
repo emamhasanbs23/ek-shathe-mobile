@@ -1,6 +1,7 @@
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
+import 'package:ek_shathe_mobile/core/widgets/decorative_rings.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,8 +9,10 @@ import 'package:material_ui/material_ui.dart';
 double get tripPageGutter => AppSize.spaceLg;
 
 /// Large left-aligned page header: optional small eyebrow line above a bold
-/// headline, with optional leading/trailing square buttons. Includes the top
-/// safe area.
+/// headline, with optional leading/trailing square buttons. Sits on a white
+/// panel with rounded bottom corners, faint decorative rings, a light grey
+/// border and a soft shadow.
+/// Includes the top safe area.
 class TripPageHeader extends StatelessWidget {
   const TripPageHeader({
     super.key,
@@ -30,47 +33,79 @@ class TripPageHeader extends StatelessWidget {
     final textStyles = context.textStyle;
     final topInset = MediaQuery.paddingOf(context).top;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        tripPageGutter,
-        topInset + AppSize.spaceMd,
-        tripPageGutter,
-        0,
+    final radius = BorderRadius.vertical(bottom: Radius.circular(20.r));
+
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      // Drawn on top so the rings never cover it. Uniform so it can follow
+      // the rounded corners; the top edge sits under the status bar.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.5)),
       ),
-      child: Row(
+      decoration: BoxDecoration(
+        color: context.raisedSurface,
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(
+              alpha: context.isDarkMode ? 0.3 : 0.08,
+            ),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Stack(
         children: [
-          if (leading != null) ...[leading!, SizedBox(width: AppSize.spaceMd)],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+          Positioned.fill(child: HeaderRings(onDark: context.isDarkMode)),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              tripPageGutter,
+              topInset + AppSize.spaceMd,
+              tripPageGutter,
+              AppSize.spaceLg,
+            ),
+            child: Row(
               children: [
-                if (eyebrow != null)
-                  Text(
-                    eyebrow!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyles.bodyLarge.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textStyles.titleLarge.copyWith(
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.3,
-                    color: context.brandAccent,
+                if (leading != null) ...[
+                  leading!,
+                  SizedBox(width: AppSize.spaceMd),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (eyebrow != null)
+                        Text(
+                          eyebrow!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textStyles.bodyLarge.copyWith(
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textStyles.titleLarge.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.3,
+                          color: context.brandAccent,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+                for (final action in trailing) ...[
+                  SizedBox(width: AppSize.spaceSm),
+                  action,
+                ],
               ],
             ),
           ),
-          for (final action in trailing) ...[
-            SizedBox(width: AppSize.spaceSm),
-            action,
-          ],
         ],
       ),
     );
@@ -192,7 +227,7 @@ class _CountBadge extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.brandAccent,
           borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: context.pageBackground, width: 2),
+          border: Border.all(color: context.raisedSurface, width: 2),
         ),
         child: Text(
           count > 99 ? '99+' : '$count',
