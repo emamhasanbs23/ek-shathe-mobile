@@ -2,7 +2,7 @@
 abstract final class AppAssets {
   static const String branding = 'assets/branding/';
   static const String appLogo =
-      '${branding}cholomile_full_logo_transparent.png';
+      '${branding}safarnama_full_logo_transparent.png';
   static const String appSymbol =
       '${branding}ek_shathe_symbol_transparent_1024.png';
 

@@ -107,13 +107,13 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
     setState(() => _seats = next);
   }
 
-  /// Opened full screen over the shell; fall back to Discover if there is
-  /// nothing to pop (e.g. reached by a deep link).
+  /// Opened full screen over the shell; fall back to Home if
+  /// there is nothing to pop (e.g. reached by a deep link).
   void _close() {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go(AppRoutePaths.discover);
+      context.go(AppRoutePaths.home);
     }
   }
 

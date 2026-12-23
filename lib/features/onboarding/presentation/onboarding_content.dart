@@ -11,17 +11,18 @@ abstract final class OnboardingImages {
       'https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg'
       '?auto=compress&cs=tinysrgb&w=1200';
 
-  /// Tea garden path in Bangladesh.
-  static final String discover = _pexels(41559383);
+  /// Blue sky over a calm sea and a gentle wave on the beach. First page.
+  static final String discover = _pexels(24304353);
 
   /// Friends reading a map together.
-  static final String plan = _pexels(36729290);
+  static final String plan = _pexels(9943044);
+  // static final String plan = _pexels(1065753);
 
   /// Friends passing dishes around a shared table.
-  static final String split = _pexels(3184177);
+  static final String split = _pexels(4475470);
 
   /// Friends running into the sea at Cox's Bazar.
-  static final String welcome = _pexels(30923523);
+  static final String welcome = _pexels(1748676);
 
   static final List<String> all = [discover, plan, split, welcome];
 }
@@ -36,7 +37,7 @@ abstract final class OnboardingColors {
   static const body = Color(0xFFC3CCE6);
 
   /// Shown while each photo loads, close to each photo's main colour.
-  static const discoverTint = Color(0xFFC9D8C5);
+  static const discoverTint = Color(0xFF71BCD3);
   static const planTint = Color(0xFFDCD6CF);
   static const splitTint = Color(0xFFF1E6DA);
   static const welcomeTint = Color(0xFFC4DDE6);

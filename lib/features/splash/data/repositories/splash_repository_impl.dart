@@ -22,7 +22,7 @@ class SplashRepositoryImpl implements SplashRepository {
     required int buildNumber,
   }) async {
     try {
-      // Config/update API is not on Cholo-Mile backend yet — treat failures as
+      // Config/update API is not on SafarNama backend yet — treat failures as
       // "no update required" so splash can proceed to auth.
       final response = await guard(
         'SplashRepository.checkAppUpdate',

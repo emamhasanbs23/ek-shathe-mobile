@@ -42,7 +42,7 @@ final class BookmarkedTripsProvider
   BookmarkedTrips create() => BookmarkedTrips();
 }
 
-String _$bookmarkedTripsHash() => r'9b3bab17a016fddf3451f1a2df1b827a345b9fda';
+String _$bookmarkedTripsHash() => r'b3a9c1ea6a6191006c929e28691a143b7a0f121f';
 
 /// Trips the signed-in user saved, newest first, from the bookmarks API
 /// (`GET /trips/bookmarks`). Stored per user on the server, so they follow

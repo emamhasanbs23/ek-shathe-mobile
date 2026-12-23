@@ -50,7 +50,7 @@ class VerifyEmailPage extends ConsumerWidget {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(language.verifyEmailSuccess)));
-        context.go(AppRoutePaths.discover);
+        context.go(AppRoutePaths.home);
       },
       footer: AuthFooterLink(
         prompt: language.verifyEmailWrongEmail,

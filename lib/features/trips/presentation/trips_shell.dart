@@ -12,8 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// Branch indexes, in the order the shell routes declare them.
 abstract final class TripsShellTab {
-  static const discover = 0;
-  static const myTrips = 1;
+  static const home = 0;
+  static const discover = 1;
   static const profile = 2;
   static const notifications = 3;
 }
@@ -61,14 +61,14 @@ class TripsShell extends ConsumerWidget {
         centerTooltip: language.tripsCreateTitle,
         items: [
           AppNavItem(
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home_rounded,
+            label: language.homeTab,
+          ),
+          AppNavItem(
             icon: Icons.explore_outlined,
             selectedIcon: Icons.explore_rounded,
             label: language.tripsDiscoverTab,
-          ),
-          AppNavItem(
-            icon: Icons.luggage_outlined,
-            selectedIcon: Icons.luggage_rounded,
-            label: language.tripsMyTripsTab,
           ),
           AppNavItem(
             icon: Icons.person_outline_rounded,

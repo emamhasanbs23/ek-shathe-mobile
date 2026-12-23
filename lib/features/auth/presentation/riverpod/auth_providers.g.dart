@@ -573,7 +573,7 @@ final class IsAuthenticatedProvider
   }
 }
 
-String _$isAuthenticatedHash() => r'2456aa55b85705a1f404ba97241acfe6f8abe3cf';
+String _$isAuthenticatedHash() => r'961e249ec6d48ad1dbebbcbbaf48e85b70614708';
 
 @ProviderFor(LoginController)
 final loginControllerProvider = LoginControllerProvider._();

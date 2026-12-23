@@ -1,5 +1,5 @@
 name: ek_shathe_mobile
-description: "Cholo-Mile Application. Clean Architecture, Riverpod, GoRouter, Dio."
+description: "SafarNama Application. Clean Architecture, Riverpod, GoRouter, Dio."
 publish_to: 'none'
 version: 1.0.1+1
 
@@ -24,6 +24,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   fpdart: ^1.1.0
   freezed_annotation: ^3.1.0
+  geolocator: ^14.0.1
   go_router: ^18.1.4
   image_picker: ^1.2.4
   intl: any

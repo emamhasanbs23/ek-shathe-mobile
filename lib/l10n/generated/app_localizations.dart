@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Application title shown in the OS task switcher.
   ///
   /// In en, this message translates to:
-  /// **'Cholo-Mile'**
+  /// **'SafarNama'**
   String get appTitle;
 
   /// No description provided for @errorUnexpected.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashForceUpdateMessage.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Cholo-Mile is available. Please update to the latest version to continue.'**
+  /// **'A new version of SafarNama is available. Please update to the latest version to continue.'**
   String get splashForceUpdateMessage;
 
   /// No description provided for @splashUpdateAvailableTitle.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashUpdateAvailableMessage.
   ///
   /// In en, this message translates to:
-  /// **'A new version of Cholo-Mile is available. Please update to the latest version now.'**
+  /// **'A new version of SafarNama is available. Please update to the latest version now.'**
   String get splashUpdateAvailableMessage;
 
   /// No description provided for @splashUpdateAction.
@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// Link from login to register
   ///
   /// In en, this message translates to:
-  /// **'Create account'**
+  /// **'Create Account'**
   String get loginCreateAccount;
 
   /// Checkbox to save email and password on the device
@@ -383,13 +383,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome back'**
+  /// **'Sign In'**
   String get loginWelcomeTitle;
 
   /// No description provided for @loginWelcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to continue your journey'**
+  /// **'Sign in and explore your next adventure'**
   String get loginWelcomeSubtitle;
 
   /// No description provided for @loginNoAccount.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Create account'**
+  /// **'Create Account'**
   String get registerTitle;
 
   /// No description provided for @registerNameLabel.
@@ -739,6 +739,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reject'**
   String get tripsReject;
+
+  /// No description provided for @tripsInviteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get tripsInviteAction;
+
+  /// No description provided for @tripsInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get tripsInviteTitle;
+
+  /// No description provided for @tripsInviteSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email'**
+  String get tripsInviteSearchHint;
+
+  /// No description provided for @tripsInviteSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to find people.'**
+  String get tripsInviteSearchPrompt;
+
+  /// No description provided for @tripsInviteNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching users'**
+  String get tripsInviteNoResults;
+
+  /// No description provided for @tripsInviteSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get tripsInviteSend;
+
+  /// No description provided for @tripsInvitePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get tripsInvitePending;
+
+  /// No description provided for @tripsInvitedSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get tripsInvitedSectionTitle;
+
+  /// No description provided for @tripsNoPendingInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending invitations'**
+  String get tripsNoPendingInvitations;
+
+  /// No description provided for @tripsInviteCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get tripsInviteCancel;
+
+  /// No description provided for @tripsInvitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re invited'**
+  String get tripsInvitationTitle;
+
+  /// No description provided for @tripsInvitationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer invited you to join this trip. Accept to become a member.'**
+  String get tripsInvitationBody;
+
+  /// No description provided for @tripsInvitationAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get tripsInvitationAccept;
+
+  /// No description provided for @tripsInvitationDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get tripsInvitationDecline;
+
+  /// No description provided for @tripsInviteFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip is full, so no one else can be invited.'**
+  String get tripsInviteFull;
 
   /// No description provided for @tripsStartTrip.
   ///
@@ -1115,7 +1205,7 @@ abstract class AppLocalizations {
   /// No description provided for @endTripDialogMessage.
   ///
   /// In en, this message translates to:
-  /// **'Expenses will be locked and Cholo-Mile will work out who pays whom. This can\'t be undone.'**
+  /// **'Expenses will be locked and SafarNama will work out who pays whom. This can\'t be undone.'**
   String get endTripDialogMessage;
 
   /// No description provided for @endTripDialogConfirm.
@@ -1619,7 +1709,7 @@ abstract class AppLocalizations {
   /// No description provided for @createTripSeats.
   ///
   /// In en, this message translates to:
-  /// **'Seats'**
+  /// **'Members'**
   String get createTripSeats;
 
   /// No description provided for @createTripSeatsHint.
@@ -2041,6 +2131,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I already have an account'**
   String get onboardingHaveAccount;
+
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeGoodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGoodAfternoon;
+
+  /// No description provided for @homeGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGoodEvening;
+
+  /// No description provided for @homeTitleFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get homeTitleFallback;
+
+  /// No description provided for @discoverEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore group trips'**
+  String get discoverEyebrow;
+
+  /// No description provided for @weatherClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear sky'**
+  String get weatherClear;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudy'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Foggy'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drizzle'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherRain;
+
+  /// No description provided for @weatherSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get weatherSnow;
+
+  /// No description provided for @weatherThunderstorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm'**
+  String get weatherThunderstorm;
+
+  /// No description provided for @weatherFeelsLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like'**
+  String get weatherFeelsLike;
+
+  /// No description provided for @weatherHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get weatherHumidity;
+
+  /// No description provided for @weatherWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get weatherWind;
+
+  /// No description provided for @weatherWindValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} km/h'**
+  String weatherWindValue(int speed);
+
+  /// No description provided for @weatherHighLow.
+  ///
+  /// In en, this message translates to:
+  /// **'H {high} L {low}'**
+  String weatherHighLow(String high, String low);
+
+  /// No description provided for @weatherSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather in {place}: {temperature}, {condition}. High {high}, low {low}.'**
+  String weatherSummary(
+    String place,
+    String temperature,
+    String condition,
+    String high,
+    String low,
+  );
+
+  /// No description provided for @weatherYourArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area'**
+  String get weatherYourArea;
+
+  /// No description provided for @weatherLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the weather'**
+  String get weatherLoading;
+
+  /// No description provided for @weatherUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather unavailable'**
+  String get weatherUnavailable;
+
+  /// No description provided for @weatherUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get weatherUnavailableBody;
+
+  /// No description provided for @homeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeTab;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeSeeAllMyTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'See all my trips'**
+  String get homeSeeAllMyTrips;
+
+  /// No description provided for @homeNoOpenTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No open trips'**
+  String get homeNoOpenTripsTitle;
+
+  /// No description provided for @homeNoOpenTripsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open trips you organize show up here. Trips you\'ve joined, and past ones, are all in My trips.'**
+  String get homeNoOpenTripsBody;
+
+  /// No description provided for @myTripsAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}}'**
+  String myTripsAllCount(int count);
+
+  /// No description provided for @weatherNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get weatherNow;
+
+  /// No description provided for @weatherTipStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Storms around today. Best to stay in and keep travel plans flexible.'**
+  String get weatherTipStorm;
+
+  /// No description provided for @weatherTipRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain about today. Keep an umbrella handy, it drops to {low} tonight.'**
+  String weatherTipRain(String low);
+
+  /// No description provided for @weatherTipSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowy and cold. Wrap up warm, it drops to {low} tonight.'**
+  String weatherTipSnow(String low);
+
+  /// No description provided for @weatherTipFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Foggy out, so take it slow on the road. It drops to {low} tonight.'**
+  String weatherTipFog(String low);
+
+  /// No description provided for @weatherTipHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot today. Drink plenty of water and stay in the shade at midday.'**
+  String get weatherTipHot;
+
+  /// No description provided for @weatherTipCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Chilly out. Wear a warm layer, it drops to {low} tonight.'**
+  String weatherTipCold(String low);
+
+  /// No description provided for @weatherTipClearDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear skies, a great day to be outside. It drops to {low} tonight.'**
+  String weatherTipClearDay(String low);
+
+  /// No description provided for @weatherTipClearNight.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear, calm night. It drops to {low} by morning.'**
+  String weatherTipClearNight(String low);
+
+  /// No description provided for @weatherTipCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Clouds most of the day, but mild. Good for a walk, just carry a light layer, it drops to {low} tonight.'**
+  String weatherTipCloudy(String low);
+
+  /// No description provided for @tripsInvitationFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you'**
+  String tripsInvitationFrom(String name);
+
+  /// No description provided for @tripsInvitationSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No seats left} =1{1 seat left} other{{count} seats left}}'**
+  String tripsInvitationSeats(int count);
+
+  /// No description provided for @tripsInvitationFullNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is full right now, so the invitation can\'t be accepted.'**
+  String get tripsInvitationFullNote;
+
+  /// No description provided for @tripsInvitationClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is no longer open for new members.'**
+  String get tripsInvitationClosedNote;
+
+  /// No description provided for @tripsInvitationDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this invitation?'**
+  String get tripsInvitationDeclineTitle;
+
+  /// No description provided for @tripsInvitationDeclineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer will see that you declined. While the trip is open you can still ask to join later.'**
+  String get tripsInvitationDeclineBody;
+
+  /// No description provided for @tripsInvitationAcceptedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in! Welcome to the trip.'**
+  String get tripsInvitationAcceptedToast;
+
+  /// No description provided for @tripsInvitationDeclinedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation declined'**
+  String get tripsInvitationDeclinedToast;
+
+  /// No description provided for @tripsInvitedSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get tripsInvitedSectionSubtitle;
+
+  /// No description provided for @tripsInvitedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No one invited yet'**
+  String get tripsInvitedEmptyTitle;
+
+  /// No description provided for @tripsInvitedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends by name or email to fill the open seats.'**
+  String get tripsInvitedEmptyBody;
+
+  /// No description provided for @tripsInviteWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get tripsInviteWithdraw;
+
+  /// No description provided for @tripsInviteWithdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw invitation?'**
+  String get tripsInviteWithdrawTitle;
+
+  /// No description provided for @tripsInviteWithdrawBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won\'t be able to accept it anymore. You can invite them again later.'**
+  String tripsInviteWithdrawBody(String name);
+
+  /// No description provided for @tripsInviteWithdrawnToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation withdrawn'**
+  String get tripsInviteWithdrawnToast;
+
+  /// No description provided for @tripsInviteSentToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {name}'**
+  String tripsInviteSentToast(String name);
+
+  /// No description provided for @tripsInviteSearchPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find people to invite'**
+  String get tripsInviteSearchPromptTitle;
+
+  /// No description provided for @tripsInviteNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another spelling, or search by email instead.'**
+  String get tripsInviteNoResultsBody;
+
+  /// No description provided for @tripsInviteSentJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited just now'**
+  String get tripsInviteSentJustNow;
+
+  /// No description provided for @tripsInviteSentMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {count}m ago'**
+  String tripsInviteSentMinutes(int count);
+
+  /// No description provided for @tripsInviteSentHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {count}h ago'**
+  String tripsInviteSentHours(int count);
+
+  /// No description provided for @tripsInviteSentDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {count}d ago'**
+  String tripsInviteSentDays(int count);
+
+  /// No description provided for @tripsInviteSentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {date}'**
+  String tripsInviteSentOn(String date);
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
 }
 
 class _AppLocalizationsDelegate

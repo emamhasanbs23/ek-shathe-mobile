@@ -503,6 +503,13 @@ class _NotificationGroupCard extends StatelessWidget {
       context.brandAccent,
     ),
     'JOIN_REJECTED' => tint(Icons.cancel_outlined, colors.error),
+    'INVITATION_RECEIVED' => tint(Icons.mark_email_unread_outlined, orange),
+    'INVITATION_ACCEPTED' => tint(Icons.how_to_reg_outlined, colors.success),
+    'INVITATION_DECLINED' => tint(Icons.person_off_outlined, colors.error),
+    'INVITATION_CANCELLED' => tint(
+      Icons.cancel_schedule_send_outlined,
+      colors.textSecondary,
+    ),
     'PAYMENT_MARKED_PAID' ||
     'MARKED_PAID' => tint(Icons.payments_outlined, colors.tertiary),
     'PAYMENT_CONFIRMED' => tint(Icons.verified_outlined, colors.success),

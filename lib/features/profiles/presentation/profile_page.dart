@@ -1,6 +1,5 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/l10n/l10n_extension.dart';
-import 'package:ek_shathe_mobile/core/router/app_routes.dart';
 import 'package:ek_shathe_mobile/core/theme/app_size.dart';
 import 'package:ek_shathe_mobile/core/theme/surface_roles.dart';
 import 'package:ek_shathe_mobile/core/theme/theme_context_extension.dart';
@@ -14,7 +13,6 @@ import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_page_h
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,8 +106,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
   Future<void> _logout() async {
     if (!await showLogoutConfirmDialog(context) || !mounted) return;
+    // The router redirects to sign-in once auth state flips; navigating here
+    // as well would race that redirect.
     await ref.read(logoutControllerProvider)();
-    if (mounted) context.go(AppRoutePaths.login);
   }
 
   @override

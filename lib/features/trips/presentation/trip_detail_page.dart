@@ -22,6 +22,8 @@ import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_provi
 import 'package:ek_shathe_mobile/features/trips/presentation/user_display_name.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/cancel_trip_confirm_dialog.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/detail_kit.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/invitation_widgets.dart';
+import 'package:ek_shathe_mobile/features/trips/presentation/widgets/invite_users_sheet.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/trip_page_header.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,12 +75,24 @@ class _TripDetailPageState extends ConsumerState<TripDetailPage> {
   }
 
   Future<void> _runAction(Future<bool> Function() action) async {
+    final before = ref.read(tripActionControllerProvider);
     final ok = await action();
     if (!mounted) return;
     if (ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.language.tripsActionSuccess)),
-      );
+      final after = ref.read(tripActionControllerProvider);
+      // Only trust the marker if this action is the one that set it (the
+      // settlement actions run through here too and leave it untouched).
+      final marker = identical(before, after) ? null : after.value;
+      final language = context.language;
+      final message = switch (marker) {
+        'invitation-accepted' => language.tripsInvitationAcceptedToast,
+        'invitation-declined' => language.tripsInvitationDeclinedToast,
+        'invitation-cancelled' => language.tripsInviteWithdrawnToast,
+        _ => language.tripsActionSuccess,
+      };
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
       return;
     }
     final err = ref.read(tripActionControllerProvider).error;
@@ -182,6 +196,18 @@ class _TripDetailContent extends ConsumerWidget {
         ? ref.watch(tripBalancesProvider(tripId)).value
         : null;
     final description = trip.description?.trim() ?? '';
+    // An invited non-member sees the invitation instead of the join form.
+    // The card itself disables Accept when the trip is full or closed, but
+    // Decline stays available so the invitation can always be answered.
+    final invitation = detail.role == TripViewerRole.nonMember
+        ? detail.myInvitation
+        : null;
+    final showInvitation = invitation != null;
+    final inviter = invitation == null
+        ? null
+        : detail.members
+              .where((m) => m.userId == invitation.invitedBy)
+              .firstOrNull;
 
     final gap = SizedBox(height: AppSize.spaceMd);
 
@@ -211,6 +237,36 @@ class _TripDetailContent extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (invitation != null) ...[
+                  InvitationCard(
+                    invitation: invitation,
+                    inviterName: userDisplayName(
+                      invitation.invitedBy,
+                      userName: inviter?.userName,
+                    ),
+                    inviterAvatarUrl: inviter?.avatarUrl,
+                    seatsLeft: trip.seatsLeft,
+                    tripOpen: trip.status == 'OPEN',
+                    actionBusy: actionBusy,
+                    onAccept: () => onRunAction(
+                      () => ref
+                          .read(tripActionControllerProvider.notifier)
+                          .acceptInvitation(
+                            tripId: tripId,
+                            invitationId: invitation.id,
+                          ),
+                    ),
+                    onDecline: () => onRunAction(
+                      () => ref
+                          .read(tripActionControllerProvider.notifier)
+                          .declineInvitation(
+                            tripId: tripId,
+                            invitationId: invitation.id,
+                          ),
+                    ),
+                  ),
+                  gap,
+                ],
                 if (trip.status == 'SETTLING' ||
                     trip.status == 'COMPLETED') ...[
                   _LifecycleBanner(trip: trip, allConfirmed: allConfirmed),
@@ -263,13 +319,33 @@ class _TripDetailContent extends ConsumerWidget {
                     onRunAction: onRunAction,
                   ),
                   gap,
+                  InvitedPeopleSection(
+                    invitations: detail.pendingInvitations,
+                    seatsLeft: trip.seatsLeft,
+                    actionBusy: actionBusy,
+                    onInvite: () => showInviteUsersSheet(
+                      context,
+                      tripId: tripId,
+                      seatsLeft: trip.seatsLeft,
+                    ),
+                    onWithdraw: (invitation) => onRunAction(
+                      () => ref
+                          .read(tripActionControllerProvider.notifier)
+                          .cancelInvitation(
+                            tripId: tripId,
+                            invitationId: invitation.id,
+                          ),
+                    ),
+                  ),
+                  gap,
                 ],
                 _MembersCard(
                   members: detail.members,
                   capacity: trip.capacity,
                   userId: userId,
                 ),
-                if (detail.role == TripViewerRole.nonMember) ...[
+                if (detail.role == TripViewerRole.nonMember &&
+                    !showInvitation) ...[
                   gap,
                   _JoinRequestSection(
                     trip: trip,

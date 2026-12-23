@@ -64,6 +64,13 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
+    // A request that went out without credentials (e.g. a late call fired
+    // right after logout) says nothing about the session; do not flag it as
+    // expired or auth state is invalidated a second time.
+    if (err.requestOptions.headers[_authHeader] == null) {
+      return handler.next(err);
+    }
+
     final refreshToken = await _storage.read(StorageKeys.refreshToken);
     if (refreshToken == null || refreshToken.isEmpty) {
       AppLogger.w(

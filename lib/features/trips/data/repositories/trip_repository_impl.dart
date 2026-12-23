@@ -3,9 +3,11 @@ import 'package:ek_shathe_mobile/core/logger/app_logger.dart';
 import 'package:ek_shathe_mobile/core/network/api/trip_api.dart';
 import 'package:ek_shathe_mobile/core/network/network_guard.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/create_trip_request.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/invitation_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_body.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_invitation_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/update_trip_status_request.dart';
@@ -199,6 +201,116 @@ class TripRepositoryImpl implements TripRepository {
       final response = await guardApi(
         'TripRepository.rejectJoinRequest',
         () => _api.rejectJoinRequest(tripId, requestId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<InvitableUserDto>>> searchInvitableUsers({
+    required int tripId,
+    required String query,
+  }) {
+    const tag = 'TripRepository.searchInvitableUsers';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.searchInvitableUsers(tripId, q: query.trim()),
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripInvitationDto>> createInvitation({
+    required int tripId,
+    required int userId,
+  }) {
+    const tag = 'TripRepository.createInvitation';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.createInvitation(
+          tripId,
+          CreateInvitationRequest(userId: userId),
+        ),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, List<TripInvitationDto>>> listInvitations({
+    required int tripId,
+    String? status,
+  }) {
+    const tag = 'TripRepository.listInvitations';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.listInvitations(tripId, status: status),
+      );
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripInvitationDto?>> getMyInvitation(int tripId) {
+    const tag = 'TripRepository.getMyInvitation';
+    return _run(tag, () async {
+      final response = await guardApi(tag, () => _api.getMyInvitation(tripId));
+      return response.data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripInvitationDto>> cancelInvitation({
+    required int tripId,
+    required int invitationId,
+  }) {
+    const tag = 'TripRepository.cancelInvitation';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.cancelInvitation(tripId, invitationId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, AcceptInvitationData>> acceptInvitation({
+    required int tripId,
+    required int invitationId,
+  }) {
+    const tag = 'TripRepository.acceptInvitation';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.acceptInvitation(tripId, invitationId),
+      );
+      final data = response.data;
+      if (data == null) throw const UnexpectedFailure();
+      return data;
+    });
+  }
+
+  @override
+  Future<Either<Failure, TripInvitationDto>> declineInvitation({
+    required int tripId,
+    required int invitationId,
+  }) {
+    const tag = 'TripRepository.declineInvitation';
+    return _run(tag, () async {
+      final response = await guardApi(
+        tag,
+        () => _api.declineInvitation(tripId, invitationId),
       );
       final data = response.data;
       if (data == null) throw const UnexpectedFailure();

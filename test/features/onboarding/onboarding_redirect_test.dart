@@ -26,11 +26,11 @@ void main() {
   test('signed-in users skip onboarding', () {
     expect(
       authRedirect(AppRoutePaths.splash, signedIn, const AsyncData(true)),
-      AppRoutePaths.discover,
+      AppRoutePaths.home,
     );
     expect(
       authRedirect(AppRoutePaths.onboarding, signedIn, const AsyncData(true)),
-      AppRoutePaths.discover,
+      AppRoutePaths.home,
     );
   });
 

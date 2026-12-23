@@ -673,6 +673,7 @@ class _TransferRow extends StatelessWidget {
           if (canAct && isPayer && payStatus == 'PENDING') ...[
             SizedBox(height: AppSize.spaceMd),
             AppButton(
+              compact: true,
               label: language.settlementsMarkPaid,
               busy: busy,
               onPressed: busy ? null : onMarkPaid,
@@ -681,6 +682,7 @@ class _TransferRow extends StatelessWidget {
           if (canAct && isReceiver && payStatus == 'MARKED_PAID') ...[
             SizedBox(height: AppSize.spaceMd),
             AppButton(
+              compact: true,
               label: language.settlementsConfirm,
               busy: busy,
               color: colors.success,

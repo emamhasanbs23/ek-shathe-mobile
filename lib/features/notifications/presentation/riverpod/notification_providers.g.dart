@@ -123,7 +123,7 @@ final class NotificationsFeedProvider
   NotificationsFeed create() => NotificationsFeed();
 }
 
-String _$notificationsFeedHash() => r'abf577f3694b77eff3610e24561a43c84e3eabf6';
+String _$notificationsFeedHash() => r'63e0c332e380cd4165fa6abd00ac24c7a0e5a8e5';
 
 abstract class _$NotificationsFeed
     extends $AsyncNotifier<List<NotificationDto>> {
@@ -174,7 +174,7 @@ final class NotificationsUnreadCountProvider
 }
 
 String _$notificationsUnreadCountHash() =>
-    r'63be2ab5afbd66268354adeb695d42a9f5be817e';
+    r'3f777cf668c70f21fc73db4b262a59ac624f883e';
 
 abstract class _$NotificationsUnreadCount extends $AsyncNotifier<int> {
   FutureOr<int> build();

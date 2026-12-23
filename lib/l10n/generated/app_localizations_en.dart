@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Cholo-Mile';
+  String get appTitle => 'SafarNama';
 
   @override
   String get errorUnexpected => 'Something went wrong';
@@ -131,14 +131,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashForceUpdateMessage =>
-      'A new version of Cholo-Mile is available. Please update to the latest version to continue.';
+      'A new version of SafarNama is available. Please update to the latest version to continue.';
 
   @override
   String get splashUpdateAvailableTitle => 'Update Available';
 
   @override
   String get splashUpdateAvailableMessage =>
-      'A new version of Cholo-Mile is available. Please update to the latest version now.';
+      'A new version of SafarNama is available. Please update to the latest version now.';
 
   @override
   String get splashUpdateAction => 'Update';
@@ -153,22 +153,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginEmailRequired => 'Enter your email';
 
   @override
-  String get loginCreateAccount => 'Create account';
+  String get loginCreateAccount => 'Create Account';
 
   @override
   String get loginRememberMe => 'Remember me';
 
   @override
-  String get loginWelcomeTitle => 'Welcome back';
+  String get loginWelcomeTitle => 'Sign In';
 
   @override
-  String get loginWelcomeSubtitle => 'Sign in to continue your journey';
+  String get loginWelcomeSubtitle => 'Sign in and explore your next adventure';
 
   @override
   String get loginNoAccount => 'Don\'t have an account?';
 
   @override
-  String get registerTitle => 'Create account';
+  String get registerTitle => 'Create Account';
 
   @override
   String get registerNameLabel => 'Full name';
@@ -343,6 +343,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripsReject => 'Reject';
+
+  @override
+  String get tripsInviteAction => 'Invite people';
+
+  @override
+  String get tripsInviteTitle => 'Invite people';
+
+  @override
+  String get tripsInviteSearchHint => 'Search by name or email';
+
+  @override
+  String get tripsInviteSearchPrompt =>
+      'Type at least 2 characters to find people.';
+
+  @override
+  String get tripsInviteNoResults => 'No matching users';
+
+  @override
+  String get tripsInviteSend => 'Invite';
+
+  @override
+  String get tripsInvitePending => 'Invited';
+
+  @override
+  String get tripsInvitedSectionTitle => 'Invited';
+
+  @override
+  String get tripsNoPendingInvitations => 'No pending invitations';
+
+  @override
+  String get tripsInviteCancel => 'Cancel invitation';
+
+  @override
+  String get tripsInvitationTitle => 'You\'re invited';
+
+  @override
+  String get tripsInvitationBody =>
+      'The organizer invited you to join this trip. Accept to become a member.';
+
+  @override
+  String get tripsInvitationAccept => 'Accept';
+
+  @override
+  String get tripsInvitationDecline => 'Decline';
+
+  @override
+  String get tripsInviteFull =>
+      'The trip is full, so no one else can be invited.';
 
   @override
   String get tripsStartTrip => 'Start trip';
@@ -541,7 +589,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endTripDialogMessage =>
-      'Expenses will be locked and Cholo-Mile will work out who pays whom. This can\'t be undone.';
+      'Expenses will be locked and SafarNama will work out who pays whom. This can\'t be undone.';
 
   @override
   String get endTripDialogConfirm => 'End trip';
@@ -852,7 +900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripEnd => 'End';
 
   @override
-  String get createTripSeats => 'Seats';
+  String get createTripSeats => 'Members';
 
   @override
   String get createTripSeatsHint => 'Including you';
@@ -1088,4 +1136,258 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingHaveAccount => 'I already have an account';
+
+  @override
+  String get homeGoodMorning => 'Good morning';
+
+  @override
+  String get homeGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGoodEvening => 'Good evening';
+
+  @override
+  String get homeTitleFallback => 'Welcome back';
+
+  @override
+  String get discoverEyebrow => 'Explore group trips';
+
+  @override
+  String get weatherClear => 'Clear sky';
+
+  @override
+  String get weatherPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get weatherCloudy => 'Cloudy';
+
+  @override
+  String get weatherFog => 'Foggy';
+
+  @override
+  String get weatherDrizzle => 'Drizzle';
+
+  @override
+  String get weatherRain => 'Rain';
+
+  @override
+  String get weatherSnow => 'Snow';
+
+  @override
+  String get weatherThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherFeelsLike => 'Feels like';
+
+  @override
+  String get weatherHumidity => 'Humidity';
+
+  @override
+  String get weatherWind => 'Wind';
+
+  @override
+  String weatherWindValue(int speed) {
+    return '$speed km/h';
+  }
+
+  @override
+  String weatherHighLow(String high, String low) {
+    return 'H $high L $low';
+  }
+
+  @override
+  String weatherSummary(
+    String place,
+    String temperature,
+    String condition,
+    String high,
+    String low,
+  ) {
+    return 'Weather in $place: $temperature, $condition. High $high, low $low.';
+  }
+
+  @override
+  String get weatherYourArea => 'Your area';
+
+  @override
+  String get weatherLoading => 'Loading the weather';
+
+  @override
+  String get weatherUnavailable => 'Weather unavailable';
+
+  @override
+  String get weatherUnavailableBody => 'Check your connection and try again.';
+
+  @override
+  String get homeTab => 'Home';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeSeeAllMyTrips => 'See all my trips';
+
+  @override
+  String get homeNoOpenTripsTitle => 'No open trips';
+
+  @override
+  String get homeNoOpenTripsBody =>
+      'Open trips you organize show up here. Trips you\'ve joined, and past ones, are all in My trips.';
+
+  @override
+  String myTripsAllCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weatherNow => 'Now';
+
+  @override
+  String get weatherTipStorm =>
+      'Storms around today. Best to stay in and keep travel plans flexible.';
+
+  @override
+  String weatherTipRain(String low) {
+    return 'Rain about today. Keep an umbrella handy, it drops to $low tonight.';
+  }
+
+  @override
+  String weatherTipSnow(String low) {
+    return 'Snowy and cold. Wrap up warm, it drops to $low tonight.';
+  }
+
+  @override
+  String weatherTipFog(String low) {
+    return 'Foggy out, so take it slow on the road. It drops to $low tonight.';
+  }
+
+  @override
+  String get weatherTipHot =>
+      'Hot today. Drink plenty of water and stay in the shade at midday.';
+
+  @override
+  String weatherTipCold(String low) {
+    return 'Chilly out. Wear a warm layer, it drops to $low tonight.';
+  }
+
+  @override
+  String weatherTipClearDay(String low) {
+    return 'Clear skies, a great day to be outside. It drops to $low tonight.';
+  }
+
+  @override
+  String weatherTipClearNight(String low) {
+    return 'A clear, calm night. It drops to $low by morning.';
+  }
+
+  @override
+  String weatherTipCloudy(String low) {
+    return 'Clouds most of the day, but mild. Good for a walk, just carry a light layer, it drops to $low tonight.';
+  }
+
+  @override
+  String tripsInvitationFrom(String name) {
+    return '$name invited you';
+  }
+
+  @override
+  String tripsInvitationSeats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '1 seat left',
+      zero: 'No seats left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsInvitationFullNote =>
+      'This trip is full right now, so the invitation can\'t be accepted.';
+
+  @override
+  String get tripsInvitationClosedNote =>
+      'This trip is no longer open for new members.';
+
+  @override
+  String get tripsInvitationDeclineTitle => 'Decline this invitation?';
+
+  @override
+  String get tripsInvitationDeclineBody =>
+      'The organizer will see that you declined. While the trip is open you can still ask to join later.';
+
+  @override
+  String get tripsInvitationAcceptedToast => 'You\'re in! Welcome to the trip.';
+
+  @override
+  String get tripsInvitationDeclinedToast => 'Invitation declined';
+
+  @override
+  String get tripsInvitedSectionSubtitle => 'Waiting for a reply';
+
+  @override
+  String get tripsInvitedEmptyTitle => 'No one invited yet';
+
+  @override
+  String get tripsInvitedEmptyBody =>
+      'Invite friends by name or email to fill the open seats.';
+
+  @override
+  String get tripsInviteWithdraw => 'Withdraw';
+
+  @override
+  String get tripsInviteWithdrawTitle => 'Withdraw invitation?';
+
+  @override
+  String tripsInviteWithdrawBody(String name) {
+    return '$name won\'t be able to accept it anymore. You can invite them again later.';
+  }
+
+  @override
+  String get tripsInviteWithdrawnToast => 'Invitation withdrawn';
+
+  @override
+  String tripsInviteSentToast(String name) {
+    return 'Invitation sent to $name';
+  }
+
+  @override
+  String get tripsInviteSearchPromptTitle => 'Find people to invite';
+
+  @override
+  String get tripsInviteNoResultsBody =>
+      'Try another spelling, or search by email instead.';
+
+  @override
+  String get tripsInviteSentJustNow => 'Invited just now';
+
+  @override
+  String tripsInviteSentMinutes(int count) {
+    return 'Invited ${count}m ago';
+  }
+
+  @override
+  String tripsInviteSentHours(int count) {
+    return 'Invited ${count}h ago';
+  }
+
+  @override
+  String tripsInviteSentDays(int count) {
+    return 'Invited ${count}d ago';
+  }
+
+  @override
+  String tripsInviteSentOn(String date) {
+    return 'Invited $date';
+  }
+
+  @override
+  String get commonClose => 'Close';
 }

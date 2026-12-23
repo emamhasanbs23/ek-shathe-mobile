@@ -285,6 +285,56 @@ final class MyTripsProvider
 
 String _$myTripsHash() => r'e3fa49037e6ec0df182d62f598367086ec2d6719';
 
+/// Every trip the user is a member of, unfiltered (the search on the
+/// My trips screen does not narrow it). The Home tab picks its open trips
+/// from this.
+
+@ProviderFor(homeTrips)
+final homeTripsProvider = HomeTripsProvider._();
+
+/// Every trip the user is a member of, unfiltered (the search on the
+/// My trips screen does not narrow it). The Home tab picks its open trips
+/// from this.
+
+final class HomeTripsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TripDto>>,
+          List<TripDto>,
+          FutureOr<List<TripDto>>
+        >
+    with $FutureModifier<List<TripDto>>, $FutureProvider<List<TripDto>> {
+  /// Every trip the user is a member of, unfiltered (the search on the
+  /// My trips screen does not narrow it). The Home tab picks its open trips
+  /// from this.
+  HomeTripsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'homeTripsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$homeTripsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<TripDto>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<TripDto>> create(Ref ref) {
+    return homeTrips(ref);
+  }
+}
+
+String _$homeTripsHash() => r'21ba38eef3c4d94d246ebb77ecb405ef9ad4f96a';
+
 @ProviderFor(tripDetail)
 final tripDetailProvider = TripDetailFamily._();
 
@@ -340,7 +390,7 @@ final class TripDetailProvider
   }
 }
 
-String _$tripDetailHash() => r'1a28d065536d484383500fc5573ecd20383f9a23';
+String _$tripDetailHash() => r'a21cc2ce86e1d26d55fbd1b8c74e5c2e0417cfa5';
 
 final class TripDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<TripDetailView>, int> {
@@ -358,6 +408,101 @@ final class TripDetailFamily extends $Family
 
   @override
   String toString() => r'tripDetailProvider';
+}
+
+/// Organizer's invite picker: users matching [query] who are not on the trip
+/// yet. Fewer than 2 characters returns nothing without calling the API.
+
+@ProviderFor(invitableUsers)
+final invitableUsersProvider = InvitableUsersFamily._();
+
+/// Organizer's invite picker: users matching [query] who are not on the trip
+/// yet. Fewer than 2 characters returns nothing without calling the API.
+
+final class InvitableUsersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<InvitableUserDto>>,
+          List<InvitableUserDto>,
+          FutureOr<List<InvitableUserDto>>
+        >
+    with
+        $FutureModifier<List<InvitableUserDto>>,
+        $FutureProvider<List<InvitableUserDto>> {
+  /// Organizer's invite picker: users matching [query] who are not on the trip
+  /// yet. Fewer than 2 characters returns nothing without calling the API.
+  InvitableUsersProvider._({
+    required InvitableUsersFamily super.from,
+    required (int, String) super.argument,
+  }) : super(
+         retry: null,
+         name: r'invitableUsersProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$invitableUsersHash();
+
+  @override
+  String toString() {
+    return r'invitableUsersProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<InvitableUserDto>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<InvitableUserDto>> create(Ref ref) {
+    final argument = this.argument as (int, String);
+    return invitableUsers(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is InvitableUsersProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$invitableUsersHash() => r'ac59100c69b723f09bb5aabd0af35cd397c588d4';
+
+/// Organizer's invite picker: users matching [query] who are not on the trip
+/// yet. Fewer than 2 characters returns nothing without calling the API.
+
+final class InvitableUsersFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<InvitableUserDto>>,
+          (int, String)
+        > {
+  InvitableUsersFamily._()
+    : super(
+        retry: null,
+        name: r'invitableUsersProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Organizer's invite picker: users matching [query] who are not on the trip
+  /// yet. Fewer than 2 characters returns nothing without calling the API.
+
+  InvitableUsersProvider call(int tripId, String query) =>
+      InvitableUsersProvider._(argument: (tripId, query), from: this);
+
+  @override
+  String toString() => r'invitableUsersProvider';
 }
 
 @ProviderFor(CreateTripController)
@@ -393,7 +538,7 @@ final class CreateTripControllerProvider
 }
 
 String _$createTripControllerHash() =>
-    r'88821139f54ba220037b1eb5012ded4a9e7d5d64';
+    r'74778f631c0f6464b10128be7ccd49e2b3ca6b0c';
 
 abstract class _$CreateTripController extends $Notifier<AsyncValue<TripDto?>> {
   AsyncValue<TripDto?> build();
@@ -446,7 +591,7 @@ final class TripActionControllerProvider
 }
 
 String _$tripActionControllerHash() =>
-    r'cac085ffaabc02f1b78e424dc8111f8f5143448a';
+    r'cdc84a00646477198f171987af2dde6d201f0183';
 
 abstract class _$TripActionController extends $Notifier<AsyncValue<String?>> {
   AsyncValue<String?> build();

@@ -41,6 +41,61 @@ class OnboardingPhoto extends StatelessWidget {
   }
 }
 
+/// One onboarding page: the photo fills the space above [card] and runs a
+/// little way *under* the card's top edge, so the rounded corners sit on the
+/// photo instead of on the page background. The photo is not full screen;
+/// it is sized to the visible area, so it is framed on what you can see.
+/// [overlay] (e.g. the logo) is drawn on top of the photo.
+class OnboardingScene extends StatelessWidget {
+  const OnboardingScene({
+    required this.url,
+    required this.tint,
+    required this.card,
+    this.overlay,
+    super.key,
+  });
+
+  final String url;
+  final Color tint;
+  final Widget card;
+  final Widget? overlay;
+
+  /// How far the photo continues below the top of the card.
+  static double get photoOverlap => 40.r;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  // Negative bottom: extends under the card, which is
+                  // painted after it and covers the extra part.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    bottom: -photoOverlap,
+                    child: OnboardingPhoto(url: url, tint: tint),
+                  ),
+                ],
+              ),
+            ),
+            card,
+          ],
+        ),
+        ?overlay,
+      ],
+    );
+  }
+}
+
 /// Navy bottom card with rounded top corners and a faint ring. At least
 /// [minHeightFactor] of the screen tall, taller if its content needs it;
 /// [child] may use a [Spacer] to push items to the bottom.

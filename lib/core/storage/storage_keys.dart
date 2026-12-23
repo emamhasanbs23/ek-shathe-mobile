@@ -1,4 +1,4 @@
-/// Secure-storage keys for Cholo-Mile session and preferences.
+/// Secure-storage keys for SafarNama session and preferences.
 abstract final class StorageKeys {
   static const authToken = 'auth_token';
   static const refreshToken = 'refresh_token';

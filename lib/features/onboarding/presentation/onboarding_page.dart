@@ -145,43 +145,34 @@ class _SlidePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        OnboardingPhoto(url: slide.imageUrl, tint: slide.tint),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: OnboardingCard(
-            // Shorter than the welcome card: just a headline, text and the
-            // next button, so more of the photo shows.
-            minHeightFactor: 0.34,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OnboardingHeadline(
-                  lead: slide.title,
-                  accent: slide.titleAccent,
+    return OnboardingScene(
+      url: slide.imageUrl,
+      tint: slide.tint,
+      card: OnboardingCard(
+        // Shorter than the welcome card: just a headline, text and the
+        // next button, so more of the photo shows.
+        minHeightFactor: 0.34,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            OnboardingHeadline(lead: slide.title, accent: slide.titleAccent),
+            SizedBox(height: 10.r),
+            OnboardingBody(slide.body),
+            SizedBox(height: AppSize.space2xl),
+            Center(
+              child: OnboardingNextButton(
+                fromProgress: step / total,
+                progress: (step + 1) / total,
+                semanticLabel: context.language.onboardingNextStep(
+                  step + 1,
+                  total,
                 ),
-                SizedBox(height: 10.r),
-                OnboardingBody(slide.body),
-                SizedBox(height: AppSize.space2xl),
-                SizedBox(height: 30.r),
-                Center(
-                  child: OnboardingNextButton(
-                    fromProgress: step / total,
-                    progress: (step + 1) / total,
-                    semanticLabel: context.language.onboardingNextStep(
-                      step + 1,
-                      total,
-                    ),
-                    onPressed: onNext,
-                  ),
-                ),
-              ],
+                onPressed: onNext,
+              ),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -204,84 +195,70 @@ class _WelcomePage extends StatelessWidget {
     );
     final buttonSize = Size.fromHeight(56.r);
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        OnboardingPhoto(
-          url: OnboardingImages.welcome,
-          tint: OnboardingColors.welcomeTint,
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(
-              top: MediaQuery.paddingOf(context).top + AppSize.spaceMd,
+    return OnboardingScene(
+      url: OnboardingImages.welcome,
+      tint: OnboardingColors.welcomeTint,
+      overlay: Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: MediaQuery.paddingOf(context).top + AppSize.spaceMd,
+          ),
+          child: SizedBox(
+            width: 240.r,
+            child: Image.asset(
+              AppAssets.appLogo,
+              fit: BoxFit.contain,
+              semanticLabel: language.appTitle,
             ),
-            child: SizedBox(
-              width: 200.r,
-              child: Image.asset(
-                AppAssets.appLogo,
-                fit: BoxFit.contain,
-                semanticLabel: language.appTitle,
+          ),
+        ),
+      ),
+      card: OnboardingCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnboardingHeadline(
+              lead: language.onboardingWelcomeTitle,
+              accent: language.onboardingWelcomeTitleAccent,
+              accentOnNewLine: true,
+            ),
+            SizedBox(height: 10.r),
+            OnboardingBody(language.onboardingWelcomeBody),
+            SizedBox(height: AppSize.space2xl),
+            const Spacer(),
+            FilledButton(
+              onPressed: onCreateAccount,
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: navy,
+                minimumSize: buttonSize,
+                shape: buttonShape,
+                textStyle: buttonText,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [Flexible(child: Text(language.registerSubmit))],
               ),
             ),
-          ),
-        ),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: OnboardingCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                OnboardingHeadline(
-                  lead: language.onboardingWelcomeTitle,
-                  accent: language.onboardingWelcomeTitleAccent,
-                  accentOnNewLine: true,
+            SizedBox(height: AppSize.spaceMd),
+            OutlinedButton(
+              onPressed: onSignIn,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                minimumSize: buttonSize,
+                shape: buttonShape,
+                side: BorderSide(
+                  color: Colors.white.withValues(alpha: 0.4),
+                  width: 1.5,
                 ),
-                SizedBox(height: 10.r),
-                OnboardingBody(language.onboardingWelcomeBody),
-                SizedBox(height: AppSize.space2xl),
-                const Spacer(),
-                FilledButton(
-                  onPressed: onCreateAccount,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: navy,
-                    minimumSize: buttonSize,
-                    shape: buttonShape,
-                    textStyle: buttonText,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Flexible(child: Text(language.onboardingCreateAccount)),
-                      SizedBox(width: 8.r),
-                      Icon(Icons.arrow_forward_rounded, size: 18.r),
-                    ],
-                  ),
-                ),
-                SizedBox(height: AppSize.spaceMd),
-                OutlinedButton(
-                  onPressed: onSignIn,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    minimumSize: buttonSize,
-                    shape: buttonShape,
-                    side: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      width: 1.5,
-                    ),
-                    textStyle: buttonText.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  child: Text(language.onboardingHaveAccount),
-                ),
-              ],
+                textStyle: buttonText.copyWith(fontWeight: FontWeight.w700),
+              ),
+              child: Text(language.registerHaveAccount),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

@@ -3,13 +3,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'api_envelope.freezed.dart';
 part 'api_envelope.g.dart';
 
-/// Implemented by feature DTOs that mirror the Cholo-Mile wire envelope.
+/// Implemented by feature DTOs that mirror the SafarNama wire envelope.
 abstract interface class ApiResponse {
   bool? get success;
   String? get message;
 }
 
-/// Cholo-Mile wire envelope shared by success and error responses.
+/// SafarNama wire envelope shared by success and error responses.
 ///
 /// Success: `{ success: true, data: { ... }, message? }`
 /// Error:   `{ success: false, message, code?, errors? }`

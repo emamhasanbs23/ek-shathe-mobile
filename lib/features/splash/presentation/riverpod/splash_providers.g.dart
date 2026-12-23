@@ -128,7 +128,7 @@ final class SplashControllerProvider
   }
 }
 
-String _$splashControllerHash() => r'0bec9f53f2ed0b6a3bdff6bb2b1d04e770fd38da';
+String _$splashControllerHash() => r'877c0c1015669d7ba17bb23d8c34a09c91fb9e56';
 
 abstract class _$SplashController extends $Notifier<SplashState> {
   SplashState build();

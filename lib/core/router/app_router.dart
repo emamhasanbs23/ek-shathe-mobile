@@ -13,6 +13,7 @@ import 'package:ek_shathe_mobile/features/auth/presentation/verify_email_page.da
 import 'package:ek_shathe_mobile/features/expenses/presentation/create_expense_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_detail_page.dart';
 import 'package:ek_shathe_mobile/features/expenses/presentation/expense_list_page.dart';
+import 'package:ek_shathe_mobile/features/home/presentation/home_tab_page.dart';
 import 'package:ek_shathe_mobile/features/notifications/presentation/notifications_page.dart';
 import 'package:ek_shathe_mobile/features/onboarding/presentation/onboarding_page.dart';
 import 'package:ek_shathe_mobile/features/profiles/presentation/profile_page.dart';
@@ -225,12 +226,12 @@ GoRouter appRouter(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutePaths.discover,
-                name: TripRoutes.discover,
+                path: AppRoutePaths.home,
+                name: HomeRoutes.home,
                 pageBuilder: (context, state) => buildFadePageTransition(
                   context: context,
                   state: state,
-                  child: const DiscoverPage(),
+                  child: const HomeTabPage(),
                 ),
               ),
             ],
@@ -238,12 +239,12 @@ GoRouter appRouter(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutePaths.myTrips,
-                name: TripRoutes.myTrips,
+                path: AppRoutePaths.discover,
+                name: TripRoutes.discover,
                 pageBuilder: (context, state) => buildFadePageTransition(
                   context: context,
                   state: state,
-                  child: const MyTripsPage(),
+                  child: const DiscoverPage(),
                 ),
               ),
             ],
@@ -285,6 +286,15 @@ GoRouter appRouter(Ref ref) {
           context: context,
           state: state,
           child: const CreateTripPage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.myTrips,
+        name: TripRoutes.myTrips,
+        pageBuilder: (context, state) => buildPageWithTransition(
+          context: context,
+          state: state,
+          child: const MyTripsPage(),
         ),
       ),
       GoRoute(
@@ -406,11 +416,6 @@ GoRouter appRouter(Ref ref) {
           );
         },
       ),
-      // Keep legacy `/` pointing at discover for old links.
-      GoRoute(
-        path: AppRoutePaths.home,
-        redirect: (_, _) => AppRoutePaths.discover,
-      ),
     ],
     errorBuilder: (context, state) => UnknownRoutePage(error: state.error),
   );
@@ -427,14 +432,18 @@ String? authRedirect(
         : AppRoutePaths.splash;
   }
 
-  final isLoggedIn = authAsync.isLoading
-      ? splashState.isLoggedIn
-      : (authAsync.value ?? splashState.isLoggedIn);
-  final goingToPublic = AppRoutePaths.publicPaths.contains(matchedLocation);
   final onSplash = matchedLocation == AppRoutePaths.splash;
 
+  // While the auth check is re-running (logout, login, session expiry) hold
+  // the current screen. Guessing from the stale splash value would bounce a
+  // signed-out user back to the shell for a frame and rebuild it twice.
+  if (authAsync.isLoading && !onSplash) return null;
+
+  final isLoggedIn = authAsync.value ?? splashState.isLoggedIn;
+  final goingToPublic = AppRoutePaths.publicPaths.contains(matchedLocation);
+
   if (onSplash) {
-    if (isLoggedIn) return AppRoutePaths.discover;
+    if (isLoggedIn) return AppRoutePaths.home;
     return splashState.showOnboarding
         ? AppRoutePaths.onboarding
         : AppRoutePaths.login;
@@ -444,7 +453,7 @@ String? authRedirect(
     return AppRoutePaths.login;
   }
   if (isLoggedIn && goingToPublic) {
-    return AppRoutePaths.discover;
+    return AppRoutePaths.home;
   }
   return null;
 }
@@ -522,9 +531,9 @@ class UnknownRoutePage extends StatelessWidget {
               ),
               SizedBox(height: AppSize.space2xl),
               AppButton(
-                label: context.language.tripsDiscoverTab,
+                label: context.language.homeTab,
                 expand: false,
-                onPressed: () => context.go(AppRoutePaths.discover),
+                onPressed: () => context.go(AppRoutePaths.home),
               ),
             ],
           ),

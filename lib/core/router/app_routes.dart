@@ -2,8 +2,12 @@
 abstract final class AppRoutePaths {
   static const splash = '/splash';
   static const onboarding = '/onboarding';
+
+  /// Home tab: greeting, weather and open trips.
   static const home = '/';
   static const discover = '/discover';
+
+  /// Full-screen list of all the user's trips ("See all" on Home).
   static const myTrips = '/my-trips';
   static const notifications = '/notifications';
   static const myProfile = '/profile';
@@ -105,7 +109,7 @@ class TripRoutes {
   static const tripBalances = 'tripBalances';
 }
 
-/// GoRouter name constants for the home shell (legacy).
+/// GoRouter name constants for the Home tab.
 class HomeRoutes {
   HomeRoutes._();
 

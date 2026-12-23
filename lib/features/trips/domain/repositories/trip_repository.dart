@@ -1,6 +1,8 @@
 import 'package:ek_shathe_mobile/core/error/failures.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/invitation_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_dto.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/trip_invitation_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_member_dto.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/domain/entities/trip_filter.dart';
@@ -57,6 +59,40 @@ abstract class TripRepository {
   Future<Either<Failure, JoinRequestDto>> rejectJoinRequest({
     required int tripId,
     required int requestId,
+  });
+
+  /// Organizer-only: users matching [query] (name or email, min 2 chars).
+  Future<Either<Failure, List<InvitableUserDto>>> searchInvitableUsers({
+    required int tripId,
+    required String query,
+  });
+
+  Future<Either<Failure, TripInvitationDto>> createInvitation({
+    required int tripId,
+    required int userId,
+  });
+
+  Future<Either<Failure, List<TripInvitationDto>>> listInvitations({
+    required int tripId,
+    String? status,
+  });
+
+  /// The current user's pending invitation to [tripId], or null if none.
+  Future<Either<Failure, TripInvitationDto?>> getMyInvitation(int tripId);
+
+  Future<Either<Failure, TripInvitationDto>> cancelInvitation({
+    required int tripId,
+    required int invitationId,
+  });
+
+  Future<Either<Failure, AcceptInvitationData>> acceptInvitation({
+    required int tripId,
+    required int invitationId,
+  });
+
+  Future<Either<Failure, TripInvitationDto>> declineInvitation({
+    required int tripId,
+    required int invitationId,
   });
 
   Future<Either<Failure, List<TripMemberDto>>> listMembers(int tripId);

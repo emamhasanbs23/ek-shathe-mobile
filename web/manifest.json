@@ -1,11 +1,11 @@
 {
-    "name": "Cholo-Mile",
-    "short_name": "Cholo-Mile",
+    "name": "SafarNama",
+    "short_name": "SafarNama",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Cholo-Mile — trip discovery and shared expenses.",
+    "description": "SafarNama — trip discovery and shared expenses.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

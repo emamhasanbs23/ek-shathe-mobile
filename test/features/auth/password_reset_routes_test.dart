@@ -25,7 +25,7 @@ void main() {
         signedIn,
         const AsyncData(true),
       ),
-      AppRoutePaths.discover,
+      AppRoutePaths.home,
     );
   });
 

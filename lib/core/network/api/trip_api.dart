@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:ek_shathe_mobile/core/network/api/api_endpoints.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/bookmark_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/create_trip_request.dart';
+import 'package:ek_shathe_mobile/features/trips/data/models/invitation_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/join_request_body.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/trip_responses.dart';
 import 'package:ek_shathe_mobile/features/trips/data/models/update_trip_status_request.dart';
@@ -88,6 +89,56 @@ abstract class TripApi {
   Future<JoinRequestResponse> rejectJoinRequest(
     @Path('tripId') int tripId,
     @Path('requestId') int requestId, {
+    CancelToken? cancelToken,
+  });
+
+  /// Organizer-only user search for the invite picker.
+  @GET('/api/v1/trips/{tripId}/invitable-users')
+  Future<InvitableUserListResponse> searchInvitableUsers(
+    @Path('tripId') int tripId, {
+    @Query('q') required String q,
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/invitations')
+  Future<InvitationResponse> createInvitation(
+    @Path('tripId') int tripId,
+    @Body() CreateInvitationRequest request, {
+    CancelToken? cancelToken,
+  });
+
+  @GET('/api/v1/trips/{tripId}/invitations')
+  Future<InvitationListResponse> listInvitations(
+    @Path('tripId') int tripId, {
+    @Query('status') String? status,
+    CancelToken? cancelToken,
+  });
+
+  /// The caller's pending invitation to this trip (`data` null when none).
+  @GET('/api/v1/trips/{tripId}/invitations/me')
+  Future<InvitationResponse> getMyInvitation(
+    @Path('tripId') int tripId, {
+    CancelToken? cancelToken,
+  });
+
+  @DELETE('/api/v1/trips/{tripId}/invitations/{invitationId}')
+  Future<InvitationResponse> cancelInvitation(
+    @Path('tripId') int tripId,
+    @Path('invitationId') int invitationId, {
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/invitations/{invitationId}/accept')
+  Future<AcceptInvitationResponse> acceptInvitation(
+    @Path('tripId') int tripId,
+    @Path('invitationId') int invitationId, {
+    CancelToken? cancelToken,
+  });
+
+  @POST('/api/v1/trips/{tripId}/invitations/{invitationId}/decline')
+  Future<InvitationResponse> declineInvitation(
+    @Path('tripId') int tripId,
+    @Path('invitationId') int invitationId, {
     CancelToken? cancelToken,
   });
 

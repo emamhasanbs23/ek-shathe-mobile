@@ -1,6 +1,6 @@
-# Cholo-Mile Mobile
+# SafarNama Mobile
 
-Flutter client for **Ek-Shathe** (Bengali: *doing something together*), a trip discovery and shared-expense platform, shipped to users as **Cholo-Mile**.
+Flutter client for **Ek-Shathe** (Bengali: *doing something together*), a trip discovery and shared-expense platform, shipped to users as **SafarNama**.
 
 Find a trip or start one, gather your group, log who paid for what during the trip, and settle up at the end with the fewest payments.
 
@@ -195,9 +195,9 @@ During local sign-up, verification codes appear in **Mailpit** at http://localho
 
 | Flavor | Entry point | App name | Base URL default | Dio logging |
 |---|---|---|---|---|
-| dev | `lib/main_dev.dart` | Cholo-Mile (Dev) | ngrok tunnel → local backend | on |
-| staging | `lib/main_staging.dart` | Cholo-Mile (Staging) | `https://api-staging.ek-shathe.com/` (placeholder) | on |
-| prod | `lib/main_prod.dart` | Cholo-Mile | `https://api.ek-shathe.com/` | off |
+| dev | `lib/main_dev.dart` | SafarNama (Dev) | ngrok tunnel → local backend | on |
+| staging | `lib/main_staging.dart` | SafarNama (Staging) | `https://api-staging.ek-shathe.com/` (placeholder) | on |
+| prod | `lib/main_prod.dart` | SafarNama | `https://api.ek-shathe.com/` | off |
 
 Build-time overrides (they win over the flavor defaults):
 
