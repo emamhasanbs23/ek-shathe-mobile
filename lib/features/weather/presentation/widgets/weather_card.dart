@@ -131,13 +131,13 @@ class _CardShell extends StatelessWidget {
         border: Border.all(
           color: context.color.outlineVariant.withValues(alpha: 0.4),
         ),
-        // boxShadow: [
-        //   BoxShadow(
-        //     color: const Color(0xFF1B2B5E).withValues(alpha: 0.08),
-        //     blurRadius: 24,
-        //     offset: const Offset(0, 10),
-        //   ),
-        // ],
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF1B2B5E).withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: child,
     );
@@ -213,13 +213,13 @@ class _WeatherContentState extends State<_WeatherContent>
           ),
           borderRadius: radius,
           border: Border.all(color: mood.cardBorder),
-          boxShadow: [
-            BoxShadow(
-              color: mood.shadow,
-              blurRadius: 24,
-              offset: const Offset(0, 10),
-            ),
-          ],
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: mood.shadow,
+          //     blurRadius: 24,
+          //     offset: const Offset(0, 10),
+          //   ),
+          // ],
         ),
         child: ClipRRect(
           borderRadius: radius,

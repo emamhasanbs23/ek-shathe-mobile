@@ -1,6 +1,6 @@
 # SafarNama Mobile
 
-Flutter client for **Ek-Shathe** (Bengali: *doing something together*), a trip discovery and shared-expense platform, shipped to users as **SafarNama**.
+Flutter client for **Ek-Shathe** (Bengali: *doing something together*), a trip discovery and shared-expense platform, shipped to users as **SafarNama** (renamed from Cholo-Mile).
 
 Find a trip or start one, gather your group, log who paid for what during the trip, and settle up at the end with the fewest payments.
 
@@ -16,6 +16,7 @@ The REST API lives in the sibling repo `ek-shathe-backend` (Node.js, Express, Po
 | Models | Freezed + json_serializable, dart_mappable |
 | Errors | fpdart `Either<Failure, T>` + a sealed `Failure` hierarchy |
 | Storage | `flutter_secure_storage` (Keychain / Keystore) |
+| Location / weather | `geolocator` (coarse location) + Open-Meteo and BigDataCloud (keyless public APIs) |
 | i18n | `flutter gen-l10n`: English + Spanish |
 | Quality | `very_good_analysis`, `flutter_test`, `mocktail` |
 
@@ -46,14 +47,18 @@ The REST API lives in the sibling repo `ek-shathe-backend` (Node.js, Express, Po
 
 ## Features
 
+- **Onboarding**: three photo slides (discover, plan, split) and a welcome screen with Sign up / Log in, shown once to signed-out users; Skip jumps to the welcome screen.
 - **Auth**: sign up, 6-digit email verification (OTP boxes, 60 s resend cooldown), login with **Remember me**, forgot password → code → new password, logout.
+- **Home**: time-of-day greeting with your first name, a live **weather card** for your current location, and up to two **open trips you organize** (soonest first) with *See all* → My trips.
+- **Weather card**: temperature, condition, today's high/low, feels like, humidity, wind and a tip for the day. Its colors and animated background follow the sky: warm glow (sunny), twinkling stars (clear night), drifting clouds, falling rain, storm flashes, snow, mist. Holds still with Reduce Motion.
 - **Discover**: open trips you can still join, with debounced keyword search and a date-range filter; "request sent" badge on pending requests.
-- **My Trips**: trips you organize or belong to, with keyword search.
+- **My trips** (full screen from Home → *See all*): every trip you created or joined, in any status (open, started, settling, completed, cancelled), with keyword search and a count.
 - **Create trip**: origin, destination, dates, capacity, title, description.
 - **Trip detail (role-aware)**: request to join; organizer accepts/rejects requests, starts or cancels the trip; member list with avatars.
+- **Invitations**: the organizer searches people by name or email and invites them from a bottom sheet (seats left, instant "Invited" state, sent banner), sees who is still waiting with "Invited 2h ago", and can withdraw (with confirmation). The invitee sees "*Name* invited you" with Accept / Decline on the trip; if the trip is full or closed, Accept is replaced by a note and Decline still works. Each step shows its own toast and notifies the other side.
 - **Expenses**: add shared (equal split among selected members) or personal expenses, view the list and details, delete when allowed (creator or organizer).
 - **Balances and settlement**: live paid / owed / net per member; organizer runs *End trip & settle*; payers mark transfers paid, receivers confirm; organizer completes the trip when everything is confirmed.
-- **Alerts**: in-app notification feed with All / Unread, unread badge on the tab, mark one or all as read, tap to open the trip.
+- **Alerts**: in-app notification feed with All / Unread, unread badge on the tab, mark one or all as read, tap to open the trip. Each type has its own icon and tint, including invitation received / accepted / declined / withdrawn. The feed is tied to the signed-in user, so switching accounts never shows the previous user's alerts.
 - **Profile**: view/edit name, upload an avatar (picked from the gallery, resized and uploaded to S3), view other members' profiles.
 - **Bookmarks**: save trips (synced with the backend; old device-only bookmarks are migrated once).
 - **Connectivity banner**, shimmer loading, empty and error states, pull-to-refresh.
@@ -65,11 +70,13 @@ The REST API lives in the sibling repo `ek-shathe-backend` (Node.js, Express, Po
 | Path | Screen | Access |
 |---|---|---|
 | `/splash` | Branded splash + session restore | public |
+| `/onboarding` | First-run slides + welcome (once, signed out) | public |
 | `/login`, `/register` | Auth | public |
 | `/verify-email?email=&resend=1` | Email OTP | public |
 | `/forgot-password`, `/forgot-password/verify`, `/reset-password` | Password reset (token passed in `extra`, never the URL) | public |
+| `/` | Home tab (greeting, weather, my open trips) | signed in |
 | `/discover` | Discover tab | signed in |
-| `/my-trips` | My Trips tab | signed in |
+| `/my-trips` | My trips (full screen, pushed from Home) | signed in |
 | `/notifications` | Alerts tab | signed in |
 | `/profile`, `/profiles/:userId` | Profiles | signed in |
 | `/bookmarks` | Saved trips | signed in |
@@ -78,7 +85,9 @@ The REST API lives in the sibling repo `ek-shathe-backend` (Node.js, Express, Po
 | `/trips/:tripId/expenses`, `/expenses/create`, `/expenses/:expenseId` | Expenses | members |
 | `/trips/:tripId/balances` | Balances and settlement | members |
 
-The router (`lib/core/router/app_router.dart`) redirects with a single `authRedirect(location, splashState, isAuthenticated)` and re-evaluates when the session changes, including when a refresh fails and the session expires.
+Bottom navigation: **Home · Discover · Alerts · Profile**.
+
+The router (`lib/core/router/app_router.dart`) redirects with a single `authRedirect(location, splashState, isAuthenticated)` and re-evaluates when the session changes, including when a refresh fails and the session expires. From the splash: signed in → Home; signed out → Onboarding the first time (flag `onboarding_seen` in secure storage), otherwise Login.
 
 ---
 
@@ -141,9 +150,11 @@ lib/
 │   ├── expenses/
 │   ├── settlements/
 │   ├── notifications/
+│   ├── onboarding/           # slides + welcome, Pexels photos, seen flag
 │   ├── profiles/
 │   ├── splash/               # see features/splash/splash.md
-│   └── home/
+│   ├── weather/              # location → Open-Meteo, weather card + sky moods
+│   └── home/                 # Home tab: greeting, weather, my open trips
 └── l10n/                     # app_en.arb, app_es.arb, generated/
 assets/branding/              # logos + splash symbol
 test/                         # widget and provider tests
@@ -247,6 +258,11 @@ dart run flutter_launcher_icons
 
 - `guardApi(tag, call)` wraps every call. A `DioException` becomes a `Failure` through `mapDioExceptionToFailure`, and a `success: false` body becomes an `ApiFailure` (or `EmailNotVerifiedFailure` for `code: EMAIL_NOT_VERIFIED`).
 - Backend codes the app reacts to: `EMAIL_NOT_VERIFIED`, `OTP_COOLDOWN`, `INVALID_RESET_TOKEN` (see `ApiErrorCodes`).
+- **Third-party APIs** (weather only) use a separate plain `weatherDioProvider` with no auth interceptor, so the user's JWT is never sent outside our backend:
+  - `geolocator`: last known position, else a low-accuracy fix with an 8 s limit (permission asked once).
+  - BigDataCloud reverse geocoding (keyless) for the place name.
+  - Open-Meteo forecast (keyless): current temperature, feels like, humidity, wind, WMO weather code, day/night, today's high/low.
+  - Any failure becomes `WeatherUnavailable` and the card shows a retry state.
 
 ---
 
@@ -308,7 +324,9 @@ Never convert amounts to `double`.
 - Long-lived services (Dio, APIs, repositories, router, secure storage) use `@Riverpod(keepAlive: true)`.
 - Screen data uses family providers (e.g. `tripSettlementProvider(tripId)`, `tripBalancesProvider(tripId)`) that throw the `Failure` so `AsyncValue.error` carries it.
 - Mutations live in controller notifiers (`AsyncValue<…>`). After a successful call they `ref.invalidate(...)` every provider the change affects. For example, confirming a payment refreshes both settlement and balances.
-- Notification providers are `keepAlive` so *mark all read* finishes its request before the Unread tab clears.
+- Notification providers are `keepAlive` so *mark all read* finishes its request before the Unread tab clears. They also `watch` the current user id and return empty while signed out, so a new login rebuilds them instead of showing cached data from the previous account.
+- `homeTripsProvider` (unfiltered `/trips/mine`) feeds Home; `myTripsProvider` (with the search query) feeds the My trips screen. Trip mutations invalidate both.
+- `currentWeatherProvider(languageCode)` is `keepAlive`, so switching tabs does not re-fetch the weather.
 - `bootstrap()` overrides the flavor config, the auth repository builder used by the interceptor, the session-expired signal, the crash reporter and analytics.
 
 ---
@@ -326,7 +344,11 @@ Never convert amounts to `double`.
 
 - Material 3 light/dark themes in `core/theme/app_theme.dart`; tokens in `app_colors.dart`, `app_palette.dart`, `app_text_styles.dart`, `app_size.dart`, `surface_roles.dart`. The app currently forces light mode.
 - Responsive sizing via `flutter_screenutil`.
-- Native splash and launcher icons are generated from `assets/branding/ek_shathe_symbol_transparent_1024.png` (configured in `pubspec.yaml`).
+- **Name**: SafarNama (Android label, iOS display name and permission texts, macOS, web manifest, flavor names, `appTitle` in both ARB files).
+- **Logo**: `assets/branding/safarnama_full_logo_transparent.png` (`AppAssets.appLogo`): the people symbol, a "Safar" (navy) + "Nama" (orange) wordmark and the *Plan • Travel • Share • Together* tagline.
+- Native splash and launcher icons are generated from `assets/branding/ek_shathe_symbol_transparent_1024.png` (symbol only, no name; configured in `pubspec.yaml`).
+- **Buttons**: `AppButton` is the one text button (48 px). `compact: true` gives a 40 px version with a smaller label for in-card actions (invitation Accept / Decline, Mark as paid, Confirm received).
+- **Confirm dialogs** (cancel trip, decline / withdraw invitation): icon in a tinted circle, title, body, a filled confirm button and an outlined Cancel button.
 
 ---
 
@@ -344,7 +366,19 @@ flutter analyze
 | `test/features/auth/password_reset_routes_test.dart` | Reset routes and token-in-`extra` redirect |
 | `test/features/trips/bookmark_providers_test.dart` | Bookmark sync / migration |
 | `test/features/trips/trip_search_test.dart` | Search and filters |
+| `test/features/trips/date_preset_test.dart` | Discover date presets |
+| `test/features/trips/invitation_providers_test.dart` | Invitation data in the trip detail provider |
+| `test/features/trips/invite_users_sheet_test.dart` | Invite sheet search results, seats left |
+| `test/features/trips/trip_detail_invite_test.dart` | Organizer / member / invitee views, full-trip state, decline and withdraw confirmations |
+| `test/features/onboarding/onboarding_redirect_test.dart` | First-run redirect to onboarding vs login vs home |
+| `test/features/onboarding/onboarding_scene_test.dart` | Onboarding slide layout |
+| `test/features/home/home_greeting_test.dart` | Time-of-day greeting, first name, WMO code mapping |
+| `test/features/home/home_open_trips_test.dart` | Home shows at most two open trips you organize |
+| `test/features/weather/weather_card_test.dart` | Weather moods, and the card rendering for every condition, day/night, light/dark |
+| `test/app/logout_navigation_test.dart` | Logout returns to login |
+| `test/core/email_validator_test.dart` | Email validation |
 | `test/core/sliver_fill_center_test.dart` | Shared empty-state layout |
+| `test/widget_test.dart` | Flavor display names |
 
 Repositories are mocked with `mocktail` through provider overrides.
 
@@ -373,6 +407,8 @@ Repositories are mocked with `mocktail` through provider overrides.
 | Never receive the sign-up code | Backend worker not running; check Mailpit at http://localhost:8025 |
 | Kicked back to login unexpectedly | The refresh token expired or was reused (the server revokes all sessions on reuse) |
 | Avatar upload fails on a device | The backend needs `PUBLIC_API_BASE_URL` / `CDN_BASE_URL` set to the ngrok host |
+| Weather card shows "unavailable" | Location permission denied or location off, or no internet; tap Retry. On an emulator, set a location in the emulator settings |
+| A backend change (e.g. a new notification type) doesn't show up | Rebuild the backend images: `docker compose up -d --build api worker` |
 
 ---
 
@@ -384,6 +420,8 @@ Repositories are mocked with `mocktail` through provider overrides.
 - Staging and production base URLs are placeholders until those environments exist.
 - Expense editing is wired in the data layer (`updateExpense`) but has no edit screen yet.
 - The splash app-update check (`ConfigApi`) is implemented but not called.
+- Invitations can only be found from the notification or by opening the trip; there is no "my invitations" list yet (needs a backend endpoint).
+- The design canvas still shows the old Cholo-Mile branding and the original onboarding photos.
 
 ---
 

@@ -12,7 +12,7 @@ abstract final class OnboardingImages {
       '?auto=compress&cs=tinysrgb&w=1200';
 
   /// Blue sky over a calm sea and a gentle wave on the beach. First page.
-  static final String discover = _pexels(24304353);
+  static final String discover = _pexels(39067840);
 
   /// Friends reading a map together.
   static final String plan = _pexels(9943044);

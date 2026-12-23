@@ -24,17 +24,20 @@ Discover open trips, manage my trips, create trips, and handle join requests on 
 
 ## Invitations
 
-- Organizer (open trip, free seat): the detail screen shows an **Invited** card with pending invitations (cancel with ×) and an **Invite people** button that opens `InviteUsersSheet` (debounced search by name or email, min 2 chars; emails are masked by the API).
-- Invitee gets an `INVITATION_RECEIVED` notification; tapping it opens the trip detail, which shows **You're invited** with *Accept and join* / *Decline*. Accepting makes them an active member.
-- The organizer is notified when an invitation is accepted or declined (`INVITATION_ACCEPTED` / `INVITATION_DECLINED`).
+- **Organizer** (open trip): the detail screen shows an **Invited** card (`InvitedPeopleSection` in `widgets/invitation_widgets.dart`) listing pending invitations with avatar, waiting badge and "Invited 2h ago"; tapping a row opens the profile, **Withdraw** asks for confirmation then cancels it. Below it, **Invite people** (disabled when the trip is full) opens `InviteUsersSheet`.
+- **Invite sheet**: title + seats left + close; debounced search by name or email (min 2 chars; emails are masked by the API). People already on the trip or with a pending join request are not returned. Rows flip to a green **Invited** pill immediately after a successful invite, and a banner says "Invitation sent to *Name*". Prompt / no results / error states have their own icon and text; loading shows skeleton rows.
+- **Invitee**: gets `INVITATION_RECEIVED`; tapping it opens the trip, which shows `InvitationCard`: "*Organizer* invited you", "Invited …", **Accept** (green) and **Decline** (outlined), both `AppButton(compact: true)`. The trip details are already shown above it. If the trip is full or no longer open, Accept is hidden and a note explains why; Decline still works. Decline asks for confirmation. The join-request form is hidden while an invitation is pending.
+- Toasts per action: "You're in! Welcome to the trip.", "Invitation declined", "Invitation withdrawn" (`_runAction` reads the controller's marker, only if this action set it).
+- Notifications: the organizer gets `INVITATION_ACCEPTED` / `INVITATION_DECLINED`; the invitee gets `INVITATION_CANCELLED` when the organizer withdraws.
+- `tripDetailProvider` filters out invitations for people who are already active members.
 
 ## Search & filters
 
 - Discover: keyword (`q`) + date range (`from`/`to`, `YYYY-MM-DD`; trips whose dates overlap the range). State lives in `discoverFilterProvider` (`TripFilter`); `discoverTripsProvider` re-queries when it changes.
-- My Trips: keyword only, via `myTripsQueryProvider`.
+- My trips: keyword only, via `myTripsQueryProvider`. Home uses `homeTripsProvider` (no query) and shows only open trips the user organizes.
 - `TripSearchField` debounces input (400 ms); both lists keep showing previous results with a thin progress bar while re-querying.
 
 ## Routes
 
-Shell: `/discover`, `/my-trips`  
-Stack: `/trips/create`, `/trips/:tripId`
+Shell: `/` (Home), `/discover`  
+Stack: `/my-trips` (pushed from Home → See all), `/trips/create`, `/trips/:tripId`

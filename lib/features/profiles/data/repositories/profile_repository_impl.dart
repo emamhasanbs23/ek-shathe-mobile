@@ -68,6 +68,42 @@ class ProfileRepositoryImpl implements ProfileRepository {
     });
   }
 
+  /// PUTs the image bytes to the signed [url] (S3, or the API behind ngrok).
+  ///
+  /// Uses a fresh connection: a pooled one can already have been closed by
+  /// the tunnel or proxy, which fails with "Connection closed before full
+  /// header was received" before the server ever sees the request. If the
+  /// connection still drops, it tries once more: the signed URL is valid for
+  /// a few minutes and PUT to the same object key is idempotent.
+  Future<void> _putAvatar(
+    String url,
+    Uint8List bytes,
+    String contentType,
+  ) async {
+    Future<void> attempt() => _uploadDio.put<void>(
+      url,
+      data: bytes,
+      options: Options(
+        headers: {
+          Headers.contentTypeHeader: contentType,
+          Headers.contentLengthHeader: bytes.length,
+        },
+        persistentConnection: false,
+        // No auth interceptor — this hits S3/MinIO/s3rver directly.
+        receiveTimeout: const Duration(seconds: 60),
+        sendTimeout: const Duration(seconds: 60),
+      ),
+    );
+
+    try {
+      await attempt();
+    } on DioException catch (error) {
+      if (error.type != DioExceptionType.connectionError) rethrow;
+      AppLogger.w('Avatar upload connection dropped, retrying once');
+      await attempt();
+    }
+  }
+
   @override
   Future<Either<Failure, ProfileDto>> uploadAvatar({
     required Uint8List bytes,
@@ -83,18 +119,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final meta = uploadMeta.data;
       if (meta == null) throw const UnexpectedFailure();
 
-      await _uploadDio.put<void>(
-        meta.uploadUrl,
-        data: bytes,
-        options: Options(
-          headers: {
-            Headers.contentTypeHeader: contentType,
-            Headers.contentLengthHeader: bytes.length,
-          },
-          // No auth interceptor — this hits S3/MinIO/s3rver directly.
-          receiveTimeout: const Duration(seconds: 60),
-          sendTimeout: const Duration(seconds: 60),
-        ),
+      await guard(
+        'ProfileRepository.putAvatar',
+        () => _putAvatar(meta.uploadUrl, bytes, contentType),
       );
 
       final confirmed = await guardApi(

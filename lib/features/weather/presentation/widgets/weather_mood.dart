@@ -83,8 +83,8 @@ class WeatherMood {
       : accent.withValues(alpha: 0.22);
 
   Color get cardBorder => isDark
-      ? Colors.white.withValues(alpha: 0.06)
-      : Colors.black.withValues(alpha: 0.04);
+      ? Colors.white.withValues(alpha: 0.08)
+      : Colors.black.withValues(alpha: 0.06);
 
   Color get shadow =>
       (isDark ? gradient.last : accent).withValues(alpha: isDark ? 0.30 : 0.14);
