@@ -32,3 +32,17 @@ abstract class SettlementResponse
   factory SettlementResponse.fromJson(Map<String, dynamic> json) =>
       _$SettlementResponseFromJson(json);
 }
+
+@freezed
+abstract class ProofUploadUrlResponse
+    with _$ProofUploadUrlResponse
+    implements ApiResponse {
+  const factory ProofUploadUrlResponse({
+    bool? success,
+    String? message,
+    ProofUploadUrlDto? data,
+  }) = _ProofUploadUrlResponse;
+
+  factory ProofUploadUrlResponse.fromJson(Map<String, dynamic> json) =>
+      _$ProofUploadUrlResponseFromJson(json);
+}

@@ -11,6 +11,7 @@ abstract class SettlementPaymentDto with _$SettlementPaymentDto {
     required int settlementId,
     required String amount,
     required String status,
+    String? proofUrl,
     DateTime? markedPaidAt,
     DateTime? confirmedAt,
     DateTime? createdAt,
@@ -55,4 +56,34 @@ abstract class SettlementSnapshotDto with _$SettlementSnapshotDto {
 
   factory SettlementSnapshotDto.fromJson(Map<String, dynamic> json) =>
       _$SettlementSnapshotDtoFromJson(json);
+}
+
+@freezed
+abstract class ProofUploadUrlRequest with _$ProofUploadUrlRequest {
+  const factory ProofUploadUrlRequest({required String contentType}) =
+      _ProofUploadUrlRequest;
+
+  factory ProofUploadUrlRequest.fromJson(Map<String, dynamic> json) =>
+      _$ProofUploadUrlRequestFromJson(json);
+}
+
+@freezed
+abstract class ProofUploadUrlDto with _$ProofUploadUrlDto {
+  const factory ProofUploadUrlDto({
+    required String uploadUrl,
+    required String objectKey,
+    required String publicUrl,
+    required int expiresIn,
+  }) = _ProofUploadUrlDto;
+
+  factory ProofUploadUrlDto.fromJson(Map<String, dynamic> json) =>
+      _$ProofUploadUrlDtoFromJson(json);
+}
+
+@freezed
+abstract class MarkPaidRequest with _$MarkPaidRequest {
+  const factory MarkPaidRequest({String? proofObjectKey}) = _MarkPaidRequest;
+
+  factory MarkPaidRequest.fromJson(Map<String, dynamic> json) =>
+      _$MarkPaidRequestFromJson(json);
 }

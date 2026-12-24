@@ -1,5 +1,6 @@
 import 'package:ek_shathe_mobile/core/network/api/api_envelope.dart';
 import 'package:ek_shathe_mobile/features/expenses/data/models/expense_dto.dart';
+import 'package:ek_shathe_mobile/features/expenses/data/models/expense_requests.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'expense_responses.freezed.dart';
@@ -65,4 +66,18 @@ abstract class DeleteExpenseResponse
 
   factory DeleteExpenseResponse.fromJson(Map<String, dynamic> json) =>
       _$DeleteExpenseResponseFromJson(json);
+}
+
+@freezed
+abstract class ReceiptUploadUrlResponse
+    with _$ReceiptUploadUrlResponse
+    implements ApiResponse {
+  const factory ReceiptUploadUrlResponse({
+    bool? success,
+    String? message,
+    ReceiptUploadUrlDto? data,
+  }) = _ReceiptUploadUrlResponse;
+
+  factory ReceiptUploadUrlResponse.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptUploadUrlResponseFromJson(json);
 }

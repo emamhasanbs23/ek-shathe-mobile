@@ -40,8 +40,9 @@ _ExpenseDto _$ExpenseDtoFromJson(Map<String, dynamic> json) => _ExpenseDto(
   title: json['title'] as String,
   amount: json['amount'] as String,
   type: json['type'] as String,
-  category: json['category'] as String?,
   status: json['status'] as String,
+  category: json['category'] as String?,
+  receiptUrl: json['receiptUrl'] as String?,
   participants:
       (json['participants'] as List<dynamic>?)
           ?.map(
@@ -66,8 +67,9 @@ Map<String, dynamic> _$ExpenseDtoToJson(_ExpenseDto instance) =>
       'title': instance.title,
       'amount': instance.amount,
       'type': instance.type,
-      'category': instance.category,
       'status': instance.status,
+      'category': instance.category,
+      'receiptUrl': instance.receiptUrl,
       'participants': instance.participants,
       'createdAt': instance.createdAt?.toIso8601String(),
       'updatedAt': instance.updatedAt?.toIso8601String(),

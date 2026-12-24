@@ -485,6 +485,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expensesSharesTitle => 'Cuotas';
 
   @override
+  String get expensesReceiptLabel => 'Recibo (opcional)';
+
+  @override
+  String get expensesReceiptHint =>
+      'Adjunta una captura o foto de la factura para respaldar este gasto.';
+
+  @override
+  String get expensesReceiptAdd => 'Añadir foto';
+
+  @override
+  String get expensesReceiptChange => 'Cambiar foto';
+
+  @override
+  String get expensesReceiptRemove => 'Quitar';
+
+  @override
+  String get expensesReceiptCamera => 'Hacer foto';
+
+  @override
+  String get expensesReceiptGallery => 'Elegir de la galería';
+
+  @override
+  String get expensesReceiptSection => 'Recibo';
+
+  @override
+  String get expensesReceiptOpen => 'Ver recibo';
+
+  @override
   String get settlementsTitle => 'Liquidaciones';
 
   @override
@@ -512,6 +540,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settlementsConfirm => 'Confirmar recibido';
+
+  @override
+  String get settlementsProofLabel => 'Comprobante (opcional)';
+
+  @override
+  String get settlementsProofHint =>
+      'Adjunta una captura o foto de la transferencia.';
+
+  @override
+  String get settlementsProofAdd => 'Añadir comprobante';
+
+  @override
+  String get settlementsProofChange => 'Cambiar comprobante';
+
+  @override
+  String get settlementsProofRemove => 'Quitar';
+
+  @override
+  String get settlementsProofView => 'Ver comprobante';
+
+  @override
+  String get settlementsMarkPaidTitle =>
+      '¿Marcar esta transferencia como pagada?';
+
+  @override
+  String get settlementsMarkPaidConfirm => 'Marcar como pagado';
 
   @override
   String get tripsEndAndSettle => 'Terminar viaje y liquidar';
@@ -1232,7 +1286,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeTab => 'Inicio';
 
   @override
-  String get homeSeeAll => 'Ver todo';
+  String get homeSeeAll => 'Ver todos los viajes';
+
+  @override
+  String get homeUpcomingTripsTitle => 'Próximos viajes';
 
   @override
   String get homeSeeAllMyTrips => 'Ver todos mis viajes';

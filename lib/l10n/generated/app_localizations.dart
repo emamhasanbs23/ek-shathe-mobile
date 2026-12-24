@@ -998,6 +998,60 @@ abstract class AppLocalizations {
   /// **'Shares'**
   String get expensesSharesTitle;
 
+  /// No description provided for @expensesReceiptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt (optional)'**
+  String get expensesReceiptLabel;
+
+  /// No description provided for @expensesReceiptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a screenshot or invoice photo to support this expense.'**
+  String get expensesReceiptHint;
+
+  /// No description provided for @expensesReceiptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get expensesReceiptAdd;
+
+  /// No description provided for @expensesReceiptChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get expensesReceiptChange;
+
+  /// No description provided for @expensesReceiptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get expensesReceiptRemove;
+
+  /// No description provided for @expensesReceiptCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get expensesReceiptCamera;
+
+  /// No description provided for @expensesReceiptGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get expensesReceiptGallery;
+
+  /// No description provided for @expensesReceiptSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get expensesReceiptSection;
+
+  /// No description provided for @expensesReceiptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View receipt'**
+  String get expensesReceiptOpen;
+
   /// No description provided for @settlementsTitle.
   ///
   /// In en, this message translates to:
@@ -1051,6 +1105,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm received'**
   String get settlementsConfirm;
+
+  /// No description provided for @settlementsProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment proof (optional)'**
+  String get settlementsProofLabel;
+
+  /// No description provided for @settlementsProofHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a screenshot or photo of the transfer.'**
+  String get settlementsProofHint;
+
+  /// No description provided for @settlementsProofAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add proof'**
+  String get settlementsProofAdd;
+
+  /// No description provided for @settlementsProofChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change proof'**
+  String get settlementsProofChange;
+
+  /// No description provided for @settlementsProofRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get settlementsProofRemove;
+
+  /// No description provided for @settlementsProofView.
+  ///
+  /// In en, this message translates to:
+  /// **'View proof'**
+  String get settlementsProofView;
+
+  /// No description provided for @settlementsMarkPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this transfer as paid?'**
+  String get settlementsMarkPaidTitle;
+
+  /// No description provided for @settlementsMarkPaidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get settlementsMarkPaidConfirm;
 
   /// No description provided for @tripsEndAndSettle.
   ///
@@ -2285,25 +2387,31 @@ abstract class AppLocalizations {
   /// No description provided for @homeSeeAll.
   ///
   /// In en, this message translates to:
-  /// **'See all'**
+  /// **'See my trips'**
   String get homeSeeAll;
+
+  /// No description provided for @homeUpcomingTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Trips'**
+  String get homeUpcomingTripsTitle;
 
   /// No description provided for @homeSeeAllMyTrips.
   ///
   /// In en, this message translates to:
-  /// **'See all my trips'**
+  /// **'See my trips'**
   String get homeSeeAllMyTrips;
 
   /// No description provided for @homeNoOpenTripsTitle.
   ///
   /// In en, this message translates to:
-  /// **'No open trips'**
+  /// **'No upcoming trips'**
   String get homeNoOpenTripsTitle;
 
   /// No description provided for @homeNoOpenTripsBody.
   ///
   /// In en, this message translates to:
-  /// **'Open trips you organize show up here. Trips you\'ve joined, and past ones, are all in My trips.'**
+  /// **'Open trips you organize show up here.'**
   String get homeNoOpenTripsBody;
 
   /// No description provided for @myTripsAllCount.

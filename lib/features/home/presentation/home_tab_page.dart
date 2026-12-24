@@ -88,7 +88,7 @@ class HomeTabPage extends ConsumerWidget {
         SliverToBoxAdapter(child: SizedBox(height: AppSize.spaceMd)),
         SliverToBoxAdapter(
           child: TripSectionHeader(
-            title: language.tripsMyTripsTitle,
+            title: language.homeUpcomingTripsTitle,
             action: hasAnyTrips
                 ? TextButton(
                     onPressed: openMyTrips,

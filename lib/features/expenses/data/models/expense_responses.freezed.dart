@@ -1446,4 +1446,304 @@ $DeleteExpenseDataCopyWith<$Res>? get data {
 }
 }
 
+
+/// @nodoc
+mixin _$ReceiptUploadUrlResponse {
+
+ bool? get success; String? get message; ReceiptUploadUrlDto? get data;
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReceiptUploadUrlResponseCopyWith<ReceiptUploadUrlResponse> get copyWith => _$ReceiptUploadUrlResponseCopyWithImpl<ReceiptUploadUrlResponse>(this as ReceiptUploadUrlResponse, _$identity);
+
+  /// Serializes this ReceiptUploadUrlResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ReceiptUploadUrlResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReceiptUploadUrlResponse&&(identical(other.success, _this.success) || other.success == _this.success)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.data, _this.data) || other.data == _this.data));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ReceiptUploadUrlResponse;
+  return Object.hash(runtimeType,_this.success,_this.message,_this.data);
+}
+
+@override
+String toString() {
+  final _this = this as ReceiptUploadUrlResponse;
+  return 'ReceiptUploadUrlResponse(success: ${_this.success}, message: ${_this.message}, data: ${_this.data})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ReceiptUploadUrlResponseCopyWith<$Res>  {
+  factory $ReceiptUploadUrlResponseCopyWith(ReceiptUploadUrlResponse value, $Res Function(ReceiptUploadUrlResponse) _then) = _$ReceiptUploadUrlResponseCopyWithImpl;
+@useResult
+$Res call({
+ bool? success, String? message, ReceiptUploadUrlDto? data
+});
+
+
+$ReceiptUploadUrlDtoCopyWith<$Res>? get data;
+
+}
+/// @nodoc
+class _$ReceiptUploadUrlResponseCopyWithImpl<$Res>
+    implements $ReceiptUploadUrlResponseCopyWith<$Res> {
+  _$ReceiptUploadUrlResponseCopyWithImpl(this._self, this._then);
+
+  final ReceiptUploadUrlResponse _self;
+  final $Res Function(ReceiptUploadUrlResponse) _then;
+
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? success = freezed,Object? message = freezed,Object? data = freezed,}) {
+  return _then(ReceiptUploadUrlResponse(
+success: freezed == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
+as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as ReceiptUploadUrlDto?,
+  ));
+}
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReceiptUploadUrlDtoCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
+
+  return $ReceiptUploadUrlDtoCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [ReceiptUploadUrlResponse].
+extension ReceiptUploadUrlResponsePatterns on ReceiptUploadUrlResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ReceiptUploadUrlResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ReceiptUploadUrlResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ReceiptUploadUrlResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool? success,  String? message,  ReceiptUploadUrlDto? data)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse() when $default != null:
+return $default(_that.success,_that.message,_that.data);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool? success,  String? message,  ReceiptUploadUrlDto? data)  $default,) {final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse():
+return $default(_that.success,_that.message,_that.data);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool? success,  String? message,  ReceiptUploadUrlDto? data)?  $default,) {final _that = this;
+switch (_that) {
+case _ReceiptUploadUrlResponse() when $default != null:
+return $default(_that.success,_that.message,_that.data);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ReceiptUploadUrlResponse implements ReceiptUploadUrlResponse {
+  const _ReceiptUploadUrlResponse({this.success, this.message, this.data});
+  factory _ReceiptUploadUrlResponse.fromJson(Map<String, dynamic> json) => _$ReceiptUploadUrlResponseFromJson(json);
+
+@override final  bool? success;
+@override final  String? message;
+@override final  ReceiptUploadUrlDto? data;
+
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ReceiptUploadUrlResponseCopyWith<_ReceiptUploadUrlResponse> get copyWith => __$ReceiptUploadUrlResponseCopyWithImpl<_ReceiptUploadUrlResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ReceiptUploadUrlResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReceiptUploadUrlResponse&&(identical(other.success, success) || other.success == success)&&(identical(other.message, message) || other.message == message)&&(identical(other.data, data) || other.data == data));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,success,message,data);
+}
+
+@override
+String toString() {
+    return 'ReceiptUploadUrlResponse(success: $success, message: $message, data: $data)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ReceiptUploadUrlResponseCopyWith<$Res> implements $ReceiptUploadUrlResponseCopyWith<$Res> {
+  factory _$ReceiptUploadUrlResponseCopyWith(_ReceiptUploadUrlResponse value, $Res Function(_ReceiptUploadUrlResponse) _then) = __$ReceiptUploadUrlResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ bool? success, String? message, ReceiptUploadUrlDto? data
+});
+
+
+@override $ReceiptUploadUrlDtoCopyWith<$Res>? get data;
+
+}
+/// @nodoc
+class __$ReceiptUploadUrlResponseCopyWithImpl<$Res>
+    implements _$ReceiptUploadUrlResponseCopyWith<$Res> {
+  __$ReceiptUploadUrlResponseCopyWithImpl(this._self, this._then);
+
+  final _ReceiptUploadUrlResponse _self;
+  final $Res Function(_ReceiptUploadUrlResponse) _then;
+
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? success = freezed,Object? message = freezed,Object? data = freezed,}) {
+  return _then(_ReceiptUploadUrlResponse(
+success: freezed == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
+as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as ReceiptUploadUrlDto?,
+  ));
+}
+
+/// Create a copy of ReceiptUploadUrlResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReceiptUploadUrlDtoCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
+
+  return $ReceiptUploadUrlDtoCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
+}
+
 // dart format on

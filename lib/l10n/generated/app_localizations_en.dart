@@ -482,6 +482,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesSharesTitle => 'Shares';
 
   @override
+  String get expensesReceiptLabel => 'Receipt (optional)';
+
+  @override
+  String get expensesReceiptHint =>
+      'Attach a screenshot or invoice photo to support this expense.';
+
+  @override
+  String get expensesReceiptAdd => 'Add photo';
+
+  @override
+  String get expensesReceiptChange => 'Change photo';
+
+  @override
+  String get expensesReceiptRemove => 'Remove';
+
+  @override
+  String get expensesReceiptCamera => 'Take photo';
+
+  @override
+  String get expensesReceiptGallery => 'Choose from gallery';
+
+  @override
+  String get expensesReceiptSection => 'Receipt';
+
+  @override
+  String get expensesReceiptOpen => 'View receipt';
+
+  @override
   String get settlementsTitle => 'Settlements';
 
   @override
@@ -508,6 +536,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settlementsConfirm => 'Confirm received';
+
+  @override
+  String get settlementsProofLabel => 'Payment proof (optional)';
+
+  @override
+  String get settlementsProofHint =>
+      'Attach a screenshot or photo of the transfer.';
+
+  @override
+  String get settlementsProofAdd => 'Add proof';
+
+  @override
+  String get settlementsProofChange => 'Change proof';
+
+  @override
+  String get settlementsProofRemove => 'Remove';
+
+  @override
+  String get settlementsProofView => 'View proof';
+
+  @override
+  String get settlementsMarkPaidTitle => 'Mark this transfer as paid?';
+
+  @override
+  String get settlementsMarkPaidConfirm => 'Mark paid';
 
   @override
   String get tripsEndAndSettle => 'End trip & settle';
@@ -1222,17 +1275,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTab => 'Home';
 
   @override
-  String get homeSeeAll => 'See all';
+  String get homeSeeAll => 'See my trips';
 
   @override
-  String get homeSeeAllMyTrips => 'See all my trips';
+  String get homeUpcomingTripsTitle => 'Upcoming Trips';
 
   @override
-  String get homeNoOpenTripsTitle => 'No open trips';
+  String get homeSeeAllMyTrips => 'See my trips';
 
   @override
-  String get homeNoOpenTripsBody =>
-      'Open trips you organize show up here. Trips you\'ve joined, and past ones, are all in My trips.';
+  String get homeNoOpenTripsTitle => 'No upcoming trips';
+
+  @override
+  String get homeNoOpenTripsBody => 'Open trips you organize show up here.';
 
   @override
   String myTripsAllCount(int count) {

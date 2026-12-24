@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:ek_shathe_mobile/core/error/failures.dart';
 import 'package:ek_shathe_mobile/core/network/api/expense_api.dart';
 import 'package:ek_shathe_mobile/core/network/dio_client.dart';
@@ -13,8 +16,15 @@ part 'expense_providers.g.dart';
 ExpenseApi expenseApi(Ref ref) => ExpenseApi(ref.watch(dioProvider));
 
 @Riverpod(keepAlive: true)
+Dio receiptUploadDio(Ref ref) =>
+    Dio(BaseOptions(headers: const {'ngrok-skip-browser-warning': 'true'}));
+
+@Riverpod(keepAlive: true)
 ExpenseRepository expenseRepository(Ref ref) {
-  return ExpenseRepositoryImpl(api: ref.watch(expenseApiProvider));
+  return ExpenseRepositoryImpl(
+    api: ref.watch(expenseApiProvider),
+    uploadDio: ref.watch(receiptUploadDioProvider),
+  );
 }
 
 @riverpod
@@ -69,8 +79,27 @@ class ExpenseActionController extends _$ExpenseActionController {
     required String type,
     List<int>? participantUserIds,
     String? category,
+    Uint8List? receiptBytes,
+    String? receiptContentType,
   }) async {
     state = const AsyncLoading();
+    String? receiptObjectKey;
+    if (receiptBytes != null && receiptContentType != null) {
+      final uploaded = await ref
+          .read(expenseRepositoryProvider)
+          .uploadReceipt(
+            tripId: tripId,
+            bytes: receiptBytes,
+            contentType: receiptContentType,
+          );
+      switch (uploaded) {
+        case Left(:final value):
+          state = AsyncError(value, StackTrace.current);
+          return null;
+        case Right(:final value):
+          receiptObjectKey = value;
+      }
+    }
     final result = await ref
         .read(expenseRepositoryProvider)
         .createExpense(
@@ -81,6 +110,7 @@ class ExpenseActionController extends _$ExpenseActionController {
           type: type,
           participantUserIds: participantUserIds,
           category: category,
+          receiptObjectKey: receiptObjectKey,
         );
     switch (result) {
       case Left(:final value):

@@ -390,7 +390,7 @@ final class TripDetailProvider
   }
 }
 
-String _$tripDetailHash() => r'a21cc2ce86e1d26d55fbd1b8c74e5c2e0417cfa5';
+String _$tripDetailHash() => r'ae5fc995f7f04deb92411d6e0edf8d7c825c3ad9';
 
 final class TripDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<TripDetailView>, int> {

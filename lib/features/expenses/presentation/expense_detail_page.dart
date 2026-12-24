@@ -125,6 +125,11 @@ class _ExpenseDetailPageState extends ConsumerState<ExpenseDetailPage> {
             expense: expense,
             payer: infoForUser(expense.paidBy, memberInfo),
           ),
+          if (expense.receiptUrl != null &&
+              expense.receiptUrl!.trim().isNotEmpty) ...[
+            DetailSectionLabel(language.expensesReceiptSection),
+            _ReceiptCard(url: expense.receiptUrl!.trim()),
+          ],
           if (locked) ...[
             SizedBox(height: AppSize.spaceMd),
             DetailBanner(
@@ -231,6 +236,89 @@ class _AmountCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ReceiptCard extends StatelessWidget {
+  const _ReceiptCard({required this.url});
+
+  final String url;
+
+  void _open(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return Dialog(
+          insetPadding: EdgeInsets.all(AppSize.spaceLg),
+          backgroundColor: Colors.black,
+          child: Stack(
+            children: [
+              InteractiveViewer(
+                child: Image.network(
+                  url,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+              Positioned(
+                top: 4,
+                right: 4,
+                child: IconButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  icon: const Icon(Icons.close_rounded, color: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(AppSize.radius);
+    return Material(
+      color: context.raisedSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(
+          color: context.color.outlineVariant.withValues(alpha: 0.4),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _open(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Image.network(
+              url,
+              height: 180.h,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Padding(
+                padding: EdgeInsets.all(AppSize.spaceLg),
+                child: Text(
+                  context.language.errorUnexpected,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(AppSize.spaceMd),
+              child: Text(
+                context.language.expensesReceiptOpen,
+                textAlign: TextAlign.center,
+                style: context.textStyle.labelLarge.copyWith(
+                  color: context.brandAccent,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

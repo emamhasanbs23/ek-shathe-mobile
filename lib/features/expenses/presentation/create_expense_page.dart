@@ -19,6 +19,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A shared expense needs at least this many people to split between.
@@ -52,6 +53,10 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
 
   /// Server or unexpected error from the last save.
   String? _formError;
+
+  /// Optional receipt/screenshot kept locally until save.
+  Uint8List? _receiptBytes;
+  String? _receiptContentType;
 
   @override
   void initState() {
@@ -97,6 +102,8 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
           paidBy: paidBy,
           type: _type,
           participantUserIds: _participants.toList()..sort(),
+          receiptBytes: _receiptBytes,
+          receiptContentType: _receiptContentType,
         );
     if (!mounted) return;
     if (expense == null) {
@@ -114,6 +121,60 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
     context.pushReplacement(
       AppRoutePaths.tripExpenseDetailPath(widget.tripId, expense.id),
     );
+  }
+
+  String _contentTypeForPath(String path) {
+    final lower = path.toLowerCase();
+    if (lower.endsWith('.png')) return 'image/png';
+    if (lower.endsWith('.webp')) return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  Future<void> _pickReceipt(ImageSource source) async {
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 2048,
+      maxHeight: 2048,
+      imageQuality: 85,
+    );
+    if (file == null) return;
+    final bytes = await file.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _receiptBytes = bytes;
+      _receiptContentType = _contentTypeForPath(file.path);
+    });
+  }
+
+  Future<void> _chooseReceiptSource() async {
+    if (ref.read(expenseActionControllerProvider).isLoading) return;
+    final language = context.language;
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo_camera_outlined),
+                title: Text(language.expensesReceiptCamera),
+                onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: Text(language.expensesReceiptGallery),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(ImageSource.gallery),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (source == null || !mounted) return;
+    await _pickReceipt(source);
   }
 
   @override
@@ -173,6 +234,12 @@ class _CreateExpensePageState extends ConsumerState<CreateExpensePage> {
               _participants.addAll(memberIds);
             }
           }),
+          receiptBytes: _receiptBytes,
+          onAddReceipt: _chooseReceiptSource,
+          onRemoveReceipt: () => setState(() {
+            _receiptBytes = null;
+            _receiptContentType = null;
+          }),
         );
       },
     );
@@ -220,6 +287,9 @@ class _ExpenseForm extends StatelessWidget {
     required this.onPaidByChanged,
     required this.onToggle,
     required this.onToggleAll,
+    required this.receiptBytes,
+    required this.onAddReceipt,
+    required this.onRemoveReceipt,
   });
 
   final List<TripMemberDto> members;
@@ -233,6 +303,9 @@ class _ExpenseForm extends StatelessWidget {
   final ValueChanged<int> onPaidByChanged;
   final ValueChanged<int> onToggle;
   final VoidCallback onToggleAll;
+  final Uint8List? receiptBytes;
+  final VoidCallback onAddReceipt;
+  final VoidCallback onRemoveReceipt;
 
   /// Equal split exactly as the API does it: participants sorted by user id,
   /// leftover poisha go one each to the first ones.
@@ -372,6 +445,14 @@ class _ExpenseForm extends StatelessWidget {
           if (amountError != null) _FieldError(amountError),
         ],
 
+        DetailSectionLabel(language.expensesReceiptLabel),
+        _ReceiptPicker(
+          bytes: receiptBytes,
+          enabled: !busy,
+          onAdd: onAddReceipt,
+          onRemove: onRemoveReceipt,
+        ),
+
         // Paid by
         DetailSectionLabel(language.expensesPaidByLabel),
         _PayerSelector(
@@ -427,6 +508,102 @@ class _ExpenseForm extends StatelessWidget {
             color: colors.error,
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Optional receipt card: empty prompt, or a preview with change/remove.
+class _ReceiptPicker extends StatelessWidget {
+  const _ReceiptPicker({
+    required this.bytes,
+    required this.enabled,
+    required this.onAdd,
+    required this.onRemove,
+  });
+
+  final Uint8List? bytes;
+  final bool enabled;
+  final VoidCallback onAdd;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final language = context.language;
+    final colors = context.color;
+    final textStyles = context.textStyle;
+    final preview = bytes;
+
+    return GroupCard(
+      children: [
+        if (preview == null)
+          InkWell(
+            onTap: enabled ? onAdd : null,
+            child: Padding(
+              padding: EdgeInsets.all(AppSize.spaceMd),
+              child: Row(
+                children: [
+                  TintedIcon(
+                    icon: Icons.add_a_photo_outlined,
+                    color: context.brandAccent,
+                    size: 40.r,
+                  ),
+                  SizedBox(width: AppSize.spaceMd),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          language.expensesReceiptAdd,
+                          style: textStyles.bodyLarge.copyWith(
+                            color: colors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          language.expensesReceiptHint,
+                          style: textStyles.bodySmall.copyWith(
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          Padding(
+            padding: EdgeInsets.all(AppSize.spaceMd),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppSize.radius),
+                  child: Image.memory(
+                    preview,
+                    height: 160.h,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                SizedBox(height: AppSize.spaceSm),
+                Row(
+                  children: [
+                    TextButton(
+                      onPressed: enabled ? onAdd : null,
+                      child: Text(language.expensesReceiptChange),
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: enabled ? onRemove : null,
+                      child: Text(language.expensesReceiptRemove),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

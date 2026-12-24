@@ -13,6 +13,7 @@ import 'package:ek_shathe_mobile/features/expenses/presentation/riverpod/expense
 import 'package:ek_shathe_mobile/features/settlements/data/models/settlement_dto.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/riverpod/settlement_providers.dart';
 import 'package:ek_shathe_mobile/features/settlements/presentation/widgets/end_trip_confirm_dialog.dart';
+import 'package:ek_shathe_mobile/features/settlements/presentation/widgets/mark_paid_sheet.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/riverpod/trip_providers.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/user_display_name.dart';
 import 'package:ek_shathe_mobile/features/trips/presentation/widgets/detail_kit.dart';
@@ -56,6 +57,33 @@ class BalancesSettlementPage extends ConsumerWidget {
         SnackBar(content: Text(context.language.settlementsGenerated)),
       );
     }
+  }
+
+  Future<void> _markPaid(
+    BuildContext context,
+    WidgetRef ref,
+    int settlementId,
+  ) async {
+    final result = await showMarkPaidSheet(context);
+    if (result == null || !result.confirmed || !context.mounted) return;
+
+    final ok = await ref
+        .read(settlementActionControllerProvider.notifier)
+        .markPaid(
+          tripId: tripId,
+          settlementId: settlementId,
+          proofBytes: result.proof?.bytes,
+          proofContentType: result.proof?.contentType,
+        );
+    if (!context.mounted || ok) return;
+    final err = ref.read(settlementActionControllerProvider).error;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          err is Failure ? err.message : context.language.errorUnexpected,
+        ),
+      ),
+    );
   }
 
   Future<void> _completeTrip(BuildContext context, WidgetRef ref) async {
@@ -215,9 +243,7 @@ class BalancesSettlementPage extends ConsumerWidget {
                     userId: userId,
                     canAct: status == 'SETTLING',
                     busy: busy,
-                    onMarkPaid: () => ref
-                        .read(settlementActionControllerProvider.notifier)
-                        .markPaid(tripId: tripId, settlementId: s.id),
+                    onMarkPaid: () => _markPaid(context, ref, s.id),
                     onConfirm: () => ref
                         .read(settlementActionControllerProvider.notifier)
                         .confirm(tripId: tripId, settlementId: s.id),
@@ -670,6 +696,21 @@ class _TransferRow extends StatelessWidget {
               ),
             ],
           ),
+          if (settlement.payment?.proofUrl != null &&
+              settlement.payment!.proofUrl!.trim().isNotEmpty) ...[
+            SizedBox(height: AppSize.spaceMd),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => showProofImage(
+                  context,
+                  settlement.payment!.proofUrl!.trim(),
+                ),
+                icon: const Icon(Icons.image_outlined),
+                label: Text(language.settlementsProofView),
+              ),
+            ),
+          ],
           if (canAct && isPayer && payStatus == 'PENDING') ...[
             SizedBox(height: AppSize.spaceMd),
             AppButton(

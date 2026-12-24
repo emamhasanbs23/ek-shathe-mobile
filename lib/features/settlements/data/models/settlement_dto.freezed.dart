@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SettlementPaymentDto {
 
- int get id; int get settlementId; String get amount; String get status; DateTime? get markedPaidAt; DateTime? get confirmedAt; DateTime? get createdAt; DateTime? get updatedAt;
+ int get id; int get settlementId; String get amount; String get status; String? get proofUrl; DateTime? get markedPaidAt; DateTime? get confirmedAt; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of SettlementPaymentDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $SettlementPaymentDtoCopyWith<SettlementPaymentDto> get copyWith => _$Settlement
 @override
 bool operator ==(Object other) {
   final _this = this as SettlementPaymentDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettlementPaymentDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.settlementId, _this.settlementId) || other.settlementId == _this.settlementId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.markedPaidAt, _this.markedPaidAt) || other.markedPaidAt == _this.markedPaidAt)&&(identical(other.confirmedAt, _this.confirmedAt) || other.confirmedAt == _this.confirmedAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettlementPaymentDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.settlementId, _this.settlementId) || other.settlementId == _this.settlementId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.proofUrl, _this.proofUrl) || other.proofUrl == _this.proofUrl)&&(identical(other.markedPaidAt, _this.markedPaidAt) || other.markedPaidAt == _this.markedPaidAt)&&(identical(other.confirmedAt, _this.confirmedAt) || other.confirmedAt == _this.confirmedAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SettlementPaymentDto;
-  return Object.hash(runtimeType,_this.id,_this.settlementId,_this.amount,_this.status,_this.markedPaidAt,_this.confirmedAt,_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.settlementId,_this.amount,_this.status,_this.proofUrl,_this.markedPaidAt,_this.confirmedAt,_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as SettlementPaymentDto;
-  return 'SettlementPaymentDto(id: ${_this.id}, settlementId: ${_this.settlementId}, amount: ${_this.amount}, status: ${_this.status}, markedPaidAt: ${_this.markedPaidAt}, confirmedAt: ${_this.confirmedAt}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'SettlementPaymentDto(id: ${_this.id}, settlementId: ${_this.settlementId}, amount: ${_this.amount}, status: ${_this.status}, proofUrl: ${_this.proofUrl}, markedPaidAt: ${_this.markedPaidAt}, confirmedAt: ${_this.confirmedAt}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $SettlementPaymentDtoCopyWith<$Res>  {
   factory $SettlementPaymentDtoCopyWith(SettlementPaymentDto value, $Res Function(SettlementPaymentDto) _then) = _$SettlementPaymentDtoCopyWithImpl;
 @useResult
 $Res call({
- int id, int settlementId, String amount, String status, DateTime? markedPaidAt, DateTime? confirmedAt, DateTime? createdAt, DateTime? updatedAt
+ int id, int settlementId, String amount, String status, String? proofUrl, DateTime? markedPaidAt, DateTime? confirmedAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -71,13 +71,14 @@ class _$SettlementPaymentDtoCopyWithImpl<$Res>
 
 /// Create a copy of SettlementPaymentDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? settlementId = null,Object? amount = null,Object? status = null,Object? markedPaidAt = freezed,Object? confirmedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? settlementId = null,Object? amount = null,Object? status = null,Object? proofUrl = freezed,Object? markedPaidAt = freezed,Object? confirmedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(SettlementPaymentDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,settlementId: null == settlementId ? _self.settlementId : settlementId // ignore: cast_nullable_to_non_nullable
 as int,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,markedPaidAt: freezed == markedPaidAt ? _self.markedPaidAt : markedPaidAt // ignore: cast_nullable_to_non_nullable
+as String,proofUrl: freezed == proofUrl ? _self.proofUrl : proofUrl // ignore: cast_nullable_to_non_nullable
+as String?,markedPaidAt: freezed == markedPaidAt ? _self.markedPaidAt : markedPaidAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,confirmedAt: freezed == confirmedAt ? _self.confirmedAt : confirmedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -166,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int settlementId,  String amount,  String status,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int settlementId,  String amount,  String status,  String? proofUrl,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SettlementPaymentDto() when $default != null:
-return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.proofUrl,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -187,10 +188,10 @@ return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.mark
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int settlementId,  String amount,  String status,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int settlementId,  String amount,  String status,  String? proofUrl,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _SettlementPaymentDto():
-return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.proofUrl,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +208,10 @@ return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.mark
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int settlementId,  String amount,  String status,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int settlementId,  String amount,  String status,  String? proofUrl,  DateTime? markedPaidAt,  DateTime? confirmedAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _SettlementPaymentDto() when $default != null:
-return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.proofUrl,_that.markedPaidAt,_that.confirmedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -222,13 +223,14 @@ return $default(_that.id,_that.settlementId,_that.amount,_that.status,_that.mark
 @JsonSerializable()
 
 class _SettlementPaymentDto implements SettlementPaymentDto {
-  const _SettlementPaymentDto({required this.id, required this.settlementId, required this.amount, required this.status, this.markedPaidAt, this.confirmedAt, this.createdAt, this.updatedAt});
+  const _SettlementPaymentDto({required this.id, required this.settlementId, required this.amount, required this.status, this.proofUrl, this.markedPaidAt, this.confirmedAt, this.createdAt, this.updatedAt});
   factory _SettlementPaymentDto.fromJson(Map<String, dynamic> json) => _$SettlementPaymentDtoFromJson(json);
 
 @override final  int id;
 @override final  int settlementId;
 @override final  String amount;
 @override final  String status;
+@override final  String? proofUrl;
 @override final  DateTime? markedPaidAt;
 @override final  DateTime? confirmedAt;
 @override final  DateTime? createdAt;
@@ -247,18 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettlementPaymentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.settlementId, settlementId) || other.settlementId == settlementId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.status, status) || other.status == status)&&(identical(other.markedPaidAt, markedPaidAt) || other.markedPaidAt == markedPaidAt)&&(identical(other.confirmedAt, confirmedAt) || other.confirmedAt == confirmedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettlementPaymentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.settlementId, settlementId) || other.settlementId == settlementId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.status, status) || other.status == status)&&(identical(other.proofUrl, proofUrl) || other.proofUrl == proofUrl)&&(identical(other.markedPaidAt, markedPaidAt) || other.markedPaidAt == markedPaidAt)&&(identical(other.confirmedAt, confirmedAt) || other.confirmedAt == confirmedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,settlementId,amount,status,markedPaidAt,confirmedAt,createdAt,updatedAt);
+    return Object.hash(runtimeType,id,settlementId,amount,status,proofUrl,markedPaidAt,confirmedAt,createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'SettlementPaymentDto(id: $id, settlementId: $settlementId, amount: $amount, status: $status, markedPaidAt: $markedPaidAt, confirmedAt: $confirmedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'SettlementPaymentDto(id: $id, settlementId: $settlementId, amount: $amount, status: $status, proofUrl: $proofUrl, markedPaidAt: $markedPaidAt, confirmedAt: $confirmedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -269,7 +271,7 @@ abstract mixin class _$SettlementPaymentDtoCopyWith<$Res> implements $Settlement
   factory _$SettlementPaymentDtoCopyWith(_SettlementPaymentDto value, $Res Function(_SettlementPaymentDto) _then) = __$SettlementPaymentDtoCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int settlementId, String amount, String status, DateTime? markedPaidAt, DateTime? confirmedAt, DateTime? createdAt, DateTime? updatedAt
+ int id, int settlementId, String amount, String status, String? proofUrl, DateTime? markedPaidAt, DateTime? confirmedAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -286,13 +288,14 @@ class __$SettlementPaymentDtoCopyWithImpl<$Res>
 
 /// Create a copy of SettlementPaymentDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? settlementId = null,Object? amount = null,Object? status = null,Object? markedPaidAt = freezed,Object? confirmedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? settlementId = null,Object? amount = null,Object? status = null,Object? proofUrl = freezed,Object? markedPaidAt = freezed,Object? confirmedAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_SettlementPaymentDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,settlementId: null == settlementId ? _self.settlementId : settlementId // ignore: cast_nullable_to_non_nullable
 as int,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,markedPaidAt: freezed == markedPaidAt ? _self.markedPaidAt : markedPaidAt // ignore: cast_nullable_to_non_nullable
+as String,proofUrl: freezed == proofUrl ? _self.proofUrl : proofUrl // ignore: cast_nullable_to_non_nullable
+as String?,markedPaidAt: freezed == markedPaidAt ? _self.markedPaidAt : markedPaidAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,confirmedAt: freezed == confirmedAt ? _self.confirmedAt : confirmedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -921,6 +924,825 @@ as DateTime,settlements: null == settlements ? _self._settlements : settlements 
 as List<SettlementDto>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ProofUploadUrlRequest {
+
+ String get contentType;
+/// Create a copy of ProofUploadUrlRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProofUploadUrlRequestCopyWith<ProofUploadUrlRequest> get copyWith => _$ProofUploadUrlRequestCopyWithImpl<ProofUploadUrlRequest>(this as ProofUploadUrlRequest, _$identity);
+
+  /// Serializes this ProofUploadUrlRequest to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProofUploadUrlRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProofUploadUrlRequest&&(identical(other.contentType, _this.contentType) || other.contentType == _this.contentType));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProofUploadUrlRequest;
+  return Object.hash(runtimeType,_this.contentType);
+}
+
+@override
+String toString() {
+  final _this = this as ProofUploadUrlRequest;
+  return 'ProofUploadUrlRequest(contentType: ${_this.contentType})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProofUploadUrlRequestCopyWith<$Res>  {
+  factory $ProofUploadUrlRequestCopyWith(ProofUploadUrlRequest value, $Res Function(ProofUploadUrlRequest) _then) = _$ProofUploadUrlRequestCopyWithImpl;
+@useResult
+$Res call({
+ String contentType
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProofUploadUrlRequestCopyWithImpl<$Res>
+    implements $ProofUploadUrlRequestCopyWith<$Res> {
+  _$ProofUploadUrlRequestCopyWithImpl(this._self, this._then);
+
+  final ProofUploadUrlRequest _self;
+  final $Res Function(ProofUploadUrlRequest) _then;
+
+/// Create a copy of ProofUploadUrlRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? contentType = null,}) {
+  return _then(ProofUploadUrlRequest(
+contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProofUploadUrlRequest].
+extension ProofUploadUrlRequestPatterns on ProofUploadUrlRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProofUploadUrlRequest value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProofUploadUrlRequest value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProofUploadUrlRequest value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String contentType)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest() when $default != null:
+return $default(_that.contentType);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String contentType)  $default,) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest():
+return $default(_that.contentType);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String contentType)?  $default,) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlRequest() when $default != null:
+return $default(_that.contentType);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProofUploadUrlRequest implements ProofUploadUrlRequest {
+  const _ProofUploadUrlRequest({required this.contentType});
+  factory _ProofUploadUrlRequest.fromJson(Map<String, dynamic> json) => _$ProofUploadUrlRequestFromJson(json);
+
+@override final  String contentType;
+
+/// Create a copy of ProofUploadUrlRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProofUploadUrlRequestCopyWith<_ProofUploadUrlRequest> get copyWith => __$ProofUploadUrlRequestCopyWithImpl<_ProofUploadUrlRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProofUploadUrlRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProofUploadUrlRequest&&(identical(other.contentType, contentType) || other.contentType == contentType));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,contentType);
+}
+
+@override
+String toString() {
+    return 'ProofUploadUrlRequest(contentType: $contentType)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProofUploadUrlRequestCopyWith<$Res> implements $ProofUploadUrlRequestCopyWith<$Res> {
+  factory _$ProofUploadUrlRequestCopyWith(_ProofUploadUrlRequest value, $Res Function(_ProofUploadUrlRequest) _then) = __$ProofUploadUrlRequestCopyWithImpl;
+@override @useResult
+$Res call({
+ String contentType
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProofUploadUrlRequestCopyWithImpl<$Res>
+    implements _$ProofUploadUrlRequestCopyWith<$Res> {
+  __$ProofUploadUrlRequestCopyWithImpl(this._self, this._then);
+
+  final _ProofUploadUrlRequest _self;
+  final $Res Function(_ProofUploadUrlRequest) _then;
+
+/// Create a copy of ProofUploadUrlRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? contentType = null,}) {
+  return _then(_ProofUploadUrlRequest(
+contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ProofUploadUrlDto {
+
+ String get uploadUrl; String get objectKey; String get publicUrl; int get expiresIn;
+/// Create a copy of ProofUploadUrlDto
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProofUploadUrlDtoCopyWith<ProofUploadUrlDto> get copyWith => _$ProofUploadUrlDtoCopyWithImpl<ProofUploadUrlDto>(this as ProofUploadUrlDto, _$identity);
+
+  /// Serializes this ProofUploadUrlDto to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProofUploadUrlDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProofUploadUrlDto&&(identical(other.uploadUrl, _this.uploadUrl) || other.uploadUrl == _this.uploadUrl)&&(identical(other.objectKey, _this.objectKey) || other.objectKey == _this.objectKey)&&(identical(other.publicUrl, _this.publicUrl) || other.publicUrl == _this.publicUrl)&&(identical(other.expiresIn, _this.expiresIn) || other.expiresIn == _this.expiresIn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProofUploadUrlDto;
+  return Object.hash(runtimeType,_this.uploadUrl,_this.objectKey,_this.publicUrl,_this.expiresIn);
+}
+
+@override
+String toString() {
+  final _this = this as ProofUploadUrlDto;
+  return 'ProofUploadUrlDto(uploadUrl: ${_this.uploadUrl}, objectKey: ${_this.objectKey}, publicUrl: ${_this.publicUrl}, expiresIn: ${_this.expiresIn})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProofUploadUrlDtoCopyWith<$Res>  {
+  factory $ProofUploadUrlDtoCopyWith(ProofUploadUrlDto value, $Res Function(ProofUploadUrlDto) _then) = _$ProofUploadUrlDtoCopyWithImpl;
+@useResult
+$Res call({
+ String uploadUrl, String objectKey, String publicUrl, int expiresIn
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProofUploadUrlDtoCopyWithImpl<$Res>
+    implements $ProofUploadUrlDtoCopyWith<$Res> {
+  _$ProofUploadUrlDtoCopyWithImpl(this._self, this._then);
+
+  final ProofUploadUrlDto _self;
+  final $Res Function(ProofUploadUrlDto) _then;
+
+/// Create a copy of ProofUploadUrlDto
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? uploadUrl = null,Object? objectKey = null,Object? publicUrl = null,Object? expiresIn = null,}) {
+  return _then(ProofUploadUrlDto(
+uploadUrl: null == uploadUrl ? _self.uploadUrl : uploadUrl // ignore: cast_nullable_to_non_nullable
+as String,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
+as String,publicUrl: null == publicUrl ? _self.publicUrl : publicUrl // ignore: cast_nullable_to_non_nullable
+as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProofUploadUrlDto].
+extension ProofUploadUrlDtoPatterns on ProofUploadUrlDto {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProofUploadUrlDto value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProofUploadUrlDto value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProofUploadUrlDto value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String uploadUrl,  String objectKey,  String publicUrl,  int expiresIn)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto() when $default != null:
+return $default(_that.uploadUrl,_that.objectKey,_that.publicUrl,_that.expiresIn);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String uploadUrl,  String objectKey,  String publicUrl,  int expiresIn)  $default,) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto():
+return $default(_that.uploadUrl,_that.objectKey,_that.publicUrl,_that.expiresIn);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String uploadUrl,  String objectKey,  String publicUrl,  int expiresIn)?  $default,) {final _that = this;
+switch (_that) {
+case _ProofUploadUrlDto() when $default != null:
+return $default(_that.uploadUrl,_that.objectKey,_that.publicUrl,_that.expiresIn);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProofUploadUrlDto implements ProofUploadUrlDto {
+  const _ProofUploadUrlDto({required this.uploadUrl, required this.objectKey, required this.publicUrl, required this.expiresIn});
+  factory _ProofUploadUrlDto.fromJson(Map<String, dynamic> json) => _$ProofUploadUrlDtoFromJson(json);
+
+@override final  String uploadUrl;
+@override final  String objectKey;
+@override final  String publicUrl;
+@override final  int expiresIn;
+
+/// Create a copy of ProofUploadUrlDto
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProofUploadUrlDtoCopyWith<_ProofUploadUrlDto> get copyWith => __$ProofUploadUrlDtoCopyWithImpl<_ProofUploadUrlDto>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProofUploadUrlDtoToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProofUploadUrlDto&&(identical(other.uploadUrl, uploadUrl) || other.uploadUrl == uploadUrl)&&(identical(other.objectKey, objectKey) || other.objectKey == objectKey)&&(identical(other.publicUrl, publicUrl) || other.publicUrl == publicUrl)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,uploadUrl,objectKey,publicUrl,expiresIn);
+}
+
+@override
+String toString() {
+    return 'ProofUploadUrlDto(uploadUrl: $uploadUrl, objectKey: $objectKey, publicUrl: $publicUrl, expiresIn: $expiresIn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProofUploadUrlDtoCopyWith<$Res> implements $ProofUploadUrlDtoCopyWith<$Res> {
+  factory _$ProofUploadUrlDtoCopyWith(_ProofUploadUrlDto value, $Res Function(_ProofUploadUrlDto) _then) = __$ProofUploadUrlDtoCopyWithImpl;
+@override @useResult
+$Res call({
+ String uploadUrl, String objectKey, String publicUrl, int expiresIn
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProofUploadUrlDtoCopyWithImpl<$Res>
+    implements _$ProofUploadUrlDtoCopyWith<$Res> {
+  __$ProofUploadUrlDtoCopyWithImpl(this._self, this._then);
+
+  final _ProofUploadUrlDto _self;
+  final $Res Function(_ProofUploadUrlDto) _then;
+
+/// Create a copy of ProofUploadUrlDto
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? uploadUrl = null,Object? objectKey = null,Object? publicUrl = null,Object? expiresIn = null,}) {
+  return _then(_ProofUploadUrlDto(
+uploadUrl: null == uploadUrl ? _self.uploadUrl : uploadUrl // ignore: cast_nullable_to_non_nullable
+as String,objectKey: null == objectKey ? _self.objectKey : objectKey // ignore: cast_nullable_to_non_nullable
+as String,publicUrl: null == publicUrl ? _self.publicUrl : publicUrl // ignore: cast_nullable_to_non_nullable
+as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$MarkPaidRequest {
+
+ String? get proofObjectKey;
+/// Create a copy of MarkPaidRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MarkPaidRequestCopyWith<MarkPaidRequest> get copyWith => _$MarkPaidRequestCopyWithImpl<MarkPaidRequest>(this as MarkPaidRequest, _$identity);
+
+  /// Serializes this MarkPaidRequest to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MarkPaidRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkPaidRequest&&(identical(other.proofObjectKey, _this.proofObjectKey) || other.proofObjectKey == _this.proofObjectKey));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as MarkPaidRequest;
+  return Object.hash(runtimeType,_this.proofObjectKey);
+}
+
+@override
+String toString() {
+  final _this = this as MarkPaidRequest;
+  return 'MarkPaidRequest(proofObjectKey: ${_this.proofObjectKey})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MarkPaidRequestCopyWith<$Res>  {
+  factory $MarkPaidRequestCopyWith(MarkPaidRequest value, $Res Function(MarkPaidRequest) _then) = _$MarkPaidRequestCopyWithImpl;
+@useResult
+$Res call({
+ String? proofObjectKey
+});
+
+
+
+
+}
+/// @nodoc
+class _$MarkPaidRequestCopyWithImpl<$Res>
+    implements $MarkPaidRequestCopyWith<$Res> {
+  _$MarkPaidRequestCopyWithImpl(this._self, this._then);
+
+  final MarkPaidRequest _self;
+  final $Res Function(MarkPaidRequest) _then;
+
+/// Create a copy of MarkPaidRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? proofObjectKey = freezed,}) {
+  return _then(MarkPaidRequest(
+proofObjectKey: freezed == proofObjectKey ? _self.proofObjectKey : proofObjectKey // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [MarkPaidRequest].
+extension MarkPaidRequestPatterns on MarkPaidRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _MarkPaidRequest value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _MarkPaidRequest() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _MarkPaidRequest value)  $default,){
+final _that = this;
+switch (_that) {
+case _MarkPaidRequest():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _MarkPaidRequest value)?  $default,){
+final _that = this;
+switch (_that) {
+case _MarkPaidRequest() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? proofObjectKey)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _MarkPaidRequest() when $default != null:
+return $default(_that.proofObjectKey);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? proofObjectKey)  $default,) {final _that = this;
+switch (_that) {
+case _MarkPaidRequest():
+return $default(_that.proofObjectKey);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? proofObjectKey)?  $default,) {final _that = this;
+switch (_that) {
+case _MarkPaidRequest() when $default != null:
+return $default(_that.proofObjectKey);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _MarkPaidRequest implements MarkPaidRequest {
+  const _MarkPaidRequest({this.proofObjectKey});
+  factory _MarkPaidRequest.fromJson(Map<String, dynamic> json) => _$MarkPaidRequestFromJson(json);
+
+@override final  String? proofObjectKey;
+
+/// Create a copy of MarkPaidRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MarkPaidRequestCopyWith<_MarkPaidRequest> get copyWith => __$MarkPaidRequestCopyWithImpl<_MarkPaidRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$MarkPaidRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarkPaidRequest&&(identical(other.proofObjectKey, proofObjectKey) || other.proofObjectKey == proofObjectKey));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,proofObjectKey);
+}
+
+@override
+String toString() {
+    return 'MarkPaidRequest(proofObjectKey: $proofObjectKey)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MarkPaidRequestCopyWith<$Res> implements $MarkPaidRequestCopyWith<$Res> {
+  factory _$MarkPaidRequestCopyWith(_MarkPaidRequest value, $Res Function(_MarkPaidRequest) _then) = __$MarkPaidRequestCopyWithImpl;
+@override @useResult
+$Res call({
+ String? proofObjectKey
+});
+
+
+
+
+}
+/// @nodoc
+class __$MarkPaidRequestCopyWithImpl<$Res>
+    implements _$MarkPaidRequestCopyWith<$Res> {
+  __$MarkPaidRequestCopyWithImpl(this._self, this._then);
+
+  final _MarkPaidRequest _self;
+  final $Res Function(_MarkPaidRequest) _then;
+
+/// Create a copy of MarkPaidRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? proofObjectKey = freezed,}) {
+  return _then(_MarkPaidRequest(
+proofObjectKey: freezed == proofObjectKey ? _self.proofObjectKey : proofObjectKey // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

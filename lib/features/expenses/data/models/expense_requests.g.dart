@@ -17,6 +17,7 @@ _CreateExpenseRequest _$CreateExpenseRequestFromJson(
       ?.map((e) => (e as num).toInt())
       .toList(),
   category: json['category'] as String?,
+  receiptObjectKey: json['receiptObjectKey'] as String?,
 );
 
 Map<String, dynamic> _$CreateExpenseRequestToJson(
@@ -28,6 +29,7 @@ Map<String, dynamic> _$CreateExpenseRequestToJson(
   'type': instance.type,
   'participantUserIds': instance.participantUserIds,
   'category': instance.category,
+  'receiptObjectKey': instance.receiptObjectKey,
 };
 
 _UpdateExpenseRequest _$UpdateExpenseRequestFromJson(
@@ -52,4 +54,29 @@ Map<String, dynamic> _$UpdateExpenseRequestToJson(
   'paidBy': instance.paidBy,
   'type': instance.type,
   'participantUserIds': instance.participantUserIds,
+};
+
+_ReceiptUploadUrlRequest _$ReceiptUploadUrlRequestFromJson(
+  Map<String, dynamic> json,
+) => _ReceiptUploadUrlRequest(contentType: json['contentType'] as String);
+
+Map<String, dynamic> _$ReceiptUploadUrlRequestToJson(
+  _ReceiptUploadUrlRequest instance,
+) => <String, dynamic>{'contentType': instance.contentType};
+
+_ReceiptUploadUrlDto _$ReceiptUploadUrlDtoFromJson(Map<String, dynamic> json) =>
+    _ReceiptUploadUrlDto(
+      uploadUrl: json['uploadUrl'] as String,
+      objectKey: json['objectKey'] as String,
+      publicUrl: json['publicUrl'] as String,
+      expiresIn: (json['expiresIn'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ReceiptUploadUrlDtoToJson(
+  _ReceiptUploadUrlDto instance,
+) => <String, dynamic>{
+  'uploadUrl': instance.uploadUrl,
+  'objectKey': instance.objectKey,
+  'publicUrl': instance.publicUrl,
+  'expiresIn': instance.expiresIn,
 };

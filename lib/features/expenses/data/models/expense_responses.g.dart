@@ -83,3 +83,21 @@ Map<String, dynamic> _$DeleteExpenseResponseToJson(
   'message': instance.message,
   'data': instance.data,
 };
+
+_ReceiptUploadUrlResponse _$ReceiptUploadUrlResponseFromJson(
+  Map<String, dynamic> json,
+) => _ReceiptUploadUrlResponse(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : ReceiptUploadUrlDto.fromJson(json['data'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ReceiptUploadUrlResponseToJson(
+  _ReceiptUploadUrlResponse instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data,
+};

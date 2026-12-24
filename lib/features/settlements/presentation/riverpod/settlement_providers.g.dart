@@ -96,7 +96,7 @@ final class SettlementRepositoryProvider
 }
 
 String _$settlementRepositoryHash() =>
-    r'451257febb1e52aa40e1d52a33878c1154d1ed30';
+    r'78779de955949207406197398e3e82405fe94077';
 
 @ProviderFor(tripSettlement)
 final tripSettlementProvider = TripSettlementFamily._();
@@ -209,7 +209,7 @@ final class SettlementActionControllerProvider
 }
 
 String _$settlementActionControllerHash() =>
-    r'd233d36adae48a45eaf44386cc6f9de1accf5482';
+    r'fd30fa5c1531c34b45d806ac90e6177df8cbe2c4';
 
 abstract class _$SettlementActionController
     extends $Notifier<AsyncValue<String?>> {

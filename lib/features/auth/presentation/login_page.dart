@@ -136,9 +136,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         },
         isSubmitting: isSubmitting,
         onSubmit: _submit,
-        onForgotPassword: () => context.push(
-          AppRoutePaths.forgotPasswordPath(_emailController.text.trim()),
-        ),
+        // Start empty: the login field may hold a remembered email that is
+        // not the account the user wants to reset.
+        onForgotPassword: () =>
+            context.push(AppRoutePaths.forgotPasswordPath()),
       ),
       footer: AuthFooterLink(
         prompt: context.language.loginNoAccount,

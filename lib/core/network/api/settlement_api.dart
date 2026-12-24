@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:ek_shathe_mobile/features/settlements/data/models/settlement_dto.dart';
 import 'package:ek_shathe_mobile/features/settlements/data/models/settlement_responses.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -20,10 +21,19 @@ abstract class SettlementApi {
     CancelToken? cancelToken,
   });
 
+  @POST('/api/v1/trips/{tripId}/settlements/{settlementId}/proof/upload-url')
+  Future<ProofUploadUrlResponse> createProofUploadUrl(
+    @Path('tripId') int tripId,
+    @Path('settlementId') int settlementId,
+    @Body() ProofUploadUrlRequest request, {
+    CancelToken? cancelToken,
+  });
+
   @POST('/api/v1/trips/{tripId}/settlements/{settlementId}/mark-paid')
   Future<SettlementResponse> markPaid(
     @Path('tripId') int tripId,
-    @Path('settlementId') int settlementId, {
+    @Path('settlementId') int settlementId,
+    @Body() MarkPaidRequest request, {
     CancelToken? cancelToken,
   });
 

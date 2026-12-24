@@ -71,6 +71,8 @@
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>SafarNama uses your approximate location to show the weather where you are.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>SafarNama needs photo access so you can set a profile picture.</string>
+		<string>SafarNama needs photo access so you can set a profile picture, attach a receipt to an expense, or add payment proof.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>SafarNama needs camera access so you can photograph a receipt, invoice, or payment proof.</string>
 	</dict>
 </plist>

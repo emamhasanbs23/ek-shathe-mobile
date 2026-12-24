@@ -12,6 +12,7 @@ abstract class CreateExpenseRequest with _$CreateExpenseRequest {
     required String type,
     List<int>? participantUserIds,
     String? category,
+    String? receiptObjectKey,
   }) = _CreateExpenseRequest;
 
   factory CreateExpenseRequest.fromJson(Map<String, dynamic> json) =>
@@ -31,4 +32,26 @@ abstract class UpdateExpenseRequest with _$UpdateExpenseRequest {
 
   factory UpdateExpenseRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateExpenseRequestFromJson(json);
+}
+
+@freezed
+abstract class ReceiptUploadUrlRequest with _$ReceiptUploadUrlRequest {
+  const factory ReceiptUploadUrlRequest({required String contentType}) =
+      _ReceiptUploadUrlRequest;
+
+  factory ReceiptUploadUrlRequest.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptUploadUrlRequestFromJson(json);
+}
+
+@freezed
+abstract class ReceiptUploadUrlDto with _$ReceiptUploadUrlDto {
+  const factory ReceiptUploadUrlDto({
+    required String uploadUrl,
+    required String objectKey,
+    required String publicUrl,
+    required int expiresIn,
+  }) = _ReceiptUploadUrlDto;
+
+  factory ReceiptUploadUrlDto.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptUploadUrlDtoFromJson(json);
 }

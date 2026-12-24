@@ -15,6 +15,13 @@ abstract class ExpenseApi {
     CancelToken? cancelToken,
   });
 
+  @POST('/api/v1/trips/{tripId}/expenses/receipt/upload-url')
+  Future<ReceiptUploadUrlResponse> createReceiptUploadUrl(
+    @Path('tripId') int tripId,
+    @Body() ReceiptUploadUrlRequest request, {
+    CancelToken? cancelToken,
+  });
+
   @POST('/api/v1/trips/{tripId}/expenses')
   Future<ExpenseResponse> createExpense(
     @Path('tripId') int tripId,

@@ -52,6 +52,39 @@ class _ExpenseApi implements ExpenseApi {
   }
 
   @override
+  Future<ReceiptUploadUrlResponse> createReceiptUploadUrl(
+    int tripId,
+    ReceiptUploadUrlRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _options = _setStreamType<ReceiptUploadUrlResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/api/v1/trips/${tripId}/expenses/receipt/upload-url',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ReceiptUploadUrlResponse _value;
+    try {
+      _value = ReceiptUploadUrlResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<ExpenseResponse> createExpense(
     int tripId,
     CreateExpenseRequest request, {

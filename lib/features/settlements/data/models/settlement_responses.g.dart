@@ -39,3 +39,21 @@ Map<String, dynamic> _$SettlementResponseToJson(_SettlementResponse instance) =>
       'message': instance.message,
       'data': instance.data,
     };
+
+_ProofUploadUrlResponse _$ProofUploadUrlResponseFromJson(
+  Map<String, dynamic> json,
+) => _ProofUploadUrlResponse(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : ProofUploadUrlDto.fromJson(json['data'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ProofUploadUrlResponseToJson(
+  _ProofUploadUrlResponse instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data,
+};

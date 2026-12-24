@@ -50,6 +50,46 @@ final class ExpenseApiProvider
 
 String _$expenseApiHash() => r'3b7173cd140a772c413954bd034313ad34435163';
 
+@ProviderFor(receiptUploadDio)
+final receiptUploadDioProvider = ReceiptUploadDioProvider._();
+
+final class ReceiptUploadDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
+    with $Provider<Dio> {
+  ReceiptUploadDioProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'receiptUploadDioProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$receiptUploadDioHash();
+
+  @$internal
+  @override
+  $ProviderElement<Dio> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Dio create(Ref ref) {
+    return receiptUploadDio(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Dio value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Dio>(value),
+    );
+  }
+}
+
+String _$receiptUploadDioHash() => r'f720cd8ffc91a9c1eae6dccd3d7e99f4dac2e2de';
+
 @ProviderFor(expenseRepository)
 final expenseRepositoryProvider = ExpenseRepositoryProvider._();
 
@@ -95,7 +135,7 @@ final class ExpenseRepositoryProvider
   }
 }
 
-String _$expenseRepositoryHash() => r'682e817ae252d95b5622631698993ca83ae9a909';
+String _$expenseRepositoryHash() => r'e0161d255ade0fb8baf1c377d3bb72dd6182d9f3';
 
 @ProviderFor(tripExpenses)
 final tripExpensesProvider = TripExpensesFamily._();
@@ -354,7 +394,7 @@ final class ExpenseActionControllerProvider
 }
 
 String _$expenseActionControllerHash() =>
-    r'178beb3a9b2d733edd7c37c2bf695d3d5d5fe2cc';
+    r'6066214dcb2abfaacb686c168de50442163119ea';
 
 abstract class _$ExpenseActionController
     extends $Notifier<AsyncValue<String?>> {

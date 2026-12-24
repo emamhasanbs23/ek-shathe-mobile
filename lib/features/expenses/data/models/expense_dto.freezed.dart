@@ -301,7 +301,7 @@ as DateTime?,
 /// @nodoc
 mixin _$ExpenseDto {
 
- int get id; int get tripId; int get createdBy; int get paidBy; String get title; String get amount; String get type; String? get category; String get status; List<ExpenseParticipantDto> get participants; DateTime? get createdAt; DateTime? get updatedAt;
+ int get id; int get tripId; int get createdBy; int get paidBy; String get title; String get amount; String get type; String get status; String? get category; String? get receiptUrl; List<ExpenseParticipantDto> get participants; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of ExpenseDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,20 +315,20 @@ $ExpenseDtoCopyWith<ExpenseDto> get copyWith => _$ExpenseDtoCopyWithImpl<Expense
 @override
 bool operator ==(Object other) {
   final _this = this as ExpenseDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExpenseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.createdBy, _this.createdBy) || other.createdBy == _this.createdBy)&&(identical(other.paidBy, _this.paidBy) || other.paidBy == _this.paidBy)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExpenseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId)&&(identical(other.createdBy, _this.createdBy) || other.createdBy == _this.createdBy)&&(identical(other.paidBy, _this.paidBy) || other.paidBy == _this.paidBy)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.receiptUrl, _this.receiptUrl) || other.receiptUrl == _this.receiptUrl)&&const DeepCollectionEquality().equals(other.participants, _this.participants)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ExpenseDto;
-  return Object.hash(runtimeType,_this.id,_this.tripId,_this.createdBy,_this.paidBy,_this.title,_this.amount,_this.type,_this.category,_this.status,const DeepCollectionEquality().hash(_this.participants),_this.createdAt,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.tripId,_this.createdBy,_this.paidBy,_this.title,_this.amount,_this.type,_this.status,_this.category,_this.receiptUrl,const DeepCollectionEquality().hash(_this.participants),_this.createdAt,_this.updatedAt);
 }
 
 @override
 String toString() {
   final _this = this as ExpenseDto;
-  return 'ExpenseDto(id: ${_this.id}, tripId: ${_this.tripId}, createdBy: ${_this.createdBy}, paidBy: ${_this.paidBy}, title: ${_this.title}, amount: ${_this.amount}, type: ${_this.type}, category: ${_this.category}, status: ${_this.status}, participants: ${_this.participants}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  return 'ExpenseDto(id: ${_this.id}, tripId: ${_this.tripId}, createdBy: ${_this.createdBy}, paidBy: ${_this.paidBy}, title: ${_this.title}, amount: ${_this.amount}, type: ${_this.type}, status: ${_this.status}, category: ${_this.category}, receiptUrl: ${_this.receiptUrl}, participants: ${_this.participants}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -339,7 +339,7 @@ abstract mixin class $ExpenseDtoCopyWith<$Res>  {
   factory $ExpenseDtoCopyWith(ExpenseDto value, $Res Function(ExpenseDto) _then) = _$ExpenseDtoCopyWithImpl;
 @useResult
 $Res call({
- int id, int tripId, int createdBy, int paidBy, String title, String amount, String type, String? category, String status, List<ExpenseParticipantDto> participants, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int createdBy, int paidBy, String title, String amount, String type, String status, String? category, String? receiptUrl, List<ExpenseParticipantDto> participants, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -356,7 +356,7 @@ class _$ExpenseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExpenseDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? createdBy = null,Object? paidBy = null,Object? title = null,Object? amount = null,Object? type = null,Object? category = freezed,Object? status = null,Object? participants = null,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tripId = null,Object? createdBy = null,Object? paidBy = null,Object? title = null,Object? amount = null,Object? type = null,Object? status = null,Object? category = freezed,Object? receiptUrl = freezed,Object? participants = null,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(ExpenseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
@@ -365,9 +365,10 @@ as int,paidBy: null == paidBy ? _self.paidBy : paidBy // ignore: cast_nullable_t
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
+as String?,receiptUrl: freezed == receiptUrl ? _self.receiptUrl : receiptUrl // ignore: cast_nullable_to_non_nullable
+as String?,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as List<ExpenseParticipantDto>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -455,10 +456,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String? category,  String status,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String status,  String? category,  String? receiptUrl,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExpenseDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.category,_that.status,_that.participants,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.status,_that.category,_that.receiptUrl,_that.participants,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -476,10 +477,10 @@ return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String? category,  String status,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String status,  String? category,  String? receiptUrl,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _ExpenseDto():
-return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.category,_that.status,_that.participants,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.status,_that.category,_that.receiptUrl,_that.participants,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -496,10 +497,10 @@ return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String? category,  String status,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int tripId,  int createdBy,  int paidBy,  String title,  String amount,  String type,  String status,  String? category,  String? receiptUrl,  List<ExpenseParticipantDto> participants,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ExpenseDto() when $default != null:
-return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.category,_that.status,_that.participants,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_that.amount,_that.type,_that.status,_that.category,_that.receiptUrl,_that.participants,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -511,7 +512,7 @@ return $default(_that.id,_that.tripId,_that.createdBy,_that.paidBy,_that.title,_
 @JsonSerializable()
 
 class _ExpenseDto implements ExpenseDto {
-  const _ExpenseDto({required this.id, required this.tripId, required this.createdBy, required this.paidBy, required this.title, required this.amount, required this.type, this.category, required this.status,  List<ExpenseParticipantDto> participants = const [], this.createdAt, this.updatedAt}): _participants = participants;
+  const _ExpenseDto({required this.id, required this.tripId, required this.createdBy, required this.paidBy, required this.title, required this.amount, required this.type, required this.status, this.category, this.receiptUrl,  List<ExpenseParticipantDto> participants = const [], this.createdAt, this.updatedAt}): _participants = participants;
   factory _ExpenseDto.fromJson(Map<String, dynamic> json) => _$ExpenseDtoFromJson(json);
 
 @override final  int id;
@@ -521,8 +522,9 @@ class _ExpenseDto implements ExpenseDto {
 @override final  String title;
 @override final  String amount;
 @override final  String type;
-@override final  String? category;
 @override final  String status;
+@override final  String? category;
+@override final  String? receiptUrl;
  final  List<ExpenseParticipantDto> _participants;
 @override@JsonKey() List<ExpenseParticipantDto> get participants {
   if (_participants is EqualUnmodifiableListView) return _participants;
@@ -546,18 +548,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExpenseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.paidBy, paidBy) || other.paidBy == paidBy)&&(identical(other.title, title) || other.title == title)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.type, type) || other.type == type)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExpenseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.tripId, tripId) || other.tripId == tripId)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.paidBy, paidBy) || other.paidBy == paidBy)&&(identical(other.title, title) || other.title == title)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.category, category) || other.category == category)&&(identical(other.receiptUrl, receiptUrl) || other.receiptUrl == receiptUrl)&&const DeepCollectionEquality().equals(other.participants, _participants)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,tripId,createdBy,paidBy,title,amount,type,category,status,const DeepCollectionEquality().hash(_participants),createdAt,updatedAt);
+    return Object.hash(runtimeType,id,tripId,createdBy,paidBy,title,amount,type,status,category,receiptUrl,const DeepCollectionEquality().hash(_participants),createdAt,updatedAt);
 }
 
 @override
 String toString() {
-    return 'ExpenseDto(id: $id, tripId: $tripId, createdBy: $createdBy, paidBy: $paidBy, title: $title, amount: $amount, type: $type, category: $category, status: $status, participants: $participants, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'ExpenseDto(id: $id, tripId: $tripId, createdBy: $createdBy, paidBy: $paidBy, title: $title, amount: $amount, type: $type, status: $status, category: $category, receiptUrl: $receiptUrl, participants: $participants, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -568,7 +570,7 @@ abstract mixin class _$ExpenseDtoCopyWith<$Res> implements $ExpenseDtoCopyWith<$
   factory _$ExpenseDtoCopyWith(_ExpenseDto value, $Res Function(_ExpenseDto) _then) = __$ExpenseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int tripId, int createdBy, int paidBy, String title, String amount, String type, String? category, String status, List<ExpenseParticipantDto> participants, DateTime? createdAt, DateTime? updatedAt
+ int id, int tripId, int createdBy, int paidBy, String title, String amount, String type, String status, String? category, String? receiptUrl, List<ExpenseParticipantDto> participants, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -585,7 +587,7 @@ class __$ExpenseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExpenseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? createdBy = null,Object? paidBy = null,Object? title = null,Object? amount = null,Object? type = null,Object? category = freezed,Object? status = null,Object? participants = null,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? tripId = null,Object? createdBy = null,Object? paidBy = null,Object? title = null,Object? amount = null,Object? type = null,Object? status = null,Object? category = freezed,Object? receiptUrl = freezed,Object? participants = null,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_ExpenseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tripId: null == tripId ? _self.tripId : tripId // ignore: cast_nullable_to_non_nullable
@@ -594,9 +596,10 @@ as int,paidBy: null == paidBy ? _self.paidBy : paidBy // ignore: cast_nullable_t
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,participants: null == participants ? _self._participants : participants // ignore: cast_nullable_to_non_nullable
+as String?,receiptUrl: freezed == receiptUrl ? _self.receiptUrl : receiptUrl // ignore: cast_nullable_to_non_nullable
+as String?,participants: null == participants ? _self._participants : participants // ignore: cast_nullable_to_non_nullable
 as List<ExpenseParticipantDto>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,

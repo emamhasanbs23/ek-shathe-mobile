@@ -13,6 +13,7 @@ _SettlementPaymentDto _$SettlementPaymentDtoFromJson(
   settlementId: (json['settlementId'] as num).toInt(),
   amount: json['amount'] as String,
   status: json['status'] as String,
+  proofUrl: json['proofUrl'] as String?,
   markedPaidAt: json['markedPaidAt'] == null
       ? null
       : DateTime.parse(json['markedPaidAt'] as String),
@@ -34,6 +35,7 @@ Map<String, dynamic> _$SettlementPaymentDtoToJson(
   'settlementId': instance.settlementId,
   'amount': instance.amount,
   'status': instance.status,
+  'proofUrl': instance.proofUrl,
   'markedPaidAt': instance.markedPaidAt?.toIso8601String(),
   'confirmedAt': instance.confirmedAt?.toIso8601String(),
   'createdAt': instance.createdAt?.toIso8601String(),
@@ -113,3 +115,33 @@ Map<String, dynamic> _$SettlementSnapshotDtoToJson(
   'createdAt': instance.createdAt?.toIso8601String(),
   'updatedAt': instance.updatedAt?.toIso8601String(),
 };
+
+_ProofUploadUrlRequest _$ProofUploadUrlRequestFromJson(
+  Map<String, dynamic> json,
+) => _ProofUploadUrlRequest(contentType: json['contentType'] as String);
+
+Map<String, dynamic> _$ProofUploadUrlRequestToJson(
+  _ProofUploadUrlRequest instance,
+) => <String, dynamic>{'contentType': instance.contentType};
+
+_ProofUploadUrlDto _$ProofUploadUrlDtoFromJson(Map<String, dynamic> json) =>
+    _ProofUploadUrlDto(
+      uploadUrl: json['uploadUrl'] as String,
+      objectKey: json['objectKey'] as String,
+      publicUrl: json['publicUrl'] as String,
+      expiresIn: (json['expiresIn'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ProofUploadUrlDtoToJson(_ProofUploadUrlDto instance) =>
+    <String, dynamic>{
+      'uploadUrl': instance.uploadUrl,
+      'objectKey': instance.objectKey,
+      'publicUrl': instance.publicUrl,
+      'expiresIn': instance.expiresIn,
+    };
+
+_MarkPaidRequest _$MarkPaidRequestFromJson(Map<String, dynamic> json) =>
+    _MarkPaidRequest(proofObjectKey: json['proofObjectKey'] as String?);
+
+Map<String, dynamic> _$MarkPaidRequestToJson(_MarkPaidRequest instance) =>
+    <String, dynamic>{'proofObjectKey': instance.proofObjectKey};
